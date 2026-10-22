@@ -1,0 +1,16 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const source=await readFile(new URL('../../.local/supabase-keys.env',import.meta.url),'utf8');
+const entries=Object.fromEntries(source.split(/\r?\n/).filter(line=>line.includes('=')).map(line=>{const index=line.indexOf('=');return [line.slice(0,index).trim(),line.slice(index+1).trim()];}));
+const publishable=entries.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,secret=entries.SUPABASE_SECRET_KEY;
+if(!publishable||!secret)throw new Error('Fill both fields in the private .local/supabase-keys.env file. Do not put keys in chat.');
+if(!/^(sb_publishable_|eyJ)/.test(publishable)||!/^(sb_secret_|eyJ)/.test(secret)||publishable===secret)throw new Error('Use the existing publishable key and a distinct server-only secret key.');
+const origin='https://gkaxpmburwzzxvxygmzg.supabase.co';
+const settings=await fetch(`${origin}/auth/v1/settings`,{headers:{apikey:publishable},signal:AbortSignal.timeout(15000)});
+if(!settings.ok)throw new Error('The publishable key was not accepted by the intended Supabase project.');
+const headers={apikey:secret,...(secret.startsWith('eyJ')?{Authorization:`Bearer ${secret}`}:{})};
+const check=await fetch(`${origin}/rest/v1/automation_runs?select=id&limit=0`,{headers,signal:AbortSignal.timeout(15000)});
+if(!check.ok)throw new Error('The server key was not accepted for the intended project. No local settings were changed.');
+const path=new URL('../.env.local',import.meta.url);let env=await readFile(path,'utf8');
+for(const key of ['NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY','SUPABASE_SECRET_KEY'])env=env.replace(new RegExp(`^${key}=.*$`,'m'),`${key}=${entries[key]}`);
+await writeFile(path,env);
+console.log('Supabase keys verified against the intended project and saved privately. No key values were printed.');

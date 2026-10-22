@@ -1,0 +1,93 @@
+# CampusBridge web app
+
+Next.js 16 / React 19 / TypeScript. The application uses Supabase Auth and
+Postgres, with UiPath Maestro as the classifier. No simulated AI is substituted.
+
+## Current verification
+
+Production build/TypeScript, seven Node/PostgreSQL tests, five flow parser tests,
+HTTP security checks and actual Supabase Auth/isolation checks pass. All migrations
+are live with reconciled history. Deployed UiPath v0.3.0 and the fixed Supabase Edge
+callback pass actual student → UiPath → saved answer, fees queue/staff reply and
+clarification tests. Evidence: `../verification/live-workflow.json`. Synthetic
+accounts/tickets were removed. Fresh browser UI checks are pending because browser
+control is disabled in Work settings. Vercel is LIVE at
+https://campusbridge-ai-snowy.vercel.app ; production HTTP/Auth/workflow tests pass
+(`../verification/production-workflow.json`). Email signup delivery is unverified.
+
+## Run locally
+
+Use Node >=22.18. From this folder:
+
+```
+npm ci --ignore-scripts
+node scripts/prepare-local.mjs
+npm run build
+npm start
+```
+
+The preparation script reuses the private local UiPath endpoint/header without
+printing them and generates a server callback signing secret. It preserves any
+existing `.env.local`. Set the existing project's publishable key and server-only
+secret key in `.env.local`; never paste secrets into chat or source. No Supabase
+database password is needed by the web app. For a new checkout without local
+UiPath configuration, use `.env.example` and configure the host's secret store.
+
+Apply `../supabase/migrations/20261022000200_ticket_operations.sql` once, after
+the initial migration. Run `../supabase/tests/operations.sql` against the verified
+pilot project. It rolls back all fixtures. The original `access.sql` tests the
+initial migration; migration 2 intentionally replaces direct ticket insertion
+with a rate-limited transactional function, so run that original test only before
+applying migration 2 (the local test harness does this in order).
+
+```
+npm test
+npm run typecheck
+node scripts/verify-http.mjs  # requires a running app
+npm audit
+```
+
+The PostgreSQL test harness reproduces only the managed Auth table/UID helper;
+SQL constraints, role grants, RLS, triggers, transactions and functions execute in
+PGlite's real PostgreSQL engine. It does not test Supabase Auth, network callbacks,
+PostgREST permissions or cloud Realtime delivery.
+
+## Runtime behavior and boundaries
+
+- `/api/auth`: account sign-up/sign-in/sign-out; HttpOnly, SameSite cookies.
+- `/api/session`: verified Supabase user and database-owned role.
+- `/api/tickets`: save a ticket/run atomically with a stable request ID, then
+  dispatch after response. Shared database limit: 10 new requests/hour/user.
+- `/api/tickets/:id`: RLS-protected conversation, clarification/retry, staff reply
+  and validated state changes. At most three total runs per ticket. A run may be
+  retried after five minutes; an old callback cannot replace the new attempt.
+- Supabase Edge `campusbridge-result` (and local `/api/automation/callback`): a run-specific HMAC header, bounded input, typed
+  result validation and a service-only database transaction. Duplicate callbacks
+  create no extra messages. Callback window is 15 minutes. The database loads
+  the answer from the published article rather than trusting AI answer text.
+- `/api/articles`: RLS reads and admin-only sample article reviews.
+
+The UI polls authorized records every 4–5 seconds while visible. Supabase
+Realtime publication is configured separately, but the UI does not yet consume
+Realtime. Lists/counts currently cover the most recent 100 authorized records,
+and threads display the first 200 messages; add pagination before expanding the
+pilot. There is no attachment collection or external staff email notification.
+
+Role assignment is a trusted operator action in Supabase. After a user signs up,
+verify their Auth UUID before assigning `profiles.role`; staff also need rows in
+`staff_department_memberships`. Never derive roles from signup metadata or make
+the first arbitrary signup an administrator. No real roles have been assigned.
+
+## Remaining live integration and deployment
+
+1. Deployment, encrypted server credentials, APP_URL and Supabase Auth origin are
+   configured. Production HTTP/Auth/workflow tests passed on 22 October 2026.
+2. Verify email signup delivery and authenticated browser screens when browser control is enabled.
+   Retain earlier packages as rollback checkpoints. GitHub/CI connection is optional
+   later; the checked-in workflow is ready but has not run on GitHub.
+
+No background recovery worker is deployed yet. Persisted pending/unconfirmed runs
+can be manually retried after five minutes; a process crash cannot erase the
+saved ticket. Retention, account export/deletion, password recovery UI, staff
+invitation management and production privacy arrangements remain launch work.
+All policies and department destinations are explicitly sample/tester data.

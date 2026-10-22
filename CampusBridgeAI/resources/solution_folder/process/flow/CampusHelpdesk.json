@@ -1,0 +1,61 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "CampusHelpdesk",
+    "kind": "process",
+    "type": "flow",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "18f3d3d5-9461-46cf-933e-da847656b4d1",
+    "isOverridable": true,
+    "dependencies": [
+      {
+        "kind": "package",
+        "name": "CampusHelpdesk"
+      }
+    ],
+    "runtimeDependencies": [
+      {
+        "bindingType": "connection",
+        "bindingKey": "41357306-b38d-46a4-bb5e-bc2e6a5e6253",
+        "bindingValues": {
+          "connectionId": {
+            "defaultValue": "41357306-b38d-46a4-bb5e-bc2e6a5e6253",
+            "isExpression": false
+          }
+        },
+        "bindingMetadata": {
+          "activityName": "Receive CampusBridge question",
+          "bindingsVersion": "2.2",
+          "connector": "uipath-http-webhook",
+          "useConnectionService": "true"
+        },
+        "resourceKind": "Connection",
+        "resourceType": "uipath-http-webhook",
+        "resourceKey": "41357306-b38d-46a4-bb5e-bc2e6a5e6253",
+        "resourceName": "CampusBridge AI",
+        "folderKey": "af75e5d6-0a32-4c53-b9fc-2c800d70e891"
+      }
+    ],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "runtimeProfile": "Standard",
+      "type": "Flow",
+      "name": "CampusHelpdesk",
+      "package": {
+        "key": "a734439b-cb83-4a72-baa4-b40669222595"
+      },
+      "targetFrameworkValue": "Portable",
+      "retentionAction": "Delete",
+      "retentionPeriod": 30,
+      "staleRetentionAction": "Delete",
+      "staleRetentionPeriod": 180
+    },
+    "locks": [],
+    "key": "749ae187-0d5a-4cf3-89e1-c0c1d4e5b818",
+    "files": []
+  }
+}

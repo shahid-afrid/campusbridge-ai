@@ -1,0 +1,12 @@
+{
+    "DocVersion": "1.0.0",
+    "StudioMinVersion": "2025.10.0",
+    "SolutionId": "4a8a1da2-e5a2-4108-94da-08df29c8dd4b",
+    "Projects": [
+        {
+            "Type": "Flow",
+            "ProjectRelativePath": "CampusHelpdesk/project.uiproj",
+            "Id": "18f3d3d5-9461-46cf-933e-da847656b4d1"
+        }
+    ]
+}

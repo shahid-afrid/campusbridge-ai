@@ -1,0 +1,16 @@
+import {loadEnvFile} from 'node:process';
+import {mkdir,writeFile,cp} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+loadEnvFile(new URL('../.env.local',import.meta.url));
+const staging=new URL('../../.local/vercel-deploy/',import.meta.url);
+await mkdir(new URL('web/',staging),{recursive:true});
+for(const name of ['src','package.json','package-lock.json','next.config.ts','tsconfig.json','next-env.d.ts','.npmrc','vercel.json'])await cp(new URL(`../${name}`,import.meta.url),new URL(`web/${name}`,staging),{recursive:true});
+await mkdir(new URL('supabase/functions/_shared/',staging),{recursive:true});
+await cp(new URL('../../supabase/functions/_shared/contracts.ts',import.meta.url),new URL('supabase/functions/_shared/contracts.ts',staging));
+const keys=['NEXT_PUBLIC_SUPABASE_URL','NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY','SUPABASE_SECRET_KEY','UIPATH_WEBHOOK_URL','UIPATH_WEBHOOK_SECRET','CAMPUSBRIDGE_CALLBACK_SECRET'];
+assert.equal(new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname,'gkaxpmburwzzxvxygmzg.supabase.co');
+for(const key of keys)assert.ok(process.env[key],`Missing ${key}`);
+const environmentVariables=keys.map(key=>({key,value:process.env[key],type:'encrypted',target:['production']}));
+environmentVariables.push({key:'APP_URL',value:'https://campusbridge-ai-snowy.vercel.app',type:'encrypted',target:['production']});
+await writeFile(new URL('../vercel-project-create.json',staging),JSON.stringify({name:'campusbridge-ai',framework:'nextjs',rootDirectory:'web',installCommand:'npm ci --ignore-scripts',environmentVariables,publicSource:false,serverlessFunctionRegion:'sin1'}));
+console.log('Prepared minimal deployment source and private encrypted environment request. No local credentials copied into source.');

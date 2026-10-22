@@ -5,3 +5,9 @@
 .env
 .env.*
 !.env.example
+**/.next/
+**/*.tsbuildinfo
+**/.vercel/
+supabase/.temp/
+*.pem
+*.key

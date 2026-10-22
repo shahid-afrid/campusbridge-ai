@@ -1,0 +1,56 @@
+{
+  "base": "https://campusbridge-ai-snowy.vercel.app",
+  "testRun": "53dab7e0-3061-4d3e-b372-92bf532df9a2",
+  "passed": true,
+  "cases": [
+    {
+      "case": "faq",
+      "ticketId": "289cfca7-68da-41c3-b056-e0fcde26b6f6",
+      "status": "answered",
+      "run": {
+        "state": "completed",
+        "error_code": null
+      },
+      "elapsedMs": 16321,
+      "messages": [
+        {
+          "kind": "system",
+          "body": "DEMO POLICY: Submit a bonafide certificate request to Student Services with the purpose of the certificate. Staff will confirm the required documents and next steps. This sample does not specify fees or processing times."
+        }
+      ]
+    },
+    {
+      "case": "staff",
+      "ticketId": "c50bdfc3-4b29-4f2a-8581-8d67d8bdf8dd",
+      "status": "routed_to_staff",
+      "run": {
+        "state": "completed",
+        "error_code": null
+      },
+      "elapsedMs": 20491,
+      "messages": [
+        {
+          "kind": "system",
+          "body": "Your request is in the Fees Office queue. This pilot uses invited staff testers; no external staff notification has been sent."
+        }
+      ],
+      "staffReplyVerified": true
+    },
+    {
+      "case": "clarify",
+      "ticketId": "7f99a273-7be5-40ba-ab98-fbc7af905dd1",
+      "status": "needs_clarification",
+      "run": {
+        "state": "completed",
+        "error_code": null
+      },
+      "elapsedMs": 15234,
+      "messages": [
+        {
+          "kind": "system",
+          "body": "Could you please specify what you need help with, such as exams, fees, certificates, hostels, placements, attendance, or events?"
+        }
+      ]
+    }
+  ]
+}

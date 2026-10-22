@@ -1,0 +1,24 @@
+{
+  "version": "2.0",
+  "resources": [
+    {
+      "resource": "connection",
+      "key": "41357306-b38d-46a4-bb5e-bc2e6a5e6253",
+      "id": "connection41357306-b38d-46a4-bb5e-bc2e6a5e6253",
+      "value": {
+        "ConnectionId": {
+          "defaultValue": "41357306-b38d-46a4-bb5e-bc2e6a5e6253",
+          "isExpression": false,
+          "displayName": "uipath-http-webhook connection"
+        }
+      },
+      "metadata": {
+        "ActivityName": "Receive CampusBridge question",
+        "BindingsVersion": "2.2",
+        "DisplayLabel": "uipath-http-webhook connection",
+        "UseConnectionService": "true",
+        "Connector": "uipath-http-webhook"
+      }
+    }
+  ]
+}

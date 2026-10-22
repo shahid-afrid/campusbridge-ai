@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+const base=process.env.APP_TEST_URL||'http://localhost:3000';
+const auth=await fetch(`${base}/api/auth`,{method:'POST',headers:{origin:'https://untrusted.example','content-type':'application/json'},body:JSON.stringify({action:'logout'})});
+assert.equal(auth.status,403,'cross-origin mutations must be rejected');
+const callback=await fetch(`${base}/api/automation/callback`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({runId:'30000000-0000-4000-8000-000000000001',result:{}})});
+assert.equal(callback.status,401,'unauthenticated callbacks must be rejected');
+const malformed=await fetch(`${base}/api/automation/callback`,{method:'POST',headers:{'content-type':'application/json'},body:'{broken'});
+assert.equal(malformed.status,400,'malformed JSON must not reach the database');
+const oversized=await fetch(`${base}/api/automation/callback`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:'x'.repeat(60000)})});
+assert.equal(oversized.status,413,'callback body limit must be enforced');
+const session=await fetch(`${base}/api/session`);
+assert.equal(session.headers.get('cache-control'),'private, no-store');
+assert.equal(session.headers.get('x-frame-options'),'DENY');
+assert.equal(session.headers.get('x-content-type-options'),'nosniff');
+assert.equal(session.headers.get('permissions-policy'),'camera=(), microphone=(), geolocation=()');
+console.log('PASS: cross-origin mutation rejection, callback authentication, JSON/body bounds, no-store and security headers.');

@@ -1,0 +1,103 @@
+# CampusBridge AI — continuation checkpoint
+
+Updated: 22 October 2026, India time.
+
+## Latest checkpoint — persistent app integration verified
+
+This section supersedes the historical notes below. Next.js 16.4.2 / React 19.3.1
+app in `web/` is built, with student Auth, own tickets/conversations, a department
+staff queue/replies and admin sample-article review. Server-only HttpOnly sessions;
+database roles never come from user metadata. All three migrations are LIVE and
+remote migration history matches local files. Supabase CLI authorization succeeded.
+
+UiPath v0.3.0 is Active in the existing CampusBridgeAI-Pilot deployment. Current
+deployment key `e9729724-bf1a-4898-bd12-7e11533aac54`; install key remains
+`76414cad-ec4d-4137-af44-4437a6b99434`. Process key
+`CampusBridgeAI.Flow.CampusHelpdesk:0.3.0`; release and folder keys below unchanged.
+Source compile and flow validation are clean. Manual two-field regression passed.
+
+The fixed Supabase Edge endpoint `/functions/v1/campusbridge-result` is deployed.
+Run-bound HMAC, bounded shared contract and service-only completion prevent forged,
+duplicate or stale callbacks. Published DB articles supply the answer text.
+`verification/live-workflow.json` proves actual app submission → UiPath → callback
+→ saved FAQ answer, fees routing, staff reply visible to student and clarification.
+All fixtures were removed. Real Auth/isolation/HTTP security tests also passed.
+
+Security advisors now show only four intentionally authenticated, authorization-
+checked ticket/article RPCs; the setup-created anonymous RLS helper grant was
+revoked. Seven Node/PostgreSQL tests plus five flow parser tests pass. No real
+student/staff/admin accounts or memberships have been provisioned.
+
+Hosting: user chose Vercel. CLI sign-in VERIFIED for intended account
+`shaikmahammadshahidafrid@gmail.com`, team `shahid-afrids-projects-470a8506` (Hobby).
+Created project `campusbridge-ai` (`prj_68QNpkV6YDW6ZW49FFjT5IpNChH1`), root `web`.
+Minimal source staging is `.local/vercel-deploy`; encrypted production environment
+configured. Public alias: https://campusbridge-ai-snowy.vercel.app . Deployment
+`dpl_34mus5wtWtzTKXt4xQJzkW15m5tx` is READY. APP_URL and Supabase Auth Site URL/
+redirect allowlist match that alias. Public HTTPS Auth/isolation/security tests and
+all three workflow cases PASS; see `verification/production-workflow.json`. Accounts
+were signed out and removed. Default email signup delivery has not been tested.
+Browser control currently says disabled in Work settings;
+no fresh authenticated browser screenshot has been captured. Local server port3000.
+
+Known pilot limits: labelled sample policy/tester departments; no external staff
+notification, attachment collection, recovery worker, password-reset UI, or account
+export/deletion UI. UI polls every4–5s; publication exists but no browser Realtime.
+The public tester pilot is verified at the API/workflow level; do not claim an
+official production college service. GitHub remains unconnected; CI is supplied.
+
+## Historical checkpoints (superseded where different)
+
+## Current working milestone
+
+`CampusBridgeAI/CampusHelpdesk` is a real Maestro Automate project, built with an inline low-code autonomous AI classifier. Four cloud runs passed: sample certificate answer, fees referral preparation, clarification, and input rejection. Evidence and assertions: `verification/verify-evidence.ps1` and `verification/verification-summary.json`.
+
+Current deliveries: `deliverables/CampusBridgeAI_0.2.0.zip` (native solution package) and `deliverables/CampusBridgeAI_Source_0.2.0.zip` (editable source plus evidence). Version 0.1.0 remains an earlier snapshot.
+
+## Latest completed work — 22 October
+
+The flow now has both a manual trigger and an HTTP Webhook entry point. A shared normalization step parses the raw `request_body`, permits only the two expected inputs, and sends malformed, oversized or invalid data to validation failure before AI runs. The source is `CampusBridgeAI/CampusHelpdesk/.flow-sdk/CampusHelpdesk.flow.ts`; connection labels resolve through its SDK `bindings.json`.
+
+Four local parser tests pass. UiPath source check/compile/validation are clean. The solution was packaged, published and deployed as `CampusBridgeAI-Pilot` version `0.2.0` under the intended user's personal workspace, linking the existing connection.
+
+External HTTP authentication and execution are VERIFIED: missing header returned 401; a POST with the configured header returned 200 and started instance `39ea09a2-4450-4b7d-8c9b-f558df3ac5f5`. It completed in 12.907 seconds with the sample bonafide answer, preserving `CB-TEST-001`. See `verification/webhook-verification.json`. The 200 acknowledgement alone was not treated as completion.
+
+Manual execution also passed after the change: instance `dc1df287-da17-4f97-9ec5-ec7b1aba0247` returned the Fees Office referral for `CB-TEST-002`. Four local parser/security tests pass in `verification/webhook-input.test.mjs`.
+
+Deployment key: `76414cad-ec4d-4137-af44-4437a6b99434`; release key: `ac3bfc90-db87-4309-9ee3-ab7447a5311f`; deployed folder key: `fe57e3e2-6dc4-4059-b0a2-ab02f8611aa0`. Reuse/upgrade this deployment; do not create another pilot folder on subsequent changes. The release's Flow process key is `CampusBridgeAI.Flow.CampusHelpdesk:0.2.0`, not the release GUID. `flow process run` needs the versioned process key plus `--release-key`.
+
+Studio Web: https://cloud.uipath.com/rgmcefnxyxfz/studio_/designer/2d225853-e4b6-4543-8d8a-c793e5ccb3a4?solutionId=4a8a1da2-e5a2-4108-94da-08df29c8dd4b
+
+## Account and tools
+
+The intended UiPath identity AND intended Chrome profile are `shaikmahammadshahidafrid@gmail.com`. Browser profile display name: Shaik Mahammad. In the most recent browser inventory its id was `3`, extension instance `7fa3b1ce-7916-4c66-be3f-6a0ff497eb34`. Verify a fresh inventory rather than assuming these IDs never change. The other Chrome profile (Shahid Afrid / shahidafrid206) is not the project account. Binding an existing tab in the correct profile and using its `goto` worked; creating a tab once landed in the wrong profile.
+
+Current bundled launcher is `C:/Program Files/UiPathPlatform/Studio/26.0.204-cloud.25540/cli/uip.cmd`. Prefer standalone `C:/Users/shahi/AppData/Roaming/npm/uip.cmd` for Integration Service and deployment: bundled CLI refuses installing additional tools. The standalone CLI updated to 1.204.0, with Integration Service, Orchestrator and Maestro tools available. Login was verified in DefaultTenant on 22 October.
+
+## Webhook state and exact next work
+
+A `CampusBridge AI` connection exists in the intended user's personal workspace. Connection ID: `41357306-b38d-46a4-bb5e-bc2e6a5e6253`. Folder key: `af75e5d6-0a32-4c53-b9fc-2c800d70e891`. Connector key: `uipath-http-webhook`. Element instance: `815235`. Header key: `x-campusbridge-secret`. A locally generated 256-bit secret is stored in `.local/campusbridge-webhook-secret.txt` outside the project and outside delivery ZIPs; do not print or include it in deliverables. The connection list reports Enabled/default and ping passed.
+
+External webhook execution is now proven as recorded above. Discovery: the enriched node definition is saved in `verification/webhook-node-definition.json`. Its operation is `GENERIC` and object name `HTTP_WEBHOOK`. There are no required event parameters; output fields are `request_body` (string) and `request_headers` (string). No BYOA is required. The old failed lookup using operation `http-webhook` remains in `verification/webhook-trigger-objects.json` for history; it is superseded. Do not recreate the connection.
+
+The CLI-generated authorization URL rendered blank. Navigating Home → product launcher → More → Integration Service → HTTP Webhook → Connect to HTTP Webhook opened a working form in the correct profile. Header authentication and No challenge were selected. The authorization popup closed automatically after success.
+
+Next: implement the secure result callback and Next.js/Supabase student/staff UI. The Supabase project and initial database are now live (see database milestone below); the public app has not been scaffolded. Never put webhook credentials in browser code. Preserve the original handoff's integration-first sequence.
+
+Private development files: `.local/webhook-config.json` contains the actual endpoint; `.local/webhook-variables.json` contains raw workflow variables including received headers and must never be included in deliverables or public commits. Safe selected evidence lives in `verification/webhook-verification.json`.
+
+## Limits to report honestly
+
+All answers are labelled sample policy. A `referral_prepared` result only chooses a department; staff have not been notified. The database is now live, but there is no app, staff inbox, callback or deployed website yet. Error handlers exist but were not forced in a cloud run. Do not label Phase 1 complete until external trigger and result delivery are proven.
+
+## Supabase setup checkpoint
+
+User requested help creating a new Supabase project. Opened Supabase dashboard in correct Chrome profile. Authentication is still pending; user is completing sign-in/account recovery. No Supabase project has been created and no database credentials were collected. Resume from the existing Supabase tab, do not restart account setup.
+
+
+Supabase update: verified signed-in email matches intended account. Created FREE organization CampusBridge AI, slug yalvslrwhmlxbybwzwhz. Project creation form prepared with name CampusBridge AI, Asia-Pacific region, Data API enabled, automatic table exposure disabled, automatic RLS enabled. Awaiting user to enter/save database password and submit Create new project (credential handoff). Existing tab 552643293 in Chrome browser 3. No database project exists yet. Screenshot: verification/supabase-project-ready.png.
+
+
+## Database milestone — 22 October 2026
+
+User completed project creation. Project gkaxpmburwzzxvxygmzg is Healthy, Free plan, Singapore (ap-southeast-1), under CampusBridge AI organization yalvslrwhmlxbybwzwhz. Applied supabase/migrations/20261022000100_campusbridge.sql through dashboard. Eight application tables have RLS; eight demo departments and two labelled sample FAQs; tickets/messages added to Realtime. Live SQL access tests passed using synthetic student/staff identities and anonymous role: owner isolation, department isolation, valid ticket/message writes, rejected ownership/status/role/membership forgery, staff impersonation and anonymous access. Fixture transaction rolled back, independently verified zero tickets and zero synthetic auth users remain. No real student/staff/admin users created. Evidence in verification/supabase-verification.json and matching screenshots/text. Before CLI/GitHub migration deployment, reconcile history as described in supabase/README.md. App, callback, staff state updates and browser Realtime verification remain next. Database changes are separate from the earlier v0.2.0 workflow source ZIP.

@@ -1,0 +1,23 @@
+{
+  "docVersion": "1.0.0",
+  "resource": {
+    "name": "CampusHelpdesk",
+    "kind": "package",
+    "apiVersion": "orchestrator.uipath.com/v1",
+    "projectKey": "18f3d3d5-9461-46cf-933e-da847656b4d1",
+    "isOverridable": true,
+    "dependencies": [],
+    "runtimeDependencies": [],
+    "folders": [
+      {
+        "fullyQualifiedName": "solution_folder"
+      }
+    ],
+    "spec": {
+      "name": "CampusHelpdesk"
+    },
+    "locks": [],
+    "key": "a734439b-cb83-4a72-baa4-b40669222595",
+    "files": []
+  }
+}

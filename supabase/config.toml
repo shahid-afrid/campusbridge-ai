@@ -1,0 +1,10 @@
+project_id = "campusbridge"
+
+[auth]
+site_url = "https://campusbridge-ai-snowy.vercel.app"
+additional_redirect_urls = ["https://campusbridge-ai-snowy.vercel.app/login"]
+
+[functions.campusbridge-result]
+# This server-to-server endpoint verifies a run-bound HMAC instead of a user JWT.
+verify_jwt = false
+entrypoint = "./functions/campusbridge-result/index.ts"

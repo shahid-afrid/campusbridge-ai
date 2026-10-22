@@ -1,0 +1,55 @@
+{
+  "testRun": "5c87401f-ed88-4f1d-b2dc-07b8d9d5d63d",
+  "passed": true,
+  "cases": [
+    {
+      "case": "faq",
+      "ticketId": "2d17f81e-86aa-4591-9049-fa800e70a3a0",
+      "status": "answered",
+      "run": {
+        "state": "completed",
+        "error_code": null
+      },
+      "elapsedMs": 16195,
+      "messages": [
+        {
+          "kind": "system",
+          "body": "DEMO POLICY: Submit a bonafide certificate request to Student Services with the purpose of the certificate. Staff will confirm the required documents and next steps. This sample does not specify fees or processing times."
+        }
+      ]
+    },
+    {
+      "case": "staff",
+      "ticketId": "48ed9b25-171d-4f50-a817-0b63aa77fd70",
+      "status": "routed_to_staff",
+      "run": {
+        "state": "completed",
+        "error_code": null
+      },
+      "elapsedMs": 15252,
+      "messages": [
+        {
+          "kind": "system",
+          "body": "Your request is in the Fees Office queue. This pilot uses invited staff testers; no external staff notification has been sent."
+        }
+      ],
+      "staffReplyVerified": true
+    },
+    {
+      "case": "clarify",
+      "ticketId": "b1d841b0-041f-4bab-92dc-51867b38e3c5",
+      "status": "needs_clarification",
+      "run": {
+        "state": "completed",
+        "error_code": null
+      },
+      "elapsedMs": 15161,
+      "messages": [
+        {
+          "kind": "system",
+          "body": "What do you need help with specifically, such as exams, fees, certificates, hostel, placements, attendance, or events?"
+        }
+      ]
+    }
+  ]
+}

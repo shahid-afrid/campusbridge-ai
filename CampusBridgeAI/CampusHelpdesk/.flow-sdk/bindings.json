@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1",
+  "bindings": [
+    {"id":"campusWebhook","name":"CampusBridge AI","resource":"Connection","resourceKey":"41357306-b38d-46a4-bb5e-bc2e6a5e6253","propertyAttribute":"ConnectionId"},
+    {"id":"personalWorkspace","name":"My Workspace","resource":"Connection","resourceKey":"af75e5d6-0a32-4c53-b9fc-2c800d70e891","propertyAttribute":"FolderKey"}
+  ]
+}

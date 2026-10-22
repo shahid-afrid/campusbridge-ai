@@ -1,0 +1,34 @@
+[
+  {
+    "test": "faq",
+    "passed": true,
+    "status": "answered",
+    "duration_seconds": 7.86,
+    "instance_id": "3e70b9da-7276-4cec-9741-3e4cb5f2ebd5",
+    "studio_web_url": "https://cloud.uipath.com/rgmcefnxyxfz/studio_/designer/2d225853-e4b6-4543-8d8a-c793e5ccb3a4?solutionId=4a8a1da2-e5a2-4108-94da-08df29c8dd4b"
+  },
+  {
+    "test": "fees",
+    "passed": true,
+    "status": "referral_prepared",
+    "duration_seconds": 21.73,
+    "instance_id": "5f063e63-5f55-424b-a871-be297c900c1a",
+    "studio_web_url": "https://cloud.uipath.com/rgmcefnxyxfz/studio_/designer/2d225853-e4b6-4543-8d8a-c793e5ccb3a4?solutionId=4a8a1da2-e5a2-4108-94da-08df29c8dd4b"
+  },
+  {
+    "test": "unclear",
+    "passed": true,
+    "status": "needs_clarification",
+    "duration_seconds": 6.58,
+    "instance_id": "24c930b9-f19d-4d80-9237-15080f611cbb",
+    "studio_web_url": "https://cloud.uipath.com/rgmcefnxyxfz/studio_/designer/2d225853-e4b6-4543-8d8a-c793e5ccb3a4?solutionId=4a8a1da2-e5a2-4108-94da-08df29c8dd4b"
+  },
+  {
+    "test": "invalid",
+    "passed": true,
+    "status": "invalid_input",
+    "duration_seconds": 1.16,
+    "instance_id": "3fc1a752-f5b6-40fd-bdca-177cbed48b7f",
+    "studio_web_url": "https://cloud.uipath.com/rgmcefnxyxfz/studio_/designer/2d225853-e4b6-4543-8d8a-c793e5ccb3a4?solutionId=4a8a1da2-e5a2-4108-94da-08df29c8dd4b"
+  }
+]

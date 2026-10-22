@@ -1,0 +1,26 @@
+{
+  "verified_on": "2026-10-22",
+  "unauthenticated_http_status": 401,
+  "authenticated_http_status": 200,
+  "instance_id": "39ea09a2-4450-4b7d-8c9b-f558df3ac5f5",
+  "run_status": "Successful",
+  "duration_seconds": 12.907,
+  "result_as_reported_by_cli": {
+    "SchemaVersion": "1.0",
+    "TicketId": "CB-TEST-001",
+    "Category": "certificates",
+    "Intent": "apply_for_bonafide_certificate",
+    "Summary": "The student is asking how to apply for a bonafide certificate.",
+    "Department": "Student Services",
+    "Status": "answered",
+    "Message": "DEMO POLICY: Submit a bonafide certificate request to Student Services with the purpose of the certificate. Staff will confirm the required documents and next steps. This sample does not specify fees or processing times.",
+    "Source": {
+      "Id": "SAMPLE-CERT-001",
+      "Title": "Sample bonafide certificate procedure",
+      "Kind": "sample_policy"
+    },
+    "SampleData": true,
+    "DeliveryStatus": "not_connected"
+  },
+  "callback_verified": false
+}
