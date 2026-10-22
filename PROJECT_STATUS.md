@@ -6,6 +6,24 @@ Updated: 22 October 2026, India time.
 
 ### Auth update — web v0.3.1
 
+### Password reset follow-up — web v0.3.2
+
+User confirmed recovery email arrived and the app displayed the password-change
+success message, but a later manual sign-in returned 401. Fresh isolated live tests
+confirmed that reset updates the password and the new password signs in; the precise
+cause of the user's manual mismatch is not established. Do not claim their password
+was incorrect or that autofill was proven responsible. Updated reset to verify the
+new password with signInWithPassword, issue a fresh normal HttpOnly session after
+revoking recovery sessions, and open the dashboard immediately. Added Show password
+checkbox for login/signup/reset. OTP expiry, purpose binding and one-time checks
+remain unchanged. Updated live regression asserts the new session can load the user.
+
+User also asked whether SMTP was UiPath. Corrected explicitly: Supabase Auth
+generates/verifies OTPs and Gmail SMTP delivers them; UiPath runs the helpdesk agent
+and department routing. Original challenge PDF was re-read: it requires the Maestro
+helpdesk workflow and AI agent, and does not mandate UiPath SMTP for account OTPs.
+No UiPath workflow/mail connector changes were made in this auth fix.
+
 User requested only `@rgmcet.edu.in` student accounts and five-minute OTPs for
 signup/password recovery. Implemented/deployed signup verification, resend,
 forgot/reset-password forms and strict server validation. Supabase's OTP expiry

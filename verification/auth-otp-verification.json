@@ -1,7 +1,7 @@
 {
   "base": "https://campusbridge-ai-snowy.vercel.app",
   "passed": true,
-  "testRun": "dc47f6df-241d-491f-b06b-09a5f3696ed7",
+  "testRun": "9c470a67-a7ef-4643-bbdd-600b35532856",
   "checks": [
     "exact college domain at app and direct Supabase signup",
     "email confirmation required",
@@ -10,7 +10,7 @@
     "one-time signup OTP",
     "recovery type isolation",
     "password change and old-password rejection",
-    "no recovery browser session",
+    "verified new password establishes a fresh HttpOnly session",
     "one-time recovery OTP",
     "expired recovery OTP rejection"
   ],

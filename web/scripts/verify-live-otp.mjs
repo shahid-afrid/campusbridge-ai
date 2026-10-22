@@ -28,7 +28,10 @@ try {
  const reused=await api({action:'verify-signup',email,code:signupCode});assert.equal(reused.status,400,'signup OTP cannot be reused');
  const resetCode=await recovery();
  const wrongType=await api({action:'reset',email,password:newPassword,code:signupCode});assert.equal(wrongType.status,400,'signup code cannot reset password');
- const reset=await api({action:'reset',email,password:newPassword,code:resetCode});assert.equal(reset.status,200,'recovery code changes password');assert.equal(reset.headers.getSetCookie().length,0,'recovery creates no browser session');
+ const reset=await api({action:'reset',email,password:newPassword,code:resetCode});assert.equal(reset.status,200,'recovery code changes password');
+ assert.equal((await reset.json()).signedIn,true,'new password is verified and signs the user in after reset');
+ const resetCookies=reset.headers.getSetCookie();assert.ok(resetCookies.length>0,'reset establishes a fresh normal session after verifying the new password');assert.ok(resetCookies.every(c=>/HttpOnly/i.test(c)&&/SameSite=lax/i.test(c)));sessions.push(resetCookies.map(c=>c.split(';')[0]).join('; '));
+ const resetSession=await fetch(`${base}/api/session`,{headers:{Cookie:sessions.at(-1)}});assert.equal(resetSession.status,200);assert.equal((await resetSession.json()).user?.id,users[0],'new reset session can load the verified student workspace');
  const reusedReset=await api({action:'reset',email,password:originalPassword,code:resetCode});assert.equal(reusedReset.status,400,'recovery code cannot be reused');
  assert.equal((await api({action:'login',email,password:originalPassword})).status,401,'old password no longer works');
  const login=await api({action:'login',email,password:newPassword});assert.equal(login.status,200);sessions.push(login.headers.getSetCookie().map(c=>c.split(';')[0]).join('; '));
@@ -39,7 +42,7 @@ try {
  const command=`npm.cmd exec --yes --ignore-scripts --package=supabase@2.121.0 -- supabase db query --linked --project-ref gkaxpmburwzzxvxygmzg --file "${fileURLToPath(sql)}" --output-format json`;
  const backdated=spawnSync(command,{shell:true,encoding:'utf8',windowsHide:true,cwd:fileURLToPath(root)});assert.equal(backdated.status,0,'backdate guarded synthetic OTP fixture');
  const expired=await api({action:'reset',email,password:originalPassword,code:expiredCode});assert.equal(expired.status,400,'code older than five minutes is rejected');
- await writeFile(new URL('../../verification/auth-otp-verification.json',import.meta.url),JSON.stringify({base,passed:true,testRun,checks:['exact college domain at app and direct Supabase signup','email confirmation required','six-digit signup OTP','wrong code rejection','one-time signup OTP','recovery type isolation','password change and old-password rejection','no recovery browser session','one-time recovery OTP','expired recovery OTP rejection'],emailDeliveryTested:false},null,2));
+ await writeFile(new URL('../../verification/auth-otp-verification.json',import.meta.url),JSON.stringify({base,passed:true,testRun,checks:['exact college domain at app and direct Supabase signup','email confirmation required','six-digit signup OTP','wrong code rejection','one-time signup OTP','recovery type isolation','password change and old-password rejection','verified new password establishes a fresh HttpOnly session','one-time recovery OTP','expired recovery OTP rejection'],emailDeliveryTested:false},null,2));
  console.log('PASS: live college domain enforcement, signup/recovery OTP verification, one-time codes, password reset and expired-code rejection. No email was sent by these synthetic token tests.');
 }finally{
  for(const cookie of sessions)await fetch(`${base}/api/auth`,{method:'POST',headers:{Cookie:cookie,Origin:base,'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});

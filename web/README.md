@@ -20,7 +20,11 @@ forgot-password OTP/reset forms, resend cooldowns and a five-minute countdown.
 Supabase expiry is 300 seconds and confirmation is required. The private signup
 hook prevents direct Auth API bypass. Live generated-token tests verify wrong,
 reused, wrong-purpose and expired codes, password replacement and HttpOnly signup
-sessions. Reset uses an isolated server client and creates no browser session.
+sessions. The recovery client remains isolated from browser cookies.
+Web v0.3.2 updates the final reset step: the recovery client changes the password
+and revokes sessions, then a separate normal password sign-in verifies the new
+password and issues HttpOnly cookies. Successful reset opens the dashboard without
+requiring a second password entry. Show password is available on all password forms.
 `verification/auth-otp-verification.json` is security evidence, not inbox delivery
 evidence. Google SMTP and both templates are now configured; TLS/authentication
 passed (`verification/smtp-verification.json`). User confirmed signup OTP delivery

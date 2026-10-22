@@ -18,7 +18,10 @@ export async function POST(request:Request) {try {
       const {error}=await db.auth.updateUser({password:newPassword});
       if(error)throw new ApiError(400,'RESET_FAILED','Password could not be changed. Request a fresh code and try a different password.');
     } finally {await db.auth.signOut({scope:'global'});}
-    return json({message:'Password changed. Sign in with your new password.'});
+    const session=await sessionClient();
+    const signedIn=await session.auth.signInWithPassword({email,password:newPassword});
+    if(signedIn.error)throw new ApiError(503,'RESET_SIGNIN_FAILED','Your password changed, but automatic sign-in failed. Sign in with the new password you just chose.');
+    return json({signedIn:true,message:'Password changed and verified. You are signed in.'});
   }
   if(input.action==='verify-signup') {
     const token=otp(input.code),db=await sessionClient();

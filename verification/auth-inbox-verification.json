@@ -4,6 +4,10 @@
   "source": "User confirmation in this chat after testing their own college inbox",
   "signupOtpArrivedAndVerified": true,
   "passwordResetEmailAndNewPasswordVerified": null,
+  "passwordResetEmailArrived": true,
+  "passwordResetSuccessMessageShown": true,
+  "previousManualSignInAfterReset": "User reported password rejected; exact cause not established",
+  "postFixUserRetest": null,
   "automatedSecurityEvidence": "auth-otp-verification.json",
   "transportEvidence": "smtp-verification.json"
 }
