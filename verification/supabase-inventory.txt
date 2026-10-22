@@ -1,0 +1,124 @@
+Browser tab: 552643293, Title: "Untitled query | SQL Editor | CampusBridge AI | Supabase", URL: "https://supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql/26d8529a-a997-42a6-b0a5-9498e3fd0957".
+0 AXWebArea Untitled query | SQL Editor | CampusBridge AI | Supabase, URL: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql/26d8529a-a997-42a6-b0a5-9498e3fd0957
+	1 container
+		182 link Description: Skip to content, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql/26d8529a-a997-42a6-b0a5-9498e3fd0957#main
+		183 container
+			184 link Description: Supabase Back to organization home, Value: supabase.com/dashboard/org/yalvslrwhmlxbybwzwhz
+			185 link Description: CampusBridge AI FREE, Value: supabase.com/dashboard/org/yalvslrwhmlxbybwzwhz
+			186 pop up button (collapsed) Description: Show organizations, Secondary Actions: Expand
+			187 link Description: CampusBridge AI, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg
+			188 pop up button (collapsed) Description: Show organization projects, Secondary Actions: Expand
+			189 link Description: main PRODUCTION, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg
+			190 pop up button (collapsed) Description: Show project branches, Secondary Actions: Expand
+			191 button Connect
+			192 pop up button (collapsed) Feedback, Secondary Actions: Expand
+			193 pop up button (collapsed) Search..., Secondary Actions: Expand
+			194 button Help, ID: help-dropdown-button
+			195 button Advisor Center, ID: advisor-center-trigger
+			196 button SQL Editor, ID: editor-trigger
+				197 image
+				198 text SQL Editor
+			199 button AI Assistant, ID: assistant-trigger
+				200 text AI Assistant
+			201 pop up button (collapsed) shahid-afrid, ID: radix-_r_3p_, Secondary Actions: Expand
+				202 image shahid-afrid
+		203 container
+			204 container
+				205 content list
+					206 link Description: Project Overview, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg
+					207 link Description: Table Editor, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/editor
+					208 link Description: SQL Editor, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql
+				209 content list
+					210 link Description: Database, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/database/schemas
+					211 link Description: Authentication, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/auth/users
+					212 link Description: Storage, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/storage/files
+					213 link Description: Edge Functions, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/functions
+					214 link Description: Compute NEW, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/compute
+					215 link Description: Realtime, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/realtime/inspector
+				216 content list
+					217 link Description: Advisors, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/advisors/security
+					218 link Description: Observability, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/observability
+					219 link Description: Logs, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/logs
+					220 link Description: Integrations, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/integrations
+				221 content list
+					222 link Description: Project Settings, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/settings/general
+			223 pop up button (collapsed) Description: Sidebar control, ID: radix-_r_49_, Secondary Actions: Expand
+		224 container
+			225 container spec-click-target
+				226 heading SQL Editor, Value: 4
+					227 text SQL Editor
+				228 container
+					229 text Search queries
+					230 text field (settable) Search queries...
+					231 pop up button (collapsed) ID: radix-_r_8m_, Secondary Actions: Expand
+				232 pop up button (collapsed) Description: Create a new query, ID: radix-_r_8p_, Secondary Actions: Expand
+				233 button (collapsed) SHARED, Help: Shared, Secondary Actions: Expand
+				234 button (collapsed) FAVORITES, Help: Favorites, Secondary Actions: Expand
+				235 button (expanded) PRIVATE, Secondary Actions: Collapse
+				236 outline private-snippets
+					237 container
+						238 image
+						239 text Untitled query
+				240 button (collapsed) LOGS, Help: Logs, Secondary Actions: Expand
+				241 button (expanded) REFERENCE, Help: Reference, Secondary Actions: Collapse
+				242 container radix-_r_90_
+					243 link Description: Templates, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql/templates
+					244 link Description: Examples, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql/examples
+				245 link Description: View running queries, Value: supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/observability/connections
+			246 splitter 17.215999603271484
+			247 container
+				248 button Collapse sidebar
+				249 tab group
+					250 container
+						251 tab (selected, settable, boolean) Untitled query, ID: radix-_r_bp_-trigger-sql-26d8529a-a997-42a6-b0a5-9498e3fd0957, Value: 1
+Untitled query
+						252 button Close tab
+					253 button
+				254 text Unsaved edits
+				255 pop up button (collapsed) Description: More actions, ID: radix-_r_c6_, Secondary Actions: Expand
+				256 button Add to favorites
+				257 button Prettify SQL
+				258 pop up button (collapsed) Description: Query source: Database, ID: radix-_r_cb_, Secondary Actions: Expand
+				259 button Save
+				260 button Run
+				261 container
+					262 editor (settable) Description: Editor content, Value: s')) as tables_with_rls, (select count(*) from public.departments) as demo_departments, (select count(*) from public.knowledge_articles where sample_data and published) as sample_faqs, (select count(*) from public.tickets) as tickets, (select count(*) from auth.users where email like '%@example.invalid') as test_users_remaining, (select count(*) from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename in ('tickets','ticket_messages')) as realtime_tables;
+				272 splitter 50
+				273 container
+					274 tab group
+						275 tab (selected, settable, boolean) Results, Value: 1, ID: radix-_r_ci_-trigger-results
+						276 tab (selectable, settable, boolean) Chart, Value: 0, ID: radix-_r_ci_-trigger-chart
+						296 button 1 row(Limited to only 100 rows)
+							297 container
+								298 text 1  row (Limited to only 100 rows)
+						280 pop up button (collapsed) Export, ID: radix-_r_cp_, Secondary Actions: Expand
+					299 table
+						300 row application_tables tables_with_rls demo_departments sample_faqs tickets test_users_remaining realtime_tables
+							301 cell (selectable) application_tables
+							302 cell (selectable) tables_with_rls
+							303 cell (selectable) demo_departments
+							304 cell (selectable) sample_faqs
+							305 cell (selectable) tickets
+							306 cell (selectable) test_users_remaining
+							307 cell (selectable) realtime_tables
+						308 row 8 8 8 2 0 0 2
+							309 cell (selectable) 8
+							310 cell (selectable) 8
+							311 cell (selectable) 8
+							312 cell (selectable) 2
+							313 cell (selectable) 0
+							314 cell (selectable) 0
+							315 cell (selectable) 2
+		286 container
+			287 button Close banner
+			288 text PREVIEW
+			289 text User growth
+			290 text Track how your user base is trending.
+			291 container
+				292 text select date_trunc('week', last_sign_in_at) as week, count(distinct id) as active_users
+			293 text Explorer & Notebooks
+			294 text New unified workspace for querying data and chatting with Assistant.
+			295 button Enable Explorer
+		181 text SQL Editor | CampusBridge AI | Supabase
+
+The focused UI element is 262 editor (settable) Description: Editor content, Value: s')) as tables_with_rls, (select count(*) from public.departments) as demo_departments, (select count(*) from public.knowledge_articles where sample_data and published) as sample_faqs, (select count(*) from public.tickets) as tickets, (select count(*) from auth.users where email like '%@example.invalid') as test_users_remaining, (select count(*) from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename in ('tickets','ticket_messages')) as realtime_tables;

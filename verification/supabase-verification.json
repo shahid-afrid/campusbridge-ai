@@ -1,0 +1,21 @@
+{
+  "verified_date": "2026-10-22",
+  "project_ref": "gkaxpmburwzzxvxygmzg",
+  "organization": "yalvslrwhmlxbybwzwhz",
+  "plan": "Free",
+  "region": "ap-southeast-1",
+  "health": "Healthy",
+  "migration": "supabase/migrations/20261022000100_campusbridge.sql",
+  "applied_via": "Supabase dashboard SQL editor",
+  "application_tables": 8,
+  "tables_with_rls": 8,
+  "demo_departments": 8,
+  "published_sample_faqs": 2,
+  "tickets_after_tests": 0,
+  "synthetic_auth_users_after_tests": 0,
+  "realtime_tables": 2,
+  "access_tests": "PASS",
+  "evidence": ["supabase-access-tests.txt", "supabase-access-tests.png", "supabase-inventory.txt", "supabase-inventory.png"],
+  "not_verified": ["application authentication", "result callback", "end-to-end browser Realtime", "actual staff accounts"],
+  "migration_history_note": "Reconcile dashboard-applied migration with CLI migration repair before first db push."
+}

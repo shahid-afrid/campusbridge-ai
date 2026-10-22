@@ -1,0 +1,9 @@
+Browser tab: 552643293, Title: "Untitled query | SQL Editor | CampusBridge AI | Supabase", URL: "https://supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg/sql/26d8529a-a997-42a6-b0a5-9498e3fd0957".
+There has been no change in the accessibility tree.
+The focused UI element is 262 editor (settable) Description: Editor content, Value:   select * from public.tickets;
+  raise exception 'FAIL: anonymous ticket access';
+ exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+rollback;
+select 'PASS: signup defaults, owner isolation, department isolation, permitted writes, denied impersonation/escalation, anonymous denial; fixtures rolled back' as access_tests;

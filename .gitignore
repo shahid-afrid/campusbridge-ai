@@ -1,0 +1,7 @@
+.uipath/.skills/
+.local/
+**/node_modules/
+**/userProfile/
+.env
+.env.*
+!.env.example

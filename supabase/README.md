@@ -1,0 +1,34 @@
+# CampusBridge database
+
+Project: `gkaxpmburwzzxvxygmzg`, organization `yalvslrwhmlxbybwzwhz`.
+Dashboard: https://supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg
+Free plan; Singapore region. Project identifiers and URL are public configuration, not credentials.
+
+`migrations/20261022000100_campusbridge.sql` creates eight application tables,
+explicit grants, row-level policies, default student profiles, two clearly labelled
+sample FAQs and Realtime publication for tickets/messages. Department names are demo
+routing destinations, not evidence of participating college staff.
+
+Students can create/read their own tickets and post their own student messages.
+Staff with operator-assigned department memberships can read and reply to tickets
+in those departments. Browser users cannot assign roles/memberships, change ticket
+state, forge system messages, or access automation/audit internals. Profile updates
+are limited to the user's display name. Server routes must validate identity,
+department authorization, transitions and callback contracts before privileged writes.
+No real staff or admin accounts are seeded. No passwords belong in these tables.
+
+Apply the migration once to an empty project. It uses a transaction and deliberately
+fails on reapplication instead of silently ignoring schema drift. The initial migration
+was applied through the dashboard; before enabling CLI/GitHub deployment, reconcile
+the remote migration history with `supabase migration repair 20261022000100 --status applied`
+after linking the verified project. Do not push this already-applied migration again.
+
+Run `tests/access.sql` in the SQL editor as postgres. It creates synthetic identities
+inside a transaction, exercises real authenticated/anonymous roles, raises on any
+unexpected permission, and rolls back all fixtures. The final result must say PASS.
+Never run tests against an unverified project or replace fixture IDs with real users.
+
+Remaining: app/session authentication, privileged ticket state operations, idempotent
+dispatcher/result callback, retry handling, retention/export/deletion product flows,
+and end-to-end Realtime/browser tests. Keep service keys and webhook credentials
+server-only. The presence of the schema does not mean the app or callback exists.
