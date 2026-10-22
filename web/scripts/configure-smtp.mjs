@@ -1,5 +1,5 @@
 import {loadEnvFile} from 'node:process';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,cp} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
@@ -11,9 +11,8 @@ assert.equal(process.env.SMTP_USER,'shaikmahammadshahidafrid@gmail.com');assert.
 const root=new URL('../../',import.meta.url),workdir=new URL('.local/smtp-config/',root);
 await mkdir(new URL('supabase/',workdir),{recursive:true});
 const config=await readFile(new URL('supabase/config.toml',root),'utf8');
-// Resolve template paths inside this private CLI workdir without copying credentials.
-const templates=fileURLToPath(new URL('supabase/templates/',root)).replaceAll('\\','/');
-await writeFile(new URL('supabase/config.toml',workdir),config.replaceAll('./supabase/templates/',templates)+`
+await cp(new URL('supabase/templates/',root),new URL('supabase/templates/',workdir),{recursive:true});
+await writeFile(new URL('supabase/config.toml',workdir),config+`
 [auth.email.smtp]
 enabled = true
 host = "smtp.gmail.com"
@@ -23,7 +22,8 @@ pass = "env(SMTP_PASSWORD)"
 admin_email = "shaikmahammadshahidafrid@gmail.com"
 sender_name = "CampusBridge AI Pilot"
 `);
-const command=`npm.cmd exec --yes --ignore-scripts --package=supabase@2.121.0 -- supabase config push --workdir "${fileURLToPath(workdir)}" --project-ref gkaxpmburwzzxvxygmzg --yes --output-format json`;
+const workdirPath=fileURLToPath(workdir).replaceAll('\\','/').replace(/\/$/,'');
+const command=`npm.cmd exec --yes --ignore-scripts --package=supabase@2.121.0 -- supabase config push --workdir "${workdirPath}" --project-ref gkaxpmburwzzxvxygmzg --yes --output-format json`;
 const result=spawnSync(command,{shell:true,env:{...process.env,SMTP_PASSWORD:secret},encoding:'utf8',windowsHide:true});
 await writeFile(new URL('.local/smtp-config-push.log',root),(result.stdout||'')+(result.stderr||''));
 if(result.status!==0){console.error('SMTP configuration did not complete. Private diagnostics saved locally.');process.exit(1);}

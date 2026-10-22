@@ -22,7 +22,11 @@ hook prevents direct Auth API bypass. Live generated-token tests verify wrong,
 reused, wrong-purpose and expired codes, password replacement and HttpOnly signup
 sessions. Reset uses an isolated server client and creates no browser session.
 `verification/auth-otp-verification.json` is security evidence, not inbox delivery
-evidence. Google SMTP app-password setup is pending in the ignored `.local/smtp.env`;
+evidence. Google SMTP and both templates are now configured; TLS/authentication
+passed (`verification/smtp-verification.json`). User confirmed signup OTP delivery
+and verification in their college inbox; manual recovery email/reset confirmation
+is pending (`verification/auth-inbox-verification.json`).
+Credentials are stored only in the ignored `.local/smtp.env` and Supabase's secret settings;
 `node scripts/configure-smtp.mjs` applies the prepared sender/templates once supplied.
 Never enter the normal Google password. Personal Gmail is for this limited pilot;
 use a dedicated transactional sender before a larger rollout.

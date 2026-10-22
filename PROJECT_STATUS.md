@@ -20,15 +20,17 @@ denial and a guarded six-minute-old synthetic token rejection. Fixtures signed o
 and removed. Evidence `verification/auth-otp-verification.json`; these tests use
 admin-generated tokens and do NOT send email.
 
-Email delivery PENDING USER: user requested help configuring a provider. Prepared
-Gmail SMTP (smtp.gmail.com:465) from the intended project Gmail. User must create
-Google app password and save `SMTP_PASSWORD` in ignored `.local/smtp.env`; requested
-through async question. `web/scripts/configure-smtp.mjs` loads it privately, then
-pushes the sender and OTP email templates to the verified Supabase project. Normal
-Google password must never be used. Templates are in `supabase/templates/`; the
-default SMTP provider rejected custom templates so those bodies are NOT live yet.
-No email has been sent to real college students. Test with a user-owned college
-inbox after SMTP is configured; never substitute admin token tests for delivery.
+Email sender CONFIGURED: user requested help configuring a provider. Configured
+Gmail SMTP (smtp.gmail.com:465) from the intended project Gmail. User generated the
+Google app password and saved it privately in `.local/smtp.env`, then replied saved.
+`web/scripts/configure-smtp.mjs` successfully applied SMTP and both OTP templates.
+Google TLS certificate and SMTP authentication tests PASS; evidence
+`verification/smtp-verification.json`. No test email was sent by that transport test.
+User confirmed signup OTP arrived and verified in their own college inbox through
+the live app. Requested a final Forgot password → email OTP → new password → sign-in
+check; response is pending. Evidence `verification/auth-inbox-verification.json`.
+Never substitute
+admin-generated token tests or SMTP authentication for inbox delivery confirmation.
 
 Current flow remains v0.3.0; only web/auth changed. Complete source delivery is
 v0.3.1; Vercel app keeps the existing production alias.
@@ -54,8 +56,9 @@ All fixtures were removed. Real Auth/isolation/HTTP security tests also passed.
 
 Security advisors now show only four intentionally authenticated, authorization-
 checked ticket/article RPCs; the setup-created anonymous RLS helper grant was
-revoked. Seven Node/PostgreSQL tests plus five flow parser tests pass. No real
-student/staff/admin accounts or memberships have been provisioned.
+revoked. Nine Node/PostgreSQL tests plus five flow parser tests pass. The user
+signed up a real student account and verified their college email. No staff/admin
+memberships were automatically assigned.
 
 Hosting: user chose Vercel. CLI sign-in VERIFIED for intended account
 `shaikmahammadshahidafrid@gmail.com`, team `shahid-afrids-projects-470a8506` (Hobby).

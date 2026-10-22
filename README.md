@@ -21,8 +21,9 @@ Student accounts accept only `@rgmcet.edu.in`. Signup verification and password
 recovery use six-digit, one-time email codes that expire after five minutes.
 The domain restriction is also enforced by a private Supabase Auth signup hook.
 The live OTP security tests pass (`verification/auth-otp-verification.json`).
-Email delivery still awaits the operator's Gmail SMTP app password; OTP templates
-are prepared but Supabase cannot apply them using its default mail provider.
+Gmail SMTP and both OTP email templates are configured. TLS and SMTP authentication
+passed. The user confirmed a signup OTP reached their college inbox and verified.
+Manual recovery email/reset confirmation is pending; reset API security tests pass.
 Staff/admin roles require
 the project operator to verify a user's UUID and assign database permissions.
 

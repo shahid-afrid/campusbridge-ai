@@ -1,0 +1,10 @@
+{
+  "host": "smtp.gmail.com",
+  "port": 465,
+  "tlsCertificateVerified": true,
+  "smtpAuthenticationPassed": true,
+  "supabaseConfigurationAccepted": true,
+  "otpTemplatesApplied": true,
+  "inboxDeliveryConfirmed": false,
+  "noTestMailSent": true
+}

@@ -35,8 +35,10 @@ Migration 3 revokes public/anonymous execution of the setup-created RLS helper.
 Migration 4 adds a private security-invoker college-email signup hook, callable only
 by `supabase_auth_admin`. The enabled Auth hook blocks direct non-college signups.
 All four migrations are applied and tracked. Auth OTP expiry=300 seconds, length=6.
-Signup/recovery templates show the code and five-minute expiry; applying the email
-templates and inbox delivery currently require the pending private Gmail SMTP setup.
+Signup/recovery templates show the code and five-minute expiry and are applied.
+Private Gmail SMTP is configured; transport TLS/authentication checks pass.
+User confirmed signup OTP delivery and verification in their college inbox.
+Manual password-recovery delivery confirmation is pending.
 The app, real Auth and Edge result delivery are live-tested; see
 `../verification/live-workflow.json`. Test fixtures are removed after verification.
 Security-advisor warnings for the four authenticated RPCs are intentional: each
