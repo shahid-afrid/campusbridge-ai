@@ -11,7 +11,7 @@ const users=[];
 try {
  for(let i=0;i<2;i++){
   const password=randomBytes(32).toString('hex');
-  const email=`cb-auth-${testRun}-${i}@example.invalid`;
+  const email=`cb-auth-${testRun}-${i}@rgmcet.edu.in`;
   const created=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{role:'admin',campusbridge_test_run:testRun}});
   assert.equal(created.error,null,'create isolated synthetic Auth fixture');
   users.push({id:created.data.user.id,email,password});

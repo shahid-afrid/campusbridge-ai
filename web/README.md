@@ -15,6 +15,18 @@ control is disabled in Work settings. Vercel is LIVE at
 https://campusbridge-ai-snowy.vercel.app ; production HTTP/Auth/workflow tests pass
 (`../verification/production-workflow.json`). Email signup delivery is unverified.
 
+Web v0.3.1 adds college-domain-only signup/login/recovery, six-digit signup OTP,
+forgot-password OTP/reset forms, resend cooldowns and a five-minute countdown.
+Supabase expiry is 300 seconds and confirmation is required. The private signup
+hook prevents direct Auth API bypass. Live generated-token tests verify wrong,
+reused, wrong-purpose and expired codes, password replacement and HttpOnly signup
+sessions. Reset uses an isolated server client and creates no browser session.
+`verification/auth-otp-verification.json` is security evidence, not inbox delivery
+evidence. Google SMTP app-password setup is pending in the ignored `.local/smtp.env`;
+`node scripts/configure-smtp.mjs` applies the prepared sender/templates once supplied.
+Never enter the normal Google password. Personal Gmail is for this limited pilot;
+use a dedicated transactional sender before a larger rollout.
+
 ## Run locally
 
 Use Node >=22.18. From this folder:
@@ -88,6 +100,6 @@ the first arbitrary signup an administrator. No real roles have been assigned.
 
 No background recovery worker is deployed yet. Persisted pending/unconfirmed runs
 can be manually retried after five minutes; a process crash cannot erase the
-saved ticket. Retention, account export/deletion, password recovery UI, staff
+saved ticket. Retention, account export/deletion, staff
 invitation management and production privacy arrangements remain launch work.
 All policies and department destinations are explicitly sample/tester data.

@@ -11,7 +11,7 @@ const admin=createClient(url,process.env.SUPABASE_SECRET_KEY,{auth:{persistSessi
 const base=process.env.APP_TEST_URL||'http://localhost:3000',testRun=randomUUID(),users=[],evidence=[];
 const evidenceFile=new URL(`../../verification/${base.startsWith('https:')?'production':'live'}-workflow.json`,import.meta.url);
 async function account(label){
- const password=randomBytes(32).toString('hex'),email=`cb-flow-${testRun}-${label}@example.invalid`;
+ const password=randomBytes(32).toString('hex'),email=`cb-flow-${testRun}-${label}@rgmcet.edu.in`;
  const created=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{campusbridge_test_run:testRun}});
  assert.equal(created.error,null,'create isolated workflow fixture');
  const user={id:created.data.user.id,email,password};users.push(user);

@@ -1,5 +1,6 @@
 import {NextResponse} from 'next/server';
 import {sessionClient} from './supabase';
+import {collegeEmail} from './auth-validation';
 export class ApiError extends Error { constructor(public status:number,public code:string,message:string) {super(message);} }
 export function json(value:unknown,status=200) {return NextResponse.json(value,{status,headers:{'Cache-Control':'private, no-store'}});}
 export function checkOrigin(request:Request) {
@@ -17,6 +18,7 @@ export async function body(request:Request,max=16000):Promise<Record<string,unkn
 export async function requireUser() {
   const db=await sessionClient(); const {data,error}=await db.auth.getUser();
   if(error||!data.user) throw new ApiError(401,'UNAUTHORIZED','Please sign in to continue.');
+  collegeEmail(data.user.email);
   const profile=await db.from('profiles').select('id,display_name,role').eq('id',data.user.id).single();
   if(profile.error) throw new ApiError(503,'PROFILE_UNAVAILABLE','Your profile could not be loaded. Please try again.');
   return {db,user:data.user,profile:profile.data};
@@ -31,6 +33,9 @@ export function databaseError(error:{message:string;code?:string}|null) {
 }
 export function failure(error:unknown) {
   if(error instanceof ApiError)return json({error:{code:error.code,message:error.message}},error.status);
+  if(error instanceof Error && error.message==='COLLEGE_EMAIL_REQUIRED')return json({error:{code:'COLLEGE_EMAIL_REQUIRED',message:'Use your college email ending in @rgmcet.edu.in.'}},422);
+  if(error instanceof Error && error.message==='INVALID_PASSWORD')return json({error:{code:'INVALID_PASSWORD',message:'Use a password of 12–128 characters.'}},422);
+  if(error instanceof Error && error.message==='INVALID_OTP')return json({error:{code:'INVALID_OTP',message:'Enter the six-digit code from your email.'}},422);
   if(error instanceof Error && ['INVALID_INPUT','INVALID_RESULT','INVALID_CATEGORY','INVALID_SOURCE'].includes(error.message))return json({error:{code:'INVALID_INPUT',message:'Check the submitted values and try again.'}},422);
   if(error instanceof Error && ['NOT_CONFIGURED','CALLBACK_NOT_CONFIGURED'].includes(error.message))return json({error:{code:'SETUP_REQUIRED',message:'The pilot connection is being configured. Please try again later.'}},503);
   console.error('CampusBridge request failed');

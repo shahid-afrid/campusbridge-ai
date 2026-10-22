@@ -3,6 +3,10 @@ import {createServerClient} from '@supabase/ssr';
 import {createClient} from '@supabase/supabase-js';
 import {cookies} from 'next/headers';
 export function configured() { return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY); }
+export function publicAuthClient() {
+  if(!configured())throw new Error('NOT_CONFIGURED');
+  return createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!,process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+}
 export async function sessionClient() {
   const store=await cookies();
   if(!configured()) throw new Error('NOT_CONFIGURED');

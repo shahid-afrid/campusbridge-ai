@@ -4,6 +4,35 @@ Updated: 22 October 2026, India time.
 
 ## Latest checkpoint — persistent app integration verified
 
+### Auth update — web v0.3.1
+
+User requested only `@rgmcet.edu.in` student accounts and five-minute OTPs for
+signup/password recovery. Implemented/deployed signup verification, resend,
+forgot/reset-password forms and strict server validation. Supabase's OTP expiry
+is 300 seconds, length6, confirmations required. Fourth migration
+`20261022092148_college_email_signup_hook.sql` is LIVE and migration history repaired.
+Private, security-invoker before-user-created hook rejects other domains, including
+direct Auth API signup. Authenticated app routes check the user's domain too.
+
+Nine local tests/build pass. Live OTP tests passed wrong/reused/wrong-purpose codes,
+signup confirmation/HttpOnly session, recovery password replacement, old-password
+denial and a guarded six-minute-old synthetic token rejection. Fixtures signed out
+and removed. Evidence `verification/auth-otp-verification.json`; these tests use
+admin-generated tokens and do NOT send email.
+
+Email delivery PENDING USER: user requested help configuring a provider. Prepared
+Gmail SMTP (smtp.gmail.com:465) from the intended project Gmail. User must create
+Google app password and save `SMTP_PASSWORD` in ignored `.local/smtp.env`; requested
+through async question. `web/scripts/configure-smtp.mjs` loads it privately, then
+pushes the sender and OTP email templates to the verified Supabase project. Normal
+Google password must never be used. Templates are in `supabase/templates/`; the
+default SMTP provider rejected custom templates so those bodies are NOT live yet.
+No email has been sent to real college students. Test with a user-owned college
+inbox after SMTP is configured; never substitute admin token tests for delivery.
+
+Current flow remains v0.3.0; only web/auth changed. Complete source delivery is
+v0.3.1; Vercel app keeps the existing production alias.
+
 This section supersedes the historical notes below. Next.js 16.4.2 / React 19.3.1
 app in `web/` is built, with student Auth, own tickets/conversations, a department
 staff queue/replies and admin sample-article review. Server-only HttpOnly sessions;

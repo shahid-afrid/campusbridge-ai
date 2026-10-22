@@ -6,7 +6,7 @@ test('PostgreSQL executes migrations and the access/workflow abuse cases',async(
  const db=new PGlite();
  try {
   // Only the Supabase-managed Auth boundary is reproduced here; RLS and SQL are real PostgreSQL.
-  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;
+  await db.exec(`create role anon;create role authenticated;create role service_role bypassrls;create role supabase_auth_admin;
    create schema auth;grant usage on schema auth to authenticated;
    create table auth.users(id uuid primary key,email text,raw_user_meta_data jsonb);
    create function auth.uid() returns uuid language sql stable as $$select (nullif(current_setting('request.jwt.claims',true),'')::jsonb->>'sub')::uuid$$;
@@ -20,6 +20,17 @@ test('PostgreSQL executes migrations and the access/workflow abuse cases',async(
   await db.exec(await readFile(new URL('../../supabase/migrations/20261022085400_restrict_auto_rls_function.sql',import.meta.url),'utf8'));
   const grants=await db.query<{anon:boolean;authenticated:boolean}>(`select has_function_privilege('anon','public.rls_auto_enable()','execute') as anon,has_function_privilege('authenticated','public.rls_auto_enable()','execute') as authenticated`);
   assert.deepEqual(grants.rows,[{anon:false,authenticated:false}]);
+  await db.exec(await readFile(new URL('../../supabase/migrations/20261022092148_college_email_signup_hook.sql',import.meta.url),'utf8'));
+  await db.exec('set role supabase_auth_admin;');
+  const college=await db.query<{result:object}>('select private.college_email_signup($1::jsonb) as result',[JSON.stringify({user:{email:'student@rgmcet.edu.in'}})]);
+  assert.deepEqual(college.rows,[{result:{}}]);
+  for(const email of ['student@gmail.com','student@rgmcet.edu.in.evil.com','student@sub.rgmcet.edu.in','student@rgmcet.edu.in@evil.com','']){
+   const rejected=await db.query<{result:{error:{http_code:number}}}>('select private.college_email_signup($1::jsonb) as result',[JSON.stringify({user:{email}})]);
+   assert.equal(rejected.rows[0].result.error.http_code,403);
+  }
+  await db.exec('reset role;');
+  const hookGrant=await db.query<{anon:boolean;authenticated:boolean}>(`select has_function_privilege('anon','private.college_email_signup(jsonb)','execute') as anon,has_function_privilege('authenticated','private.college_email_signup(jsonb)','execute') as authenticated`);
+  assert.deepEqual(hookGrant.rows,[{anon:false,authenticated:false}]);
   const operations=await db.exec(await readFile(new URL('../../supabase/tests/operations.sql',import.meta.url),'utf8'));
   assert.match(JSON.stringify(operations.at(-1)?.rows),/PASS:/);
   const clean=await db.query<{users:number;tickets:number}>(`select (select count(*)::int from auth.users) as users,(select count(*)::int from public.tickets) as tickets`);

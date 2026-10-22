@@ -32,6 +32,11 @@ Never run tests against an unverified project or replace fixture IDs with real u
 Migration 2 adds authenticated, authorization-checked transactional ticket submission,
 retry, staff reply and admin sample-article RPCs; completion is service-only.
 Migration 3 revokes public/anonymous execution of the setup-created RLS helper.
+Migration 4 adds a private security-invoker college-email signup hook, callable only
+by `supabase_auth_admin`. The enabled Auth hook blocks direct non-college signups.
+All four migrations are applied and tracked. Auth OTP expiry=300 seconds, length=6.
+Signup/recovery templates show the code and five-minute expiry; applying the email
+templates and inbox delivery currently require the pending private Gmail SMTP setup.
 The app, real Auth and Edge result delivery are live-tested; see
 `../verification/live-workflow.json`. Test fixtures are removed after verification.
 Security-advisor warnings for the four authenticated RPCs are intentional: each

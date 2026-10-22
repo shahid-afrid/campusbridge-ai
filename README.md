@@ -17,7 +17,13 @@ Automate → signed Supabase Edge callback → saved ticket result.
 The live app's FAQ, staff routing/reply and clarification paths were tested using
 real Supabase Auth and cloud UiPath execution. See `verification/production-workflow.json`.
 Tests use isolated synthetic accounts; no real student/staff memberships are seeded.
-Sign up and confirm your email to use a student account. Staff/admin roles require
+Student accounts accept only `@rgmcet.edu.in`. Signup verification and password
+recovery use six-digit, one-time email codes that expire after five minutes.
+The domain restriction is also enforced by a private Supabase Auth signup hook.
+The live OTP security tests pass (`verification/auth-otp-verification.json`).
+Email delivery still awaits the operator's Gmail SMTP app password; OTP templates
+are prepared but Supabase cannot apply them using its default mail provider.
+Staff/admin roles require
 the project operator to verify a user's UUID and assign database permissions.
 
 Local setup and limits: `web/README.md`. Database operations: `supabase/README.md`.
@@ -26,7 +32,7 @@ Continuation details: `PROJECT_STATUS.md`. Do not commit or distribute `.local`,
 belong in Vercel's secret store; source archives contain placeholders only.
 
 This is a labelled sample/tester pilot, not an official college service. No external
-staff notification is sent. Browser records poll every4–5seconds. Password recovery,
+staff notification is sent. Browser records poll every4–5seconds.
 attachments, retention/export/deletion flows and a background recovery worker are
 not included. Fresh authenticated browser visual checks remain unverified because
 browser control is disabled in Work settings.
