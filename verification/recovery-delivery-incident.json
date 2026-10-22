@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-22",
+  "base": "https://campusbridge-ai-snowy.vercel.app",
+  "observedProviderError": "over_email_send_rate_limit",
+  "providerStatus": 429,
+  "deliveryWasBlockedBeforeSmtp": true,
+  "unknownAddressResponseRemainsGeneric": true,
+  "smtpCredentialsChanged": false,
+  "requestedEmailQuotaPerHour": 60,
+  "quotaChangeReportedByUser": true,
+  "savedQuotaValueConfirmed": false,
+  "probeImmediatelyAfterReportedChange": "429 over_email_send_rate_limit",
+  "freshRecoveryDeliveryVerified": false,
+  "managementLimitations": ["CLI reports auth.rate_limit.email_sent as unmanaged", "Supabase connector query denied", "Browser control disabled"]
+}

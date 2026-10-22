@@ -25,6 +25,12 @@ Web v0.3.2 updates the final reset step: the recovery client changes the passwor
 and revokes sessions, then a separate normal password sign-in verifies the new
 password and issues HttpOnly cookies. Successful reset opens the dashboard without
 requiring a second password entry. Show password is available on all password forms.
+Web v0.3.3 diagnoses recovery delivery blocked by Supabase's email quota (HTTP429
+`over_email_send_rate_limit`). Public recovery feedback stays identical for unknown
+and registered addresses and mentions delivery limits; server logs include only
+provider code/status. Email sending quota must be changed in the Supabase dashboard:
+CLI2.121.0 does not manage this field. Requested pilot quota60/hour; user confirmation
+is pending. OTP expiry and per-address resend intervals are unchanged.
 `verification/auth-otp-verification.json` is security evidence, not inbox delivery
 evidence. Google SMTP and both templates are now configured; TLS/authentication
 passed (`verification/smtp-verification.json`). User confirmed signup OTP delivery

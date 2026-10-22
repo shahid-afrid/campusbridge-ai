@@ -8,6 +8,29 @@ Updated: 22 October 2026, India time.
 
 ### Password reset follow-up — web v0.3.2
 
+### Recovery email delivery follow-up — web v0.3.3
+
+User did not receive a fresh recovery code. Vercel runtime logged recovery send
+failures. One controlled Auth recovery request for the sole confirmed non-test
+college account returned HTTP429, code `over_email_send_rate_limit`; no email was
+sent. A deliberately unknown random college address returned accepted, confirming
+why the app must keep a uniform public recovery response. Provider error code/status
+are now logged without email/OTP/password data. Public response explicitly makes
+delivery conditional and mentions delivery limits; resend uses generic 429/503 errors.
+Ten tests/build pass. Five-minute OTP expiry and one-minute resend interval unchanged.
+
+Email quota change PENDING USER: asked user to open the verified project's Auth →
+Rate limits and, if below60/hour, set email sending to60/hour and report saved value.
+CLI2.121.0 reports `auth.rate_limit.email_sent` UNMANAGED, so config push cannot
+change it. Supabase connector log query denied permission, browser control disabled.
+Current quota has NOT been read/changed; do not claim it was2 or30 based on defaults.
+User replied done to the quota change step, but one immediate controlled retry still
+returned429. Asked which number is actually saved after refreshing the specific
+email-sending limit field; response pending. Allow propagation, then one retry only.
+Evidence: `verification/recovery-delivery-incident.json`. After user saves, send at
+most one controlled recovery request, check accepted status, and have user confirm
+arrival/reset dashboard. Do not repeatedly request codes or bypass rate protection.
+
 User confirmed recovery email arrived and the app displayed the password-change
 success message, but a later manual sign-in returned 401. Fresh isolated live tests
 confirmed that reset updates the password and the new password signs in; the precise

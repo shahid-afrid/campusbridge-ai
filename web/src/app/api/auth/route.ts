@@ -1,14 +1,17 @@
 import {sessionClient,publicAuthClient} from '@/lib/supabase';
 import {body,checkOrigin,json,failure,ApiError} from '@/lib/http';
 import {collegeEmail,password,otp,OTP_SECONDS} from '@/lib/auth-validation';
+import {deliveryFailure} from '@/lib/auth-delivery';
 export async function POST(request:Request) {try {
   checkOrigin(request);const input=await body(request,5000);
   if(input.action==='logout'){const db=await sessionClient();const {error}=await db.auth.signOut();if(error)throw new ApiError(503,'AUTH_UNAVAILABLE','Please try signing out again.');return json({ok:true});}
   const email=collegeEmail(input.email);
   if(input.action==='forgot') {
     const db=publicAuthClient();const {error}=await db.auth.resetPasswordForEmail(email);
-    if(error)console.error('CampusBridge recovery email request failed');
-    return json({message:'If this email belongs to an account, a code will be sent. Check your inbox and spam folder.',expiresIn:OTP_SECONDS});
+    const delivery=deliveryFailure(error);
+    if(delivery)console.error('CampusBridge recovery email request failed',{code:error?.code,status:delivery.status});
+    // Keep the same public response when an address is unknown or delivery is limited.
+    return json({message:'Request received. If this is a registered college email and delivery is available, a code will arrive. Check spam too. If no code arrives, wait before retrying; delivery limits can delay email.',expiresIn:OTP_SECONDS});
   }
   if(input.action==='reset') {
     const newPassword=password(input.password),token=otp(input.code),db=publicAuthClient();
@@ -31,7 +34,7 @@ export async function POST(request:Request) {try {
   }
   if(input.action==='resend-signup') {
     const {error}=await publicAuthClient().auth.resend({type:'signup',email});
-    if(error)throw new ApiError(error.status===429?429:503,'EMAIL_UNAVAILABLE','A code could not be sent. Wait a minute and try again.');
+    const delivery=deliveryFailure(error);if(delivery)throw new ApiError(delivery.status,delivery.code,delivery.message);
     return json({message:'Check your college inbox for a new code.',expiresIn:OTP_SECONDS});
   }
   if(input.action==='signup') {
