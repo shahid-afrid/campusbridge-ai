@@ -8,7 +8,7 @@ Updated: 22 October 2026, India time.
 
 ### Password reset follow-up — web v0.3.2
 
-### Recovery email delivery follow-up — web v0.3.3
+### Recovery email delivery follow-up — web v0.3.3 — RESOLVED
 
 User did not receive a fresh recovery code. Vercel runtime logged recovery send
 failures. One controlled Auth recovery request for the sole confirmed non-test
@@ -19,17 +19,16 @@ are now logged without email/OTP/password data. Public response explicitly makes
 delivery conditional and mentions delivery limits; resend uses generic 429/503 errors.
 Ten tests/build pass. Five-minute OTP expiry and one-minute resend interval unchanged.
 
-Email quota change PENDING USER: asked user to open the verified project's Auth →
-Rate limits and, if below60/hour, set email sending to60/hour and report saved value.
+Email quota change COMPLETE: user saved100 emails/hour in the verified project's
+Auth → Rate limits dashboard. Initial request was60/hour; user chose100/hour.
 CLI2.121.0 reports `auth.rate_limit.email_sent` UNMANAGED, so config push cannot
 change it. Supabase connector log query denied permission, browser control disabled.
-Current quota has NOT been read/changed; do not claim it was2 or30 based on defaults.
-User replied done to the quota change step, but one immediate controlled retry still
-returned429. Asked which number is actually saved after refreshing the specific
-email-sending limit field; response pending. Allow propagation, then one retry only.
-Evidence: `verification/recovery-delivery-incident.json`. After user saves, send at
-most one controlled recovery request, check accepted status, and have user confirm
-arrival/reset dashboard. Do not repeatedly request codes or bypass rate protection.
+Do not claim the prior quota was2 or30 based on defaults. An immediate retry after
+the initial change still returned429; a later controlled recovery request was
+accepted. User then confirmed the fresh code arrived, reset opened the dashboard,
+and sign-in/sign-out worked with the new password. User-confirmed saved quota100/hour.
+Evidence: `verification/recovery-delivery-incident.json` and
+`verification/auth-inbox-verification.json`. No further email requests are needed.
 
 User confirmed recovery email arrived and the app displayed the password-change
 success message, but a later manual sign-in returned 401. Fresh isolated live tests

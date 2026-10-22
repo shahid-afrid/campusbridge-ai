@@ -8,8 +8,10 @@
   "smtpCredentialsChanged": false,
   "requestedEmailQuotaPerHour": 60,
   "quotaChangeReportedByUser": true,
-  "savedQuotaValueConfirmed": false,
+  "savedQuotaValueConfirmedByUser": 100,
   "probeImmediatelyAfterReportedChange": "429 over_email_send_rate_limit",
-  "freshRecoveryDeliveryVerified": false,
+  "laterControlledRecoveryRequestAccepted": true,
+  "freshRecoveryDeliveryVerifiedByUser": true,
+  "resetDashboardAndNewPasswordSignInVerifiedByUser": true,
   "managementLimitations": ["CLI reports auth.rate_limit.email_sent as unmanaged", "Supabase connector query denied", "Browser control disabled"]
 }

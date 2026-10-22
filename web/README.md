@@ -29,13 +29,15 @@ Web v0.3.3 diagnoses recovery delivery blocked by Supabase's email quota (HTTP42
 `over_email_send_rate_limit`). Public recovery feedback stays identical for unknown
 and registered addresses and mentions delivery limits; server logs include only
 provider code/status. Email sending quota must be changed in the Supabase dashboard:
-CLI2.121.0 does not manage this field. Requested pilot quota60/hour; user confirmation
-is pending. OTP expiry and per-address resend intervals are unchanged.
+CLI2.121.0 does not manage this field. User saved100 emails/hour, then confirmed
+delivery/reset/sign-in/sign-out worked. A controlled recovery request was also
+accepted after the change. OTP expiry and per-address resend intervals are unchanged.
 `verification/auth-otp-verification.json` is security evidence, not inbox delivery
 evidence. Google SMTP and both templates are now configured; TLS/authentication
 passed (`verification/smtp-verification.json`). User confirmed signup OTP delivery
-and verification in their college inbox; manual recovery email/reset confirmation
-is pending (`verification/auth-inbox-verification.json`).
+and verification in their college inbox. Recovery email, reset opening the dashboard,
+and subsequent sign-in/sign-out with the new password are also user-confirmed
+(`verification/auth-inbox-verification.json`).
 Credentials are stored only in the ignored `.local/smtp.env` and Supabase's secret settings;
 `node scripts/configure-smtp.mjs` applies the prepared sender/templates once supplied.
 Never enter the normal Google password. Personal Gmail is for this limited pilot;

@@ -3,11 +3,12 @@
   "base": "https://campusbridge-ai-snowy.vercel.app",
   "source": "User confirmation in this chat after testing their own college inbox",
   "signupOtpArrivedAndVerified": true,
-  "passwordResetEmailAndNewPasswordVerified": null,
+  "passwordResetEmailAndNewPasswordVerified": true,
   "passwordResetEmailArrived": true,
   "passwordResetSuccessMessageShown": true,
   "previousManualSignInAfterReset": "User reported password rejected; exact cause not established",
-  "postFixUserRetest": null,
+  "postFixUserRetest": "Reset email arrived, dashboard opened, and sign-in/sign-out worked with the new password",
+  "emailSendingQuotaPerHourReportedByUser": 100,
   "automatedSecurityEvidence": "auth-otp-verification.json",
   "transportEvidence": "smtp-verification.json"
 }

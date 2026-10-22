@@ -23,7 +23,8 @@ The domain restriction is also enforced by a private Supabase Auth signup hook.
 The live OTP security tests pass (`verification/auth-otp-verification.json`).
 Gmail SMTP and both OTP email templates are configured. TLS and SMTP authentication
 passed. The user confirmed a signup OTP reached their college inbox and verified.
-Manual recovery email/reset confirmation is pending; reset API security tests pass.
+The user also confirmed recovery email delivery, reset opening the dashboard, and
+sign-in/sign-out with the new password. Email sending quota is100/hour (user-confirmed).
 Staff/admin roles require
 the project operator to verify a user's UUID and assign database permissions.
 

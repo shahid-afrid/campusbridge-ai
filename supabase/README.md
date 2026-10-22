@@ -38,7 +38,9 @@ All four migrations are applied and tracked. Auth OTP expiry=300 seconds, length
 Signup/recovery templates show the code and five-minute expiry and are applied.
 Private Gmail SMTP is configured; transport TLS/authentication checks pass.
 User confirmed signup OTP delivery and verification in their college inbox.
-Manual password-recovery delivery confirmation is pending.
+User also confirmed password-recovery delivery, dashboard access after reset and
+sign-in/sign-out with the new password. Dashboard email quota is100/hour as reported
+by the user; CLI config push does not manage that setting.
 The app, real Auth and Edge result delivery are live-tested; see
 `../verification/live-workflow.json`. Test fixtures are removed after verification.
 Security-advisor warnings for the four authenticated RPCs are intentional: each
