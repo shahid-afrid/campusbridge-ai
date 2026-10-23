@@ -1,8 +1,10 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import {useEffect,useState, type FormEvent} from 'react';
 import {useRouter} from 'next/navigation';
-import {ArrowRight,GraduationCap,ShieldCheck} from 'lucide-react';
+import {ArrowRight,ShieldCheck} from 'lucide-react';
+import {Brand} from './brand';
 import {api,ErrorNotice} from './workspace';
 import {OTP_SECONDS} from '@/lib/auth-validation';
 type Mode='login'|'signup'|'verify'|'forgot'|'reset';
@@ -36,8 +38,8 @@ export default function Login(){
   const description={login:'Sign in to pick up where you left off.',signup:'Use your @rgmcet.edu.in email. We’ll send a verification code.',verify:'Enter the six-digit code from your college inbox.',forgot:'Enter your registered college email to request a reset code.',reset:'Enter the code from your email and choose a new password.'}[mode];
   const button={login:'Sign in',signup:'Send verification code',verify:'Verify email',forgot:'Send reset code',reset:'Reset password'}[mode];
   return <main id="main" className="login-page">
-    <section className="login-story"><Link href="/" className="brand"><span className="brand-mark"><GraduationCap/></span>CampusBridge AI</Link><div><span className="eyebrow">ONE CAMPUS. ONE PLATFORM.</span><h1>A little guidance.<br/>A lot less guesswork.</h1><p>Find your next step, reach the right people, and keep your campus requests moving.</p><div className="login-principles"><span><ShieldCheck/>Private by design</span><span><ArrowRight/>Clear next steps</span></div></div><small>Sample policies · invited staff testers · no official college affiliation</small></section>
-    <section className="login-form-panel"><Link href="/" className="back-link">← Back to CampusBridge</Link><div className="login-form"><span className="eyebrow">YOUR COLLEGE SUPPORT SPACE</span><h2>{title}</h2><p>{description}</p><ErrorNotice message={error}/>
+    <section className="login-story"><Brand/><div className="login-campus-image"><Image src="/images/rgmcet-garden.png" alt="RGMCET garden and central pavilion" fill priority sizes="(max-width: 760px) 100vw, 50vw"/></div><div className="login-story-copy"><h2>Your campus.<br/>Your next step.</h2><p>Find guidance, reach the right people, and pick up every conversation where you left off.</p><span className="login-privacy"><ShieldCheck size={18}/>Your requests stay private.</span></div><small>Independent pilot · Sample policies · Invited staff testers</small></section>
+    <section className="login-form-panel"><Link href="/" className="back-link">← Back to CampusBridge</Link><div className="login-form"><h1>{title}</h1><p>{description}</p><ErrorNotice message={error}/>
       <form key={mode} onSubmit={submit}>
         <label htmlFor="email">College email address</label><input id="email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="yourid@rgmcet.edu.in" value={email} onChange={e=>setEmail(e.target.value)} readOnly={verifying} aria-describedby="email-help"/><small id="email-help">Only @rgmcet.edu.in addresses are accepted.</small>
         {verifying&&<><label htmlFor="code">Six-digit email code</label><input id="code" name="code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" minLength={6} maxLength={6} required aria-describedby="code-help"/><small id="code-help">{seconds>0?`Code expires in ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}.`:'This code has expired. Request a new code.'}</small></>}

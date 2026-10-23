@@ -1,5 +1,31 @@
 # CampusBridge AI — continuation checkpoint
 
+## Academic UI release — 23 October 2026 — web v0.4.0
+
+Academic/professional redesign requested by the user, using all five named design skills.
+User-supplied RGMCET crest and garden photo now appear on landing/login; shared brand,
+self-hosted Fraunces/Source Sans 3 (OFL licenses included), green/ivory tokens and quieter
+workspace styling cover dashboard, asking, tickets, conversations, staff and admin.
+Responsive navigation supports Escape and focus return. Native FAQ disclosures, visible
+focus, 44px controls and reduced-motion CSS are present. Pilot disclosure retained.
+
+Live: https://campusbridge-ai-snowy.vercel.app . Vercel deployment
+`dpl_HamHtMxUc73xr32GtTDmSeXFsjeN` READY, aliased to existing production URL.
+UiPath remains v0.3.0. No database, auth API, SMTP or workflow changes.
+Deployment staging now includes public assets/fonts, required by the new local font imports.
+
+Validation: 10 existing tests PASS; typecheck and optimized build PASS; landing source
+taste-skill lint 0 FAIL/0 WARN. CUA browser review at 1440/768/390, actual font/image
+rendering, FAQ expansion, signup/password visibility/recovery entry, mobile navigation,
+Escape/focus return, question suggestions, search and status filtering. Workspace visuals
+used a read-only local synthetic fixture proxy, never real student records. Full taste-skill
+browser inspector was not run; browser verification used the available CUA surface.
+Live public page/login/assets and existing HTTP/security rejection checks PASS.
+No new OTP emails, real ticket submissions or UiPath executions were triggered by this UI check.
+Evidence: `verification/ui-academic/`. Not a full accessibility audit or new demand validation.
+
+The historical notes below retain previous checkpoints; this section supersedes UI/version details.
+
 Updated: 22 October 2026, India time.
 
 ## Latest checkpoint — persistent app integration verified
