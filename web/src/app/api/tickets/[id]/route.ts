@@ -2,13 +2,16 @@ import {after} from 'next/server';
 import {body,checkOrigin,requireUser,json,failure,databaseError,ApiError} from '@/lib/http';
 import {isUuid,text} from '@/lib/contracts';
 import {dispatchRun} from '@/lib/dispatch';
+import {serviceClient} from '@/lib/supabase';
 type Context={params:Promise<{id:string}>};
 export async function GET(_request:Request,context:Context){try {
   const {id}=await context.params;if(!isUuid(id))throw new ApiError(404,'NOT_FOUND','Request not found.');const {db}=await requireUser();
   const ticket=await db.from('tickets').select('*').eq('id',id).maybeSingle();databaseError(ticket.error);
   if(!ticket.data)throw new ApiError(404,'NOT_FOUND','Request not found.');
   const messages=await db.from('ticket_messages').select('id,kind,body,created_at').eq('ticket_id',id).order('created_at').limit(200);databaseError(messages.error);
-  return json({ticket:ticket.data,messages:messages.data});
+  // Ticket visibility was checked with the caller's RLS session before reading its run.
+  const run=ticket.data.active_run_id?await serviceClient().from('automation_runs').select('state,attempt,created_at,dispatched_at,completed_at,error_code').eq('id',ticket.data.active_run_id).eq('ticket_id',id).maybeSingle():{data:null,error:null};databaseError(run.error);
+  return json({ticket:ticket.data,messages:messages.data,run:run.data});
 }catch(error){return failure(error);}}
 export async function POST(request:Request,context:Context){try {
   checkOrigin(request);const {id}=await context.params;if(!isUuid(id))throw new Error('INVALID_INPUT');

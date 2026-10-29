@@ -3,13 +3,18 @@
 Student helpdesk pilot: verified sample-policy answers, department queues and
 persistent student/staff conversations.
 
+Web v0.5.0 adds a demonstration **opportunity → saved action plan → blocked prerequisite →
+UiPath department routing → staff reply → student progress** journey. Start at `/opportunities`.
+The source brief and deadline are synthetic; completion is self-reported, never an official
+application or document outcome. See [the demonstration runbook](web/DEMO_RUNBOOK.md).
+
 **Live app:** https://campusbridge-ai-snowy.vercel.app
 
 Next.js 16 / React 19 / TypeScript → Supabase Auth/Postgres → UiPath Maestro
 Automate → signed Supabase Edge callback → saved ticket result.
 
-- `web/`: student login, dashboard, ask, tickets, staff queue and admin articles.
-- `supabase/`: three applied migrations, RLS, transactional RPCs, callback and SQL tests.
+- `web/`: student login, dashboard, action plans, ask, tickets, staff queue and admin articles.
+- `supabase/`: five applied migrations, RLS, transactional RPCs, callback and SQL tests.
 - `CampusBridgeAI/`: native UiPath solution and editable TypeScript flow source.
 - `verification/`: selected test evidence; synthetic accounts/records are removed.
 - `deliverables/`: native workflow package and complete editable source archive.

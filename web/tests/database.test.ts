@@ -31,6 +31,9 @@ test('PostgreSQL executes migrations and the access/workflow abuse cases',async(
   await db.exec('reset role;');
   const hookGrant=await db.query<{anon:boolean;authenticated:boolean}>(`select has_function_privilege('anon','private.college_email_signup(jsonb)','execute') as anon,has_function_privilege('authenticated','private.college_email_signup(jsonb)','execute') as authenticated`);
   assert.deepEqual(hookGrant.rows,[{anon:false,authenticated:false}]);
+  await db.exec(await readFile(new URL('../../supabase/migrations/20261029134338_opportunity_completion.sql',import.meta.url),'utf8'));
+  const opportunityChecks=await db.exec(await readFile(new URL('../../supabase/tests/opportunities.sql',import.meta.url),'utf8'));
+  assert.match(JSON.stringify(opportunityChecks.at(-1)?.rows),/PASS:/);
   const operations=await db.exec(await readFile(new URL('../../supabase/tests/operations.sql',import.meta.url),'utf8'));
   assert.match(JSON.stringify(operations.at(-1)?.rows),/PASS:/);
   const clean=await db.query<{users:number;tickets:number}>(`select (select count(*)::int from auth.users) as users,(select count(*)::int from public.tickets) as tickets`);

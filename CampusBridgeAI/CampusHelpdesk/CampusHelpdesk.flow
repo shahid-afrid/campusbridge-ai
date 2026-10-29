@@ -100,7 +100,7 @@
         }
       },
       "inputs": {
-        "script": "\nconst event = $vars.webhook && $vars.webhook.output;\nlet data = $vars.start && $vars.start.output;\nif (event) {\n  const body = event.request_body;\n  data = null;\n  if (typeof body === 'string' && body.length <= 12000) {\n    try { data = JSON.parse(body); } catch (_) { data = null; }\n  }\n}\nif (!data || typeof data !== 'object' || Array.isArray(data)) data = {ticketId:'',studentQuestion:'',runId:'',callbackToken:''};\nconst runId = typeof data.runId === 'string' ? data.runId : '';\nconst callbackToken = typeof data.callbackToken === 'string' ? data.callbackToken : '';\nconst callbackReady = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(runId) && /^[a-f0-9]{64}$/.test(callbackToken);\nreturn {ticketId:data.ticketId, studentQuestion:data.studentQuestion,runId,callbackToken,callbackReady};\n"
+        "script": "\nconst event = $vars.webhook && $vars.webhook.output;\nlet data = $vars.start && $vars.start.output;\nif (event) {\n  const body = event.request_body;\n  data = null;\n  if (typeof body === 'string' && body.length <= 12000) {\n    try { data = JSON.parse(body); } catch (_) { data = null; }\n  }\n}\nif (!data || typeof data !== 'object' || Array.isArray(data)) data = {ticketId:'',studentQuestion:'',runId:'',callbackToken:'',goalContext:undefined};\nconst runId = typeof data.runId === 'string' ? data.runId : '';\nconst callbackToken = typeof data.callbackToken === 'string' ? data.callbackToken : '';\nconst callbackReady = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(runId) && /^[a-f0-9]{64}$/.test(callbackToken);\nconst goal = data.goalContext;\nconst uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;\nconst contextValid = goal === undefined || (callbackReady && goal && goal.kind === 'opportunity_blocker'\n && uuid.test(goal.opportunity_id) && uuid.test(goal.step_id)\n && ['exams','fees','certificates','hostels','placements','attendance','events','other'].includes(goal.department)\n && Number.isInteger(goal.source_version) && goal.source_version > 0\n && typeof goal.opportunity_title === 'string' && goal.opportunity_title.length <= 200\n && typeof goal.step_title === 'string' && goal.step_title.length <= 200 && typeof goal.sample_data === 'boolean');\nreturn {ticketId:contextValid ? data.ticketId : '', studentQuestion:data.studentQuestion,runId,callbackToken,callbackReady,goalContext:contextValid && goal ? goal : null,contextValid:!!contextValid};\n"
       }
     },
     {
@@ -541,6 +541,77 @@
       },
       "inputs": {
         "script": "return {schema_version:'1.0',ticket_id:$vars.normalizeInput.output.ticketId,status:'automation_error',message:'We could not process this question. Please retry or contact support.',sample_data:true,delivery_status:'not_connected'};"
+      }
+    },
+    {
+      "id": "applyGoalContext",
+      "type": "core.action.script",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Route blocked prerequisite to its approved department",
+        "icon": "code"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the script",
+          "source": {
+            "type": "literal",
+            "expression": "=result.response",
+            "fieldType": "string"
+          },
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the script fails",
+          "source": {
+            "type": "literal",
+            "expression": "=result.Error",
+            "fieldType": "string"
+          },
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "script": "\nconst goal = $vars.normalizeInput.output.goalContext;\nif (!goal) return $vars.pendingResult;\nreturn {...$vars.pendingResult,category:goal.department,intent:'opportunity_blocker',status:'referral_prepared',\n source:null,message:'This blocked prerequisite needs review by the department assigned to this action step.',\n sample_data:goal.sample_data};\n"
       }
     },
     {
@@ -1464,69 +1535,76 @@
     },
     {
       "id": "edge_7",
+      "sourceNodeId": "resolve",
+      "sourcePort": "success",
+      "targetNodeId": "applyGoalContext",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_8",
       "sourceNodeId": "prepareDelivery",
       "sourcePort": "success",
       "targetNodeId": "deliverResult",
       "targetPort": "input"
     },
     {
-      "id": "edge_8",
+      "id": "edge_9",
       "sourceNodeId": "deliverResult",
       "sourcePort": "true",
       "targetNodeId": "saveResult",
       "targetPort": "input"
     },
     {
-      "id": "edge_9",
+      "id": "edge_10",
       "sourceNodeId": "saveResult",
       "sourcePort": "default",
       "targetNodeId": "markDelivered",
       "targetPort": "input"
     },
     {
-      "id": "edge_10",
+      "id": "edge_11",
       "sourceNodeId": "markDelivered",
       "sourcePort": "success",
       "targetNodeId": "end",
       "targetPort": "input"
     },
     {
-      "id": "edge_11",
+      "id": "edge_12",
       "sourceNodeId": "deliverResult",
       "sourcePort": "false",
       "targetNodeId": "end2",
       "targetPort": "input"
     },
     {
-      "id": "edge_12",
+      "id": "edge_13",
       "sourceNodeId": "webhook",
       "sourcePort": "output",
       "targetNodeId": "normalizeInput",
       "targetPort": "input"
     },
     {
-      "id": "edge_13",
+      "id": "edge_14",
       "sourceNodeId": "agentFailure",
       "sourcePort": "success",
       "targetNodeId": "prepareDelivery",
       "targetPort": "input"
     },
     {
-      "id": "edge_14",
+      "id": "edge_15",
       "sourceNodeId": "contractFailure",
       "sourcePort": "success",
       "targetNodeId": "prepareDelivery",
       "targetPort": "input"
     },
     {
-      "id": "edge_15",
-      "sourceNodeId": "resolve",
+      "id": "edge_16",
+      "sourceNodeId": "applyGoalContext",
       "sourcePort": "success",
       "targetNodeId": "prepareDelivery",
       "targetPort": "input"
     },
     {
-      "id": "edge_16",
+      "id": "edge_17",
       "sourceNodeId": "validInput",
       "sourcePort": "false",
       "targetNodeId": "prepareDelivery",
@@ -3188,6 +3266,13 @@
         "triggerNodeId": "start"
       },
       {
+        "id": "goalContext",
+        "name": "goalContext",
+        "direction": "in",
+        "type": "object",
+        "triggerNodeId": "start"
+      },
+      {
         "id": "result",
         "name": "result",
         "direction": "out",
@@ -3549,6 +3634,58 @@
         }
       },
       {
+        "id": "applyGoalContext.output",
+        "type": "object",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "applyGoalContext",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "applyGoalContext.error",
+        "type": "object",
+        "description": "Error information if the script fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "applyGoalContext",
+          "outputId": "error"
+        }
+      },
+      {
         "id": "prepareDelivery.output",
         "type": "object",
         "description": "The return value of the script",
@@ -3787,6 +3924,16 @@
           }
         }
       ],
+      "applyGoalContext": [
+        {
+          "variableId": "pendingResult",
+          "expression": {
+            "type": "jsExpression",
+            "expression": "$vars.applyGoalContext.output",
+            "fieldType": "object"
+          }
+        }
+      ],
       "end": [
         {
           "variableId": "result",
@@ -3908,7 +4055,7 @@
       },
       "agentFailure": {
         "position": {
-          "x": 1600,
+          "x": 1408,
           "y": -16
         },
         "size": {
@@ -3920,7 +4067,7 @@
       "resolve": {
         "position": {
           "x": 1408,
-          "y": -224
+          "y": -208
         },
         "size": {
           "width": 96,
@@ -3930,8 +4077,19 @@
       },
       "contractFailure": {
         "position": {
-          "x": 1600,
-          "y": -208
+          "x": 1616,
+          "y": -16
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false
+      },
+      "applyGoalContext": {
+        "position": {
+          "x": 1616,
+          "y": -224
         },
         "size": {
           "width": 96,
@@ -3941,8 +4099,8 @@
       },
       "prepareDelivery": {
         "position": {
-          "x": 1792,
-          "y": -224
+          "x": 1808,
+          "y": 128
         },
         "size": {
           "width": 96,
@@ -3952,8 +4110,8 @@
       },
       "deliverResult": {
         "position": {
-          "x": 1984,
-          "y": -240
+          "x": 2000,
+          "y": 112
         },
         "size": {
           "width": 96,
@@ -3963,8 +4121,8 @@
       },
       "saveResult": {
         "position": {
-          "x": 2176,
-          "y": -256
+          "x": 2192,
+          "y": 96
         },
         "size": {
           "width": 96,
@@ -3974,8 +4132,8 @@
       },
       "markDelivered": {
         "position": {
-          "x": 2368,
-          "y": -272
+          "x": 2384,
+          "y": 80
         },
         "size": {
           "width": 96,
@@ -3985,8 +4143,8 @@
       },
       "end": {
         "position": {
-          "x": 2560,
-          "y": -288
+          "x": 2576,
+          "y": 64
         },
         "size": {
           "width": 96,
@@ -3996,8 +4154,8 @@
       },
       "end2": {
         "position": {
-          "x": 2176,
-          "y": -64
+          "x": 2192,
+          "y": 288
         },
         "size": {
           "width": 96,

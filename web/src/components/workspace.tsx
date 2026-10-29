@@ -26,7 +26,8 @@ export function Workspace({children}:{children:(session:Session)=>ReactNode}) {
     return ()=>document.removeEventListener('keydown',closeOnEscape);
   },[open]);
   const links=[{href:'/dashboard',title:'Overview',icon:LayoutDashboard},{href:'/ask',title:'Ask a question',icon:MessageSquare},{href:'/tickets',title:'My requests',icon:Ticket},...(session?.profile?.role!=='student'&&session?.profile?[{href:'/staff',title:'Staff workspace',icon:Users}]:[]),...(session?.profile?.role==='admin'?[{href:'/admin',title:'Administration',icon:Settings}]:[])];
-  const isActive=(href:string)=>path===href||(href==='/tickets'&&path.startsWith('/tickets/'));
+  links.splice(1,0,{href:'/opportunities',title:'Action plans',icon:GraduationCap});
+  const isActive=(href:string)=>path===href||(['tickets','opportunities'].some(s=>href===`/${s}`&&path.startsWith(`/${s}/`)));
   async function logout(){try{await api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})});router.push('/login');router.refresh();}catch(e){setError((e as Error).message);}}
   return <div className="workspace">
     <header className="mobile-header"><Brand compact/><button ref={menuButton} className="icon-button" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="campus-sidebar" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></header>

@@ -20,7 +20,10 @@ async function account(label){
  user.cookie=response.headers.getSetCookie().map(c=>c.split(';')[0]).join('; ');return user;
 }
 async function api(user,path,data){
- const response=await fetch(`${base}${path}`,{method:data?'POST':'GET',headers:{Cookie:user.cookie,Origin:base,'Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});
+ const options={method:data?'POST':'GET',headers:{Cookie:user.cookie,Origin:base,'Content-Type':'application/json',Connection:'close'},...(data?{body:JSON.stringify(data)}:{})};
+ let response;
+ // Retry only reads or ticket submissions whose existing request ID makes replay safe.
+ for(let attempt=0;attempt<3;attempt++){try{response=await fetch(`${base}${path}`,options);break;}catch(error){if(attempt===2||(data&&!(path==='/api/tickets'&&data.requestId)))throw error;await setTimeout(500);}}
  const result=await response.json();assert.ok(response.ok,`API ${path}: ${response.status} ${JSON.stringify(result)}`);return result;
 }
 try {

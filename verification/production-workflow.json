@@ -1,17 +1,17 @@
 {
   "base": "https://campusbridge-ai-snowy.vercel.app",
-  "testRun": "977be325-93c1-4812-b96c-66634d1009a3",
+  "testRun": "51f834e5-a94b-42ba-a78c-0bc0b129c084",
   "passed": true,
   "cases": [
     {
       "case": "faq",
-      "ticketId": "1e8dfed4-4bc8-4173-b8d9-45fa7c2ddce4",
+      "ticketId": "f907734f-048d-424c-86f9-191f34b9d861",
       "status": "answered",
       "run": {
         "state": "completed",
         "error_code": null
       },
-      "elapsedMs": 20545,
+      "elapsedMs": 19023,
       "messages": [
         {
           "kind": "system",
@@ -21,13 +21,13 @@
     },
     {
       "case": "staff",
-      "ticketId": "b0a6730b-76fb-45e4-9f7a-a9c03f82a26d",
+      "ticketId": "d576de80-94b6-45cd-8753-d79a64d870ad",
       "status": "routed_to_staff",
       "run": {
         "state": "completed",
         "error_code": null
       },
-      "elapsedMs": 15786,
+      "elapsedMs": 18596,
       "messages": [
         {
           "kind": "system",
@@ -38,17 +38,17 @@
     },
     {
       "case": "clarify",
-      "ticketId": "6ccf6e6a-9b02-4ff0-b7a6-4b01c9db2ef5",
+      "ticketId": "e80e4504-b23d-487c-9889-b3c543e0b78e",
       "status": "needs_clarification",
       "run": {
         "state": "completed",
         "error_code": null
       },
-      "elapsedMs": 15431,
+      "elapsedMs": 18660,
       "messages": [
         {
           "kind": "system",
-          "body": "Could you tell me which campus topic you need help with, such as exams, fees, certificates, hostels, placements, attendance, or events?"
+          "body": "What do you need help with specifically: exams, fees, certificates, hostel, placements, attendance, or events?"
         }
       ]
     }

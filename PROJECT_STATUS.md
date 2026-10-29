@@ -1,5 +1,32 @@
 # CampusBridge AI — continuation checkpoint
 
+## Opportunity completion — 29 October 2026 — web v0.5.0 / UiPath v0.4.0
+
+Live production now includes **Action plans**: one clearly labelled synthetic scholarship-readiness
+case, four persistent steps, student-reported progress, and a blocked prerequisite linked to one
+existing helpdesk ticket. Repeated/concurrent requests reuse the same blocker ticket. Authorized
+staff replies appear beside the saved step; they do not automatically complete it.
+
+Source deadlines, review expiry, publication and saved version are enforced in PostgreSQL.
+RLS protects student plans. Prerequisite department context comes from the database, passes through
+the protected UiPath webhook, and is enforced again when the signed result is completed.
+The 16-node Maestro Automate flow adds `applyGoalContext`; existing FAQ/routing/clarification and
+failure/callback paths remain. Ticket pages show actual saved/dispatched/completed timestamps.
+
+Deployment `dpl_D4wyqFoJjEiGAiKpqNY3UJmoqGdR` READY at the existing URL.
+UiPath CampusBridgeAI-Pilot 0.4.0 Active; deployment key `766a5b68-35dd-4c3a-a7b2-49babc4deb40`.
+Migration `20261029134338_opportunity_completion.sql` applied with the Supabase CLI; migration
+history retained. No auth or SMTP configuration changed.
+
+Checks: 12 web/PostgreSQL tests, six compiled-flow script tests, native flow validation, TypeScript
+and optimized build PASS. Ten production opportunity journey assertions PASS with actual UiPath
+execution and guarded synthetic-account cleanup. Production HTTP/security rejection checks PASS.
+Desktop/phone visual evidence uses a read-only synthetic fixture proxy.
+
+See `web/DEMO_RUNBOOK.md`, `verification/production-opportunity-workflow.json` and
+`verification/opportunity-completion/`. This is a functional demonstration, not a verified scholarship,
+official document service, application submission, specialist chatbot or adopted college deployment.
+
 ## Academic UI release — 23 October 2026 — web v0.4.0
 
 Academic/professional redesign requested by the user, using all five named design skills.

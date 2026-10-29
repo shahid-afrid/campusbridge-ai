@@ -1,0 +1,61 @@
+begin;
+-- Keep the test independent of the demonstration's eventual deadline.
+update public.opportunities set deadline_at=now()+interval '1 day',reviewed_at=now(),review_expires_at=now()+interval '2 days';
+insert into auth.users(id,email) values('61000000-0000-4000-8000-000000000001','goal-a@rgmcet.edu.in'),('61000000-0000-4000-8000-000000000002','goal-b@rgmcet.edu.in');
+set local role authenticated;
+select set_config('request.jwt.claims','{"sub":"61000000-0000-4000-8000-000000000001"}',true);
+do $$declare e uuid; duplicate uuid; step uuid; result jsonb; replay jsonb; begin
+ select public.enroll_opportunity(id) into e from public.opportunities where slug='scholarship-readiness-demo';
+ select public.enroll_opportunity(id) into duplicate from public.opportunities where slug='scholarship-readiness-demo';
+ if e<>duplicate or (select count(*) from public.student_opportunities)<>1 then raise exception 'duplicate enrollment'; end if;
+ if (select count(*) from public.student_step_progress where enrollment_id=e)<>4 then raise exception 'missing checklist steps'; end if;
+ perform set_config('test.goal_plan',e::text,true);
+ select id into step from public.opportunity_steps where sequence=3;
+ perform public.update_opportunity_step(e,step,'in_progress');
+ if not exists(select 1 from public.student_step_progress where enrollment_id=e and step_id=step and status='in_progress') then raise exception 'progress not saved'; end if;
+ begin perform public.update_opportunity_step(e,gen_random_uuid(),'in_progress'); raise exception 'foreign step accepted'; exception when invalid_parameter_value then null; end;
+ begin perform public.update_opportunity_step(e,step,'officially_approved'); raise exception 'approval provenance accepted'; exception when invalid_parameter_value then null; end;
+ begin update public.student_step_progress set status='self_reported_complete'; raise exception 'direct progress write accepted'; exception when insufficient_privilege then null; end;
+ begin update public.opportunities set title='student rewrite'; raise exception 'source tampering accepted'; exception when insufficient_privilege then null; end;
+ select public.request_step_help(e,step,'I need help obtaining the document for this demonstration.') into result;
+ select public.request_step_help(e,step,'A second click with a different reason.') into replay;
+ if result->>'ticket_id'<>replay->>'ticket_id' or (replay->>'dispatch')::boolean then raise exception 'duplicate blocker ticket'; end if;
+ if (select count(*) from public.tickets)<>1 then raise exception 'unexpected ticket count'; end if;
+ if not exists(select 1 from public.tickets where goal_context->>'department'='certificates' and goal_context->>'kind'='opportunity_blocker') then raise exception 'missing approved routing context'; end if;
+ perform set_config('test.goal_ticket',result->>'ticket_id',true);
+end $$;
+select set_config('request.jwt.claims','{"sub":"61000000-0000-4000-8000-000000000002"}',true);
+do $$begin
+ if (select count(*) from public.student_opportunities)<>0 or (select count(*) from public.student_step_progress)<>0 then raise exception 'cross-student progress leak'; end if;
+ begin perform public.update_opportunity_step(current_setting('test.goal_plan')::uuid,gen_random_uuid(),'in_progress'); raise exception 'foreign enrollment accepted'; exception when insufficient_privilege then null; end;
+ begin perform public.request_step_help(current_setting('test.goal_plan')::uuid,gen_random_uuid(),'Unauthorized goal access'); raise exception 'foreign blocker accepted'; exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+do $$declare t public.tickets; result text;begin
+ select * into t from public.tickets where id=current_setting('test.goal_ticket')::uuid;
+ result:=public.complete_automation(t.active_run_id,jsonb_build_object('schema_version','1.0','ticket_id',t.id,'status','answered','category','fees','message','Injected answer','source',jsonb_build_object('id','SAMPLE-CERT-001')));
+ if result<>'applied' or not exists(select 1 from public.tickets where id=t.id and status='routed_to_staff' and department_id='certificates' and resolution is null) then raise exception 'model overrode approved department'; end if;
+ if public.complete_automation(t.active_run_id,'{}')<>'duplicate' then raise exception 'callback replay accepted'; end if;
+end $$;
+update public.opportunities set publish_status='withdrawn';
+set local role authenticated;
+do $$begin if (select count(*) from public.opportunities)<>0 then raise exception 'withdrawn source exposed to unrelated student'; end if; end $$;
+select set_config('request.jwt.claims','{"sub":"61000000-0000-4000-8000-000000000001"}',true);
+do $$begin
+ if (select count(*) from public.opportunities)<>1 then raise exception 'owner cannot read archived progress context'; end if;
+ begin perform public.update_opportunity_step(current_setting('test.goal_plan')::uuid,(select id from public.opportunity_steps limit 1),'in_progress'); raise exception 'withdrawn source actionable'; exception when invalid_parameter_value then null; end;
+end $$;
+reset role;
+update public.opportunities set publish_status='published',deadline_at=now()-interval '1 second';
+set local role authenticated;
+do $$begin begin perform public.enroll_opportunity((select id from public.opportunities limit 1)); raise exception 'expired opportunity enrolled'; exception when invalid_parameter_value then null; end; end $$;
+reset role;
+update public.opportunities set deadline_at=now()+interval '1 day',version=2;
+set local role authenticated;
+do $$begin begin perform public.update_opportunity_step(current_setting('test.goal_plan')::uuid,(select id from public.opportunity_steps limit 1),'in_progress'); raise exception 'changed source accepted'; exception when invalid_parameter_value then null; end; end $$;
+reset role;
+set local role anon;
+do $$begin begin perform public.enroll_opportunity(gen_random_uuid()); raise exception 'anonymous enrollment accepted'; exception when insufficient_privilege then null; end; end $$;
+reset role;
+rollback;
+select 'PASS: opportunity persistence, ownership, source guards, provenance and idempotent blocker ticket' as result;

@@ -10,11 +10,19 @@ if (event) {
     try { data = JSON.parse(body); } catch (_) { data = null; }
   }
 }
-if (!data || typeof data !== 'object' || Array.isArray(data)) data = {ticketId:'',studentQuestion:'',runId:'',callbackToken:''};
+if (!data || typeof data !== 'object' || Array.isArray(data)) data = {ticketId:'',studentQuestion:'',runId:'',callbackToken:'',goalContext:undefined};
 const runId = typeof data.runId === 'string' ? data.runId : '';
 const callbackToken = typeof data.callbackToken === 'string' ? data.callbackToken : '';
 const callbackReady = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(runId) && /^[a-f0-9]{64}$/.test(callbackToken);
-return {ticketId:data.ticketId, studentQuestion:data.studentQuestion,runId,callbackToken,callbackReady};
+const goal = data.goalContext;
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const contextValid = goal === undefined || (callbackReady && goal && goal.kind === 'opportunity_blocker'
+ && uuid.test(goal.opportunity_id) && uuid.test(goal.step_id)
+ && ['exams','fees','certificates','hostels','placements','attendance','events','other'].includes(goal.department)
+ && Number.isInteger(goal.source_version) && goal.source_version > 0
+ && typeof goal.opportunity_title === 'string' && goal.opportunity_title.length <= 200
+ && typeof goal.step_title === 'string' && goal.step_title.length <= 200 && typeof goal.sample_data === 'boolean');
+return {ticketId:contextValid ? data.ticketId : '', studentQuestion:data.studentQuestion,runId,callbackToken,callbackReady,goalContext:contextValid && goal ? goal : null,contextValid:!!contextValid};
 `;
 
 const systemPrompt = `You are CampusBridge's student-question classifier, not a college official.
@@ -70,6 +78,14 @@ return {action, result:{schema_version:'1.0',ticket_id:$vars.normalizeInput.outp
 
 const failureCode = `return {schema_version:'1.0',ticket_id:$vars.normalizeInput.output.ticketId,status:'automation_error',message:'We could not process this question. Please retry or contact support.',sample_data:true,delivery_status:'not_connected'};`;
 
+const goalCode = `
+const goal = $vars.normalizeInput.output.goalContext;
+if (!goal) return $vars.pendingResult;
+return {...$vars.pendingResult,category:goal.department,intent:'opportunity_blocker',status:'referral_prepared',
+ source:null,message:'This blocked prerequisite needs review by the department assigned to this action step.',
+ sample_data:goal.sample_data};
+`;
+
 const deliveryCode = `
 return {result:$vars.pendingResult,
  deliver:$vars.normalizeInput.output.callbackReady,
@@ -78,7 +94,7 @@ return {result:$vars.pendingResult,
 
 export default flow('8792a731-625b-4145-a2e8-804c625de897')
  .schemaVersion('1.9').name('CampusHelpdesk')
- .input({ticketId:types.string,studentQuestion:types.string,runId:types.string,callbackToken:types.string})
+ .input({ticketId:types.string,studentQuestion:types.string,runId:types.string,callbackToken:types.string,goalContext:types.object})
  .entryPoint('webhook',onEvent({connector:'uipath-http-webhook',event:'http-webhook',connection:'campusWebhook',folder:'personalWorkspace'}),{label:'Receive CampusBridge question'})
  .output({result:types.object})
  .var('pendingResult',types.object)
@@ -96,6 +112,7 @@ export default flow('8792a731-625b-4145-a2e8-804c625de897')
    .onError(h=>h.step('agentFailure',script({code:failureCode}),{label:'Report AI failure',updates:{pendingResult:out('agentFailure')}}).stepToRef('prepareDelivery'))
    .step('resolve',script({code:resolveCode}),{label:'Check sample FAQ and department',updates:{pendingResult:out('resolve','result')}})
    .onError(h=>h.step('contractFailure',script({code:failureCode}),{label:'Report invalid AI output',updates:{pendingResult:out('contractFailure')}}).stepToRef('prepareDelivery'))
+   .step('applyGoalContext',script({code:goalCode}),{label:'Route blocked prerequisite to its approved department',updates:{pendingResult:out('applyGoalContext')}})
    .stepToRef('prepareDelivery'),
   bad=>bad.stepToRef('prepareDelivery')
  )

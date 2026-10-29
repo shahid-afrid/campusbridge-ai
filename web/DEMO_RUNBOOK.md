@@ -1,0 +1,41 @@
+# CampusBridge AI — opportunity completion demonstration
+
+Live: https://campusbridge-ai-snowy.vercel.app/opportunities
+
+Web v0.5.0; UiPath CampusBridgeAI v0.4.0. Independent pilot; no college adoption or endorsement claimed.
+
+## The story to demonstrate
+
+“A student knows about an opportunity but cannot finish preparation because a college document is missing. CampusBridge preserves the next step, connects the blocker to support, and brings the student back to their plan.”
+
+1. Sign in with your own verified college account. Open **Action plans**.
+2. Open **Scholarship application readiness**, clearly labelled as a synthetic demonstration. Show its reviewed source version and fictional deadline.
+3. Start the plan. Mark the brief done and the document step in progress. Refresh to demonstrate persistence.
+4. On **Arrange the college document**, select **I’m blocked — ask for help**. Describe a demonstration issue without private documents. Save it.
+5. Open the linked request. Show actual saved/dispatched/completed timestamps and its opportunity/step context. In Studio Web, show the live flow and the prerequisite routing step; do not describe this as BPMN or Action Center.
+6. An authorized invited certificates tester replies through the existing staff workspace. Return to the plan: the reply/status is connected, but the checklist remains blocked until the student changes it.
+7. Mark the preparation step done. Explain that this is self-reported preparation, not a verified application or issued certificate.
+
+Keep the walkthrough focused on this one complete journey. Prepare the staff test account beforehand using existing administrator procedures. Do not promote an ordinary student account during a public demonstration.
+
+## What UiPath actually does
+
+Protected webhook → normalize and validate → typed AI classification → approved sample FAQ/department decision → apply approved prerequisite context → signed callback to a fixed Supabase Edge Function → persistent result.
+
+The database supplies the opportunity context. The AI cannot select an arbitrary department for a prerequisite. The database also enforces this route at completion. HMAC verification, run binding, duplicate/stale callback handling, and existing retry behavior remain in place. This uses a Maestro Automate `.flow` with one inline agent, not a claimed network of specialist agents.
+
+## Evidence to show a reviewer
+
+- `verification/production-opportunity-workflow.json`: ten journey checks through real production APIs and UiPath, using isolated synthetic accounts, including withdrawn-plan discovery and read-only enforcement.
+- `verification/production-workflow.json`: existing FAQ, personal request and clarification regression results.
+- `supabase/tests/opportunities.sql`: ownership, direct-write rejection, source/version guards, duplicate blocker ticket and model-routing override checks in real PostgreSQL.
+- `verification/webhook-input.test.mjs`: input and trusted prerequisite context tests against compiled flow scripts.
+- `verification/opportunity-completion/desktop.png` and `mobile.png`: read-only synthetic UI fixtures, not real student records.
+
+These runs are functional evidence, not a production-scale benchmark or proof of student demand. Synthetic accounts and their dependent records are removed after each live test. No OTP emails are sent by these scripts.
+
+## Honest current limits
+
+One demonstration opportunity, four preparation steps, one support ticket per blocked step, existing staff conversations. No real scholarship recommendations, eligibility scoring, portal submissions, document issuance, ERP integration, push reminders, autonomous approvals or specialist chatbot. Source changes require operator review; this release deliberately blocks changes to a plan whose version is stale. Source curation is operator-managed rather than a new administration interface.
+
+Before a real college pilot: obtain approved opportunity sources and department owners, replace sample policies, agree on response expectations, and test with consenting students. Measure completed preparation steps, blockers resolved, time to first staff response and unresolved cases. Do not invent adoption or impact numbers.

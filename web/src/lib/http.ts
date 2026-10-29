@@ -25,6 +25,9 @@ export async function requireUser() {
 }
 export function databaseError(error:{message:string;code?:string}|null) {
   if(!error)return;
+  if(error.message==='OPPORTUNITY_INACTIVE')throw new ApiError(409,'OPPORTUNITY_INACTIVE','This opportunity is expired, withdrawn or awaiting a source review. Your saved progress is still available.');
+  if(error.message==='SOURCE_CHANGED')throw new ApiError(409,'SOURCE_CHANGED','The source requirements changed. Ask the pilot operator to review your existing plan before continuing.');
+  if(error.message==='DEPARTMENT_UNAVAILABLE')throw new ApiError(409,'DEPARTMENT_UNAVAILABLE','The approved department route is unavailable. Please contact the pilot operator.');
   if(error.message==='RATE_LIMIT')throw new ApiError(429,'RATE_LIMIT','You can submit up to 10 requests per hour. Please try later.');
   if(error.message==='RETRY_LIMIT')throw new ApiError(409,'RETRY_LIMIT','This request has reached its retry limit. Contact the pilot operator.');
   if(error.code==='42501')throw new ApiError(403,'FORBIDDEN','You do not have access to this action.');
