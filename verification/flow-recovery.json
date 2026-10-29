@@ -1,0 +1,33 @@
+{
+  "base": "https://campusbridge-ai-snowy.vercel.app",
+  "testRun": "c7a38c97-088c-4e84-a58c-2b018eb3466f",
+  "checkedAt": "2026-10-29T17:15:18.381Z",
+  "passed": true,
+  "cases": [
+    {
+      "case": "invalid context keeps ticket binding and saves a recoverable error",
+      "jobKey": "de5346a4-14ff-407f-901d-d7d785762f71",
+      "delivery": "saved",
+      "ack": "applied"
+    },
+    {
+      "case": "normal student retry recovers to an approved FAQ answer",
+      "jobKey": "f14017be-3ce4-4e5f-90cf-847cc8f6bc89",
+      "delivery": "saved",
+      "ack": "applied"
+    },
+    {
+      "case": "replayed callback acknowledges duplicate without another message",
+      "jobKey": "b868211f-fb77-472e-a234-84019e8cb009",
+      "delivery": "saved",
+      "ack": "duplicate"
+    },
+    {
+      "case": "real rejected callback returns failed delivery and preserves the saved answer",
+      "jobKey": "b1b24164-d821-482c-a53d-b44189fb3156",
+      "delivery": "failed",
+      "ack": "unconfirmed"
+    }
+  ],
+  "scope": "Isolated synthetic fixture; bad callback signature rather than a service outage. Actual UiPath job outputs checked."
+}

@@ -2,7 +2,7 @@
 
 Live: https://campusbridge-ai-snowy.vercel.app/opportunities
 
-Web v0.5.0; UiPath CampusBridgeAI v0.4.0. Independent pilot; no college adoption or endorsement claimed.
+Web v0.5.0; UiPath CampusBridgeAI v0.4.1. Independent pilot; no college adoption or endorsement claimed.
 
 ## The story to demonstrate
 
@@ -24,12 +24,15 @@ Protected webhook → normalize and validate → typed AI classification → app
 
 The database supplies the opportunity context. The AI cannot select an arbitrary department for a prerequisite. The database also enforces this route at completion. HMAC verification, run binding, duplicate/stale callback handling, and existing retry behavior remain in place. This uses a Maestro Automate `.flow` with one inline agent, not a claimed network of specialist agents.
 
+The hardened flow has 18 nodes and 20 connections. It checks the callback acknowledgment before reporting saved delivery, distinguishes stale attempts, and has an explicit callback-error branch with bounded retries. Invalid opportunity metadata keeps the ticket binding and produces a recoverable error. A Successful UiPath job can still report `delivery_status: failed`; use the checked result and persisted ticket status when presenting delivery outcomes. A full callback service outage still needs endpoint recovery and retry from the saved request.
+
 ## Evidence to show a reviewer
 
 - `verification/production-opportunity-workflow.json`: ten journey checks through real production APIs and UiPath, using isolated synthetic accounts, including withdrawn-plan discovery and read-only enforcement.
 - `verification/production-workflow.json`: existing FAQ, personal request and clarification regression results.
 - `supabase/tests/opportunities.sql`: ownership, direct-write rejection, source/version guards, duplicate blocker ticket and model-routing override checks in real PostgreSQL.
 - `verification/webhook-input.test.mjs`: input and trusted prerequisite context tests against compiled flow scripts.
+- `verification/flow-recovery.json`: actual UiPath outputs for invalid-context recovery, normal retry, duplicate acknowledgment and a deliberately rejected callback. No real student account or provider outage is used.
 - `verification/opportunity-completion/desktop.png` and `mobile.png`: read-only synthetic UI fixtures, not real student records.
 
 These runs are functional evidence, not a production-scale benchmark or proof of student demand. Synthetic accounts and their dependent records are removed after each live test. No OTP emails are sent by these scripts.

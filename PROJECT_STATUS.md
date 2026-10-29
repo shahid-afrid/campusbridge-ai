@@ -1,5 +1,21 @@
 # CampusBridge AI — continuation checkpoint
 
+## Callback and failure-path hardening — 29 October 2026 — UiPath v0.4.1
+
+The 18-node / 20-edge workflow preserves the bound ticket ID when opportunity metadata is
+invalid, saves an actionable automation error, and supports the existing student retry path.
+Prerequisite category and department display label now agree. Managed callback delivery has
+an explicit error branch and two bounded retries. The final node checks the callback body's
+acknowledgment: applied/duplicate means saved; stale remains stale; errors or unknown responses
+mean failed/unconfirmed. A Successful UiPath execution alone does not imply delivery succeeded.
+
+CampusBridgeAI-Pilot v0.4.1 is Active. Deployment key `fd60b1c8-67a0-4f63-8145-d9195a9d31b9`;
+existing install key retained. Web remains v0.5.0 at the same URL. No schema, auth, SMTP or UI
+changes were needed. Local checks: native compile/format/validation, nine compiled-flow tests
+and 12 web/PostgreSQL tests PASS. Existing production FAQ/staff/clarification and ten opportunity
+journey checks PASS on this version. See `verification/flow-recovery.json` for isolated live
+failure/retry/replay checks and actual UiPath job outputs.
+
 ## Opportunity completion — 29 October 2026 — web v0.5.0 / UiPath v0.4.0
 
 Live production now includes **Action plans**: one clearly labelled synthetic scholarship-readiness

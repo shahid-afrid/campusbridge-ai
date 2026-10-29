@@ -1,8 +1,8 @@
 {
   "base": "https://campusbridge-ai-snowy.vercel.app",
-  "testRun": "fa98a9e9-491e-4571-9e33-7018dc764637",
+  "testRun": "4cf95ba2-fab8-4414-a886-96641a902267",
   "passed": true,
-  "checkedAt": "2026-10-29T15:50:31.254Z",
+  "checkedAt": "2026-10-29T17:09:22.783Z",
   "checks": [
     "withdrawn saved plan remains discoverable only to its owner",
     "withdrawn source remains read-only",
@@ -15,13 +15,13 @@
     "staff reply visible without auto-completing student progress",
     "student resumes and self-reports completion"
   ],
-  "elapsedMs": 18958,
+  "elapsedMs": 20436,
   "run": {
     "state": "completed",
     "attempt": 1,
-    "created_at": "2026-10-29T15:50:11.347018+00:00",
-    "dispatched_at": "2026-10-29T15:50:11.377+00:00",
-    "completed_at": "2026-10-29T15:50:27.251302+00:00",
+    "created_at": "2026-10-29T17:09:01.499372+00:00",
+    "dispatched_at": "2026-10-29T17:09:01.517+00:00",
+    "completed_at": "2026-10-29T17:09:17.401072+00:00",
     "error_code": null
   },
   "cleanup": "guarded synthetic accounts and cascading records removed after verification"

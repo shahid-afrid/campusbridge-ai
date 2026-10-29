@@ -22,7 +22,7 @@ const contextValid = goal === undefined || (callbackReady && goal && goal.kind =
  && Number.isInteger(goal.source_version) && goal.source_version > 0
  && typeof goal.opportunity_title === 'string' && goal.opportunity_title.length <= 200
  && typeof goal.step_title === 'string' && goal.step_title.length <= 200 && typeof goal.sample_data === 'boolean');
-return {ticketId:contextValid ? data.ticketId : '', studentQuestion:data.studentQuestion,runId,callbackToken,callbackReady,goalContext:contextValid && goal ? goal : null,contextValid:!!contextValid};
+return {ticketId:typeof data.ticketId === 'string' ? data.ticketId : '', studentQuestion:typeof data.studentQuestion === 'string' ? data.studentQuestion : '',runId,callbackToken,callbackReady,goalContext:contextValid && goal ? goal : null,contextValid:!!contextValid};
 `;
 
 const systemPrompt = `You are CampusBridge's student-question classifier, not a college official.
@@ -43,10 +43,12 @@ const validateCode = `
 const ticketId = $vars.normalizeInput.output.ticketId;
 const question = $vars.normalizeInput.output.studentQuestion;
 const valid = typeof ticketId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(ticketId)
-  && typeof question === 'string' && question.trim().length >= 5 && question.length <= 4000;
+  && typeof question === 'string' && question.trim().length >= 5 && question.length <= 4000
+  && $vars.normalizeInput.output.contextValid === true;
 return { valid, question: typeof question === 'string' ? question.trim() : '',
   result: {schema_version:'1.0', ticket_id: typeof ticketId === 'string' ? ticketId : '',
-    status:'invalid_input', message:'Provide a ticket ID (1-80 letters, numbers, underscores or hyphens) and a question of 5-4000 characters.',
+    status:$vars.normalizeInput.output.contextValid ? 'invalid_input' : 'automation_error',
+    message:$vars.normalizeInput.output.contextValid ? 'Provide a ticket ID (1-80 letters, numbers, underscores or hyphens) and a question of 5-4000 characters.' : 'The request context could not be verified. Your request is saved; retry its review from the request page.',
     sample_data:true, delivery_status:'not_connected'} };
 `;
 
@@ -81,7 +83,8 @@ const failureCode = `return {schema_version:'1.0',ticket_id:$vars.normalizeInput
 const goalCode = `
 const goal = $vars.normalizeInput.output.goalContext;
 if (!goal) return $vars.pendingResult;
-return {...$vars.pendingResult,category:goal.department,intent:'opportunity_blocker',status:'referral_prepared',
+const departments = {exams:'Examinations Office',fees:'Fees Office',certificates:'Student Services',hostels:'Hostel Office',placements:'Placement Cell',attendance:'Academic Office',events:'Events Office',other:'General Support'};
+return {...$vars.pendingResult,category:goal.department,department:departments[goal.department],intent:'opportunity_blocker',status:'referral_prepared',
  source:null,message:'This blocked prerequisite needs review by the department assigned to this action step.',
  sample_data:goal.sample_data};
 `;
@@ -92,13 +95,27 @@ return {result:$vars.pendingResult,
  runId:$vars.normalizeInput.output.runId,callbackToken:$vars.normalizeInput.output.callbackToken};
 `;
 
+const deliveryFailureCode = `return {...$vars.prepareDelivery.output.result,status:'automation_error',message:'Your request is saved, but its review delivery could not be confirmed. Retry the review from your request page.',delivery_status:'failed',delivery_ack:'unconfirmed'};`;
+
+const acknowledgementCode = `
+const response = $vars.saveResult.output;
+let body = response && response.body;
+if (typeof body === 'string') { try { body = JSON.parse(body); } catch (_) { body = null; } }
+const code = response && response.statusCode;
+const success = code === undefined || (typeof code === 'number' && code >= 200 && code < 300);
+const ack = success && body && typeof body === 'object' && !Array.isArray(body) ? body.status : '';
+if (ack === 'applied' || ack === 'duplicate') return {...$vars.prepareDelivery.output.result,delivery_status:'saved',delivery_ack:ack};
+if (ack === 'stale') return {...$vars.prepareDelivery.output.result,delivery_status:'stale',delivery_ack:'stale'};
+${deliveryFailureCode}
+`;
+
 export default flow('8792a731-625b-4145-a2e8-804c625de897')
  .schemaVersion('1.9').name('CampusHelpdesk')
  .input({ticketId:types.string,studentQuestion:types.string,runId:types.string,callbackToken:types.string,goalContext:types.object})
  .entryPoint('webhook',onEvent({connector:'uipath-http-webhook',event:'http-webhook',connection:'campusWebhook',folder:'personalWorkspace'}),{label:'Receive CampusBridge question'})
  .output({result:types.object})
  .var('pendingResult',types.object)
- .step('normalizeInput',script({code:normalizeCode}),{label:'Read incoming question'})
+ .step('normalizeInput',script({code:normalizeCode,returns:{ticketId:'string',studentQuestion:'string',runId:'string',callbackToken:'string',callbackReady:'boolean',goalContext:'object',contextValid:'boolean'}}),{label:'Read incoming question'})
  .step('validateInput',script({code:validateCode}),{label:'Validate student question',updates:{pendingResult:out('validateInput','result')}})
  .branch('validInput',out('validateInput','valid'),
   good => good
@@ -123,7 +140,9 @@ export default flow('8792a731-625b-4145-a2e8-804c625de897')
     headers:{'Content-Type':'application/json','x-campusbridge-callback':out('normalizeInput','callbackToken')},
     body:js`JSON.stringify({runId:$vars.normalizeInput.output.runId,result:$vars.prepareDelivery.output.result})`,
     timeout:'PT30S',retryCount:2}),{label:'Save verified result to CampusBridge'})
-   .step('markDelivered',script({code:"return {...$vars.prepareDelivery.output.result,delivery_status:'saved'};"}),{label:'Confirm persistent result'})
-   .return({result:out('markDelivered')},{label:'Saved result and end'}),
+   .onError(h=>h.step('deliveryFailure',script({code:deliveryFailureCode}),{label:'Report callback delivery failure'})
+    .return({result:out('deliveryFailure')},{label:'Delivery unconfirmed — retry available'}))
+   .step('confirmDelivery',script({code:acknowledgementCode}),{label:'Check callback acknowledgment'})
+   .return({result:out('confirmDelivery')},{label:'Return checked delivery result'}),
   standalone=>standalone.return({result:out('prepareDelivery','result')},{label:'Return standalone result and end'})
  ).build();

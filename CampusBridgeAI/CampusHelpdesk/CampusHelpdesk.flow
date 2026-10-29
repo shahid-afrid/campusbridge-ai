@@ -52,7 +52,30 @@
             "expression": "=result.response",
             "fieldType": "string"
           },
-          "var": "output"
+          "var": "output",
+          "properties": {
+            "ticketId": {
+              "type": "string"
+            },
+            "studentQuestion": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "callbackToken": {
+              "type": "string"
+            },
+            "callbackReady": {
+              "type": "boolean"
+            },
+            "goalContext": {
+              "type": "object"
+            },
+            "contextValid": {
+              "type": "boolean"
+            }
+          }
         },
         "error": {
           "type": "object",
@@ -100,7 +123,7 @@
         }
       },
       "inputs": {
-        "script": "\nconst event = $vars.webhook && $vars.webhook.output;\nlet data = $vars.start && $vars.start.output;\nif (event) {\n  const body = event.request_body;\n  data = null;\n  if (typeof body === 'string' && body.length <= 12000) {\n    try { data = JSON.parse(body); } catch (_) { data = null; }\n  }\n}\nif (!data || typeof data !== 'object' || Array.isArray(data)) data = {ticketId:'',studentQuestion:'',runId:'',callbackToken:'',goalContext:undefined};\nconst runId = typeof data.runId === 'string' ? data.runId : '';\nconst callbackToken = typeof data.callbackToken === 'string' ? data.callbackToken : '';\nconst callbackReady = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(runId) && /^[a-f0-9]{64}$/.test(callbackToken);\nconst goal = data.goalContext;\nconst uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;\nconst contextValid = goal === undefined || (callbackReady && goal && goal.kind === 'opportunity_blocker'\n && uuid.test(goal.opportunity_id) && uuid.test(goal.step_id)\n && ['exams','fees','certificates','hostels','placements','attendance','events','other'].includes(goal.department)\n && Number.isInteger(goal.source_version) && goal.source_version > 0\n && typeof goal.opportunity_title === 'string' && goal.opportunity_title.length <= 200\n && typeof goal.step_title === 'string' && goal.step_title.length <= 200 && typeof goal.sample_data === 'boolean');\nreturn {ticketId:contextValid ? data.ticketId : '', studentQuestion:data.studentQuestion,runId,callbackToken,callbackReady,goalContext:contextValid && goal ? goal : null,contextValid:!!contextValid};\n"
+        "script": "\nconst event = $vars.webhook && $vars.webhook.output;\nlet data = $vars.start && $vars.start.output;\nif (event) {\n  const body = event.request_body;\n  data = null;\n  if (typeof body === 'string' && body.length <= 12000) {\n    try { data = JSON.parse(body); } catch (_) { data = null; }\n  }\n}\nif (!data || typeof data !== 'object' || Array.isArray(data)) data = {ticketId:'',studentQuestion:'',runId:'',callbackToken:'',goalContext:undefined};\nconst runId = typeof data.runId === 'string' ? data.runId : '';\nconst callbackToken = typeof data.callbackToken === 'string' ? data.callbackToken : '';\nconst callbackReady = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(runId) && /^[a-f0-9]{64}$/.test(callbackToken);\nconst goal = data.goalContext;\nconst uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;\nconst contextValid = goal === undefined || (callbackReady && goal && goal.kind === 'opportunity_blocker'\n && uuid.test(goal.opportunity_id) && uuid.test(goal.step_id)\n && ['exams','fees','certificates','hostels','placements','attendance','events','other'].includes(goal.department)\n && Number.isInteger(goal.source_version) && goal.source_version > 0\n && typeof goal.opportunity_title === 'string' && goal.opportunity_title.length <= 200\n && typeof goal.step_title === 'string' && goal.step_title.length <= 200 && typeof goal.sample_data === 'boolean');\nreturn {ticketId:typeof data.ticketId === 'string' ? data.ticketId : '', studentQuestion:typeof data.studentQuestion === 'string' ? data.studentQuestion : '',runId,callbackToken,callbackReady,goalContext:contextValid && goal ? goal : null,contextValid:!!contextValid};\n"
       }
     },
     {
@@ -171,7 +194,7 @@
         }
       },
       "inputs": {
-        "script": "\nconst ticketId = $vars.normalizeInput.output.ticketId;\nconst question = $vars.normalizeInput.output.studentQuestion;\nconst valid = typeof ticketId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(ticketId)\n  && typeof question === 'string' && question.trim().length >= 5 && question.length <= 4000;\nreturn { valid, question: typeof question === 'string' ? question.trim() : '',\n  result: {schema_version:'1.0', ticket_id: typeof ticketId === 'string' ? ticketId : '',\n    status:'invalid_input', message:'Provide a ticket ID (1-80 letters, numbers, underscores or hyphens) and a question of 5-4000 characters.',\n    sample_data:true, delivery_status:'not_connected'} };\n"
+        "script": "\nconst ticketId = $vars.normalizeInput.output.ticketId;\nconst question = $vars.normalizeInput.output.studentQuestion;\nconst valid = typeof ticketId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(ticketId)\n  && typeof question === 'string' && question.trim().length >= 5 && question.length <= 4000\n  && $vars.normalizeInput.output.contextValid === true;\nreturn { valid, question: typeof question === 'string' ? question.trim() : '',\n  result: {schema_version:'1.0', ticket_id: typeof ticketId === 'string' ? ticketId : '',\n    status:$vars.normalizeInput.output.contextValid ? 'invalid_input' : 'automation_error',\n    message:$vars.normalizeInput.output.contextValid ? 'Provide a ticket ID (1-80 letters, numbers, underscores or hyphens) and a question of 5-4000 characters.' : 'The request context could not be verified. Your request is saved; retry its review from the request page.',\n    sample_data:true, delivery_status:'not_connected'} };\n"
       }
     },
     {
@@ -611,7 +634,7 @@
         }
       },
       "inputs": {
-        "script": "\nconst goal = $vars.normalizeInput.output.goalContext;\nif (!goal) return $vars.pendingResult;\nreturn {...$vars.pendingResult,category:goal.department,intent:'opportunity_blocker',status:'referral_prepared',\n source:null,message:'This blocked prerequisite needs review by the department assigned to this action step.',\n sample_data:goal.sample_data};\n"
+        "script": "\nconst goal = $vars.normalizeInput.output.goalContext;\nif (!goal) return $vars.pendingResult;\nconst departments = {exams:'Examinations Office',fees:'Fees Office',certificates:'Student Services',hostels:'Hostel Office',placements:'Placement Cell',attendance:'Academic Office',events:'Events Office',other:'General Support'};\nreturn {...$vars.pendingResult,category:goal.department,department:departments[goal.department],intent:'opportunity_blocker',status:'referral_prepared',\n source:null,message:'This blocked prerequisite needs review by the department assigned to this action step.',\n sample_data:goal.sample_data};\n"
       }
     },
     {
@@ -1212,15 +1235,16 @@
             "objectDisplayName": "HTTP Request",
             "primaryKeyName": ""
           }
-        }
+        },
+        "errorHandlingEnabled": true
       }
     },
     {
-      "id": "markDelivered",
+      "id": "deliveryFailure",
       "type": "core.action.script",
       "typeVersion": "1.0.0",
       "display": {
-        "label": "Confirm persistent result",
+        "label": "Report callback delivery failure",
         "icon": "code"
       },
       "model": {
@@ -1283,7 +1307,7 @@
         }
       },
       "inputs": {
-        "script": "return {...$vars.prepareDelivery.output.result,delivery_status:'saved'};"
+        "script": "return {...$vars.prepareDelivery.output.result,status:'automation_error',message:'Your request is saved, but its review delivery could not be confirmed. Retry the review from your request page.',delivery_status:'failed',delivery_ack:'unconfirmed'};"
       }
     },
     {
@@ -1291,7 +1315,7 @@
       "type": "core.control.end",
       "typeVersion": "1.0.0",
       "display": {
-        "label": "Saved result and end",
+        "label": "Delivery unconfirmed — retry available",
         "icon": "circle-check"
       },
       "model": {
@@ -1304,7 +1328,7 @@
           "description": "",
           "source": {
             "type": "jsExpression",
-            "expression": "$vars.markDelivered.output",
+            "expression": "$vars.deliveryFailure.output",
             "fieldType": "object"
           },
           "var": "result"
@@ -1322,7 +1346,113 @@
       }
     },
     {
+      "id": "confirmDelivery",
+      "type": "core.action.script",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Check callback acknowledgment",
+        "icon": "code"
+      },
+      "model": {
+        "type": "bpmn:ScriptTask"
+      },
+      "outputs": {
+        "output": {
+          "type": "object",
+          "description": "The return value of the script",
+          "source": {
+            "type": "literal",
+            "expression": "=result.response",
+            "fieldType": "string"
+          },
+          "var": "output"
+        },
+        "error": {
+          "type": "object",
+          "description": "Error information if the script fails",
+          "source": {
+            "type": "literal",
+            "expression": "=result.Error",
+            "fieldType": "string"
+          },
+          "var": "error",
+          "schema": {
+            "$schema": "http://json-schema.org/draft-07/schema#",
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "detail",
+              "category",
+              "status"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "description": "Error code as a string"
+              },
+              "message": {
+                "type": "string",
+                "description": "High-level error message"
+              },
+              "detail": {
+                "type": "string",
+                "description": "Detailed error description"
+              },
+              "category": {
+                "type": "string",
+                "description": "Error category"
+              },
+              "status": {
+                "type": "integer",
+                "description": "HTTP status code"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "inputs": {
+        "script": "\nconst response = $vars.saveResult.output;\nlet body = response && response.body;\nif (typeof body === 'string') { try { body = JSON.parse(body); } catch (_) { body = null; } }\nconst code = response && response.statusCode;\nconst success = code === undefined || (typeof code === 'number' && code >= 200 && code < 300);\nconst ack = success && body && typeof body === 'object' && !Array.isArray(body) ? body.status : '';\nif (ack === 'applied' || ack === 'duplicate') return {...$vars.prepareDelivery.output.result,delivery_status:'saved',delivery_ack:ack};\nif (ack === 'stale') return {...$vars.prepareDelivery.output.result,delivery_status:'stale',delivery_ack:'stale'};\nreturn {...$vars.prepareDelivery.output.result,status:'automation_error',message:'Your request is saved, but its review delivery could not be confirmed. Retry the review from your request page.',delivery_status:'failed',delivery_ack:'unconfirmed'};\n"
+      }
+    },
+    {
       "id": "end2",
+      "type": "core.control.end",
+      "typeVersion": "1.0.0",
+      "display": {
+        "label": "Return checked delivery result",
+        "icon": "circle-check"
+      },
+      "model": {
+        "type": "bpmn:EndEvent"
+      },
+      "inputs": {},
+      "outputs": {
+        "result": {
+          "type": "object",
+          "description": "",
+          "source": {
+            "type": "jsExpression",
+            "expression": "$vars.confirmDelivery.output",
+            "fieldType": "object"
+          },
+          "var": "result"
+        },
+        "pendingResult": {
+          "type": "object",
+          "description": "",
+          "source": {
+            "type": "jsExpression",
+            "expression": "$vars.pendingResult",
+            "fieldType": "object"
+          },
+          "var": "pendingResult"
+        }
+      }
+    },
+    {
+      "id": "end3",
       "type": "core.control.end",
       "typeVersion": "1.0.0",
       "display": {
@@ -1557,54 +1687,68 @@
     {
       "id": "edge_10",
       "sourceNodeId": "saveResult",
-      "sourcePort": "default",
-      "targetNodeId": "markDelivered",
+      "sourcePort": "error",
+      "targetNodeId": "deliveryFailure",
       "targetPort": "input"
     },
     {
       "id": "edge_11",
-      "sourceNodeId": "markDelivered",
+      "sourceNodeId": "deliveryFailure",
       "sourcePort": "success",
       "targetNodeId": "end",
       "targetPort": "input"
     },
     {
       "id": "edge_12",
-      "sourceNodeId": "deliverResult",
-      "sourcePort": "false",
-      "targetNodeId": "end2",
+      "sourceNodeId": "saveResult",
+      "sourcePort": "default",
+      "targetNodeId": "confirmDelivery",
       "targetPort": "input"
     },
     {
       "id": "edge_13",
+      "sourceNodeId": "confirmDelivery",
+      "sourcePort": "success",
+      "targetNodeId": "end2",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_14",
+      "sourceNodeId": "deliverResult",
+      "sourcePort": "false",
+      "targetNodeId": "end3",
+      "targetPort": "input"
+    },
+    {
+      "id": "edge_15",
       "sourceNodeId": "webhook",
       "sourcePort": "output",
       "targetNodeId": "normalizeInput",
       "targetPort": "input"
     },
     {
-      "id": "edge_14",
+      "id": "edge_16",
       "sourceNodeId": "agentFailure",
       "sourcePort": "success",
       "targetNodeId": "prepareDelivery",
       "targetPort": "input"
     },
     {
-      "id": "edge_15",
+      "id": "edge_17",
       "sourceNodeId": "contractFailure",
       "sourcePort": "success",
       "targetNodeId": "prepareDelivery",
       "targetPort": "input"
     },
     {
-      "id": "edge_16",
+      "id": "edge_18",
       "sourceNodeId": "applyGoalContext",
       "sourcePort": "success",
       "targetNodeId": "prepareDelivery",
       "targetPort": "input"
     },
     {
-      "id": "edge_17",
+      "id": "edge_19",
       "sourceNodeId": "validInput",
       "sourcePort": "false",
       "targetNodeId": "prepareDelivery",
@@ -3790,16 +3934,16 @@
         }
       },
       {
-        "id": "markDelivered.output",
+        "id": "deliveryFailure.output",
         "type": "object",
         "description": "The return value of the script",
         "binding": {
-          "nodeId": "markDelivered",
+          "nodeId": "deliveryFailure",
           "outputId": "output"
         }
       },
       {
-        "id": "markDelivered.error",
+        "id": "deliveryFailure.error",
         "type": "object",
         "description": "Error information if the script fails",
         "schema": {
@@ -3837,7 +3981,7 @@
           "additionalProperties": false
         },
         "binding": {
-          "nodeId": "markDelivered",
+          "nodeId": "deliveryFailure",
           "outputId": "error"
         }
       },
@@ -3858,6 +4002,58 @@
         }
       },
       {
+        "id": "confirmDelivery.output",
+        "type": "object",
+        "description": "The return value of the script",
+        "binding": {
+          "nodeId": "confirmDelivery",
+          "outputId": "output"
+        }
+      },
+      {
+        "id": "confirmDelivery.error",
+        "type": "object",
+        "description": "Error information if the script fails",
+        "schema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "required": [
+            "code",
+            "message",
+            "detail",
+            "category",
+            "status"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "Error code as a string"
+            },
+            "message": {
+              "type": "string",
+              "description": "High-level error message"
+            },
+            "detail": {
+              "type": "string",
+              "description": "Detailed error description"
+            },
+            "category": {
+              "type": "string",
+              "description": "Error category"
+            },
+            "status": {
+              "type": "integer",
+              "description": "HTTP status code"
+            }
+          },
+          "additionalProperties": false
+        },
+        "binding": {
+          "nodeId": "confirmDelivery",
+          "outputId": "error"
+        }
+      },
+      {
         "id": "end2.result",
         "type": "object",
         "binding": {
@@ -3870,6 +4066,22 @@
         "type": "object",
         "binding": {
           "nodeId": "end2",
+          "outputId": "pendingResult"
+        }
+      },
+      {
+        "id": "end3.result",
+        "type": "object",
+        "binding": {
+          "nodeId": "end3",
+          "outputId": "result"
+        }
+      },
+      {
+        "id": "end3.pendingResult",
+        "type": "object",
+        "binding": {
+          "nodeId": "end3",
           "outputId": "pendingResult"
         }
       },
@@ -3939,12 +4151,22 @@
           "variableId": "result",
           "expression": {
             "type": "jsExpression",
-            "expression": "$vars.markDelivered.output",
+            "expression": "$vars.deliveryFailure.output",
             "fieldType": "object"
           }
         }
       ],
       "end2": [
+        {
+          "variableId": "result",
+          "expression": {
+            "type": "jsExpression",
+            "expression": "$vars.confirmDelivery.output",
+            "fieldType": "object"
+          }
+        }
+      ],
+      "end3": [
         {
           "variableId": "result",
           "expression": {
@@ -4130,10 +4352,10 @@
         },
         "collapsed": false
       },
-      "markDelivered": {
+      "deliveryFailure": {
         "position": {
           "x": 2384,
-          "y": 80
+          "y": 272
         },
         "size": {
           "width": 96,
@@ -4144,7 +4366,18 @@
       "end": {
         "position": {
           "x": 2576,
-          "y": 64
+          "y": 256
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false
+      },
+      "confirmDelivery": {
+        "position": {
+          "x": 2384,
+          "y": 80
         },
         "size": {
           "width": 96,
@@ -4153,6 +4386,17 @@
         "collapsed": false
       },
       "end2": {
+        "position": {
+          "x": 2576,
+          "y": 64
+        },
+        "size": {
+          "width": 96,
+          "height": 96
+        },
+        "collapsed": false
+      },
+      "end3": {
         "position": {
           "x": 2192,
           "y": 288
