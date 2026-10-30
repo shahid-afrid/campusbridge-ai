@@ -1,0 +1,11 @@
+import {loadEnvFile} from 'node:process';
+import {createHmac} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {createClient} from '@supabase/supabase-js';
+loadEnvFile(new URL('../.env.local',import.meta.url));
+assert.equal(new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname,'gkaxpmburwzzxvxygmzg.supabase.co');
+assert.ok(process.env.CAMPUSBRIDGE_CALLBACK_SECRET?.length>=32);
+const token=createHmac('sha256',process.env.CAMPUSBRIDGE_CALLBACK_SECRET).update('campusbridge:dispatch-recovery:v1').digest('hex');
+const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.SUPABASE_SECRET_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const {error}=await db.rpc('configure_dispatch_recovery',{p_token:token});assert.equal(error,null,'configure bounded worker token in Vault');
+console.log('Configured the derived recovery token in Supabase Vault. No token or callback secret printed.');

@@ -2,7 +2,7 @@
 
 Live: https://campusbridge-ai-snowy.vercel.app/opportunities
 
-Web v0.5.0; UiPath CampusBridgeAI v0.4.1. Independent pilot; no college adoption or endorsement claimed.
+Web v0.6.0; UiPath CampusBridgeAI v0.4.1. Independent pilot; no college adoption or endorsement claimed.
 
 ## The story to demonstrate
 
@@ -26,6 +26,21 @@ The database supplies the opportunity context. The AI cannot select an arbitrary
 
 The hardened flow has 18 nodes and 20 connections. It checks the callback acknowledgment before reporting saved delivery, distinguishes stale attempts, and has an explicit callback-error branch with bounded retries. Invalid opportunity metadata keeps the ticket binding and produces a recoverable error. A Successful UiPath job can still report `delivery_status: failed`; use the checked result and persisted ticket status when presenting delivery outcomes. A full callback service outage still needs endpoint recovery and retry from the saved request.
 
+Saved dispatches now have an independent minute-based recovery worker, bounded leases and
+retry budgets. FAQ follow-ups enter staff review. Clarification keeps the original context;
+the automated attempt limit falls back to staff. Long conversations load recent messages,
+page through earlier replies and fetch new replies incrementally.
+
+## Three-minute recruiter walkthrough
+
+- **0:00–0:20:** Explain one student problem: preparation stalls because a college prerequisite is unresolved.
+- **0:20–0:55:** Open the labelled demo action plan, save progress and raise a blocker.
+- **0:55–1:30:** Show the UiPath flow, typed AI classification, approved routing and checked callback acknowledgment. Show the actual saved run timestamps.
+- **1:30–1:55:** Show an authorized tester reply and the student resuming the checklist. Explain self-reported versus officially verified outcomes.
+- **1:55–2:20:** Show a FAQ follow-up entering staff review and earlier replies loading in a long conversation.
+- **2:20–2:45:** Show recorded recovery evidence: an undispatched request recovered unattended, duplicate-safe delivery and a rejected callback handled safely. Use captured evidence rather than waiting for a live failure during the presentation.
+- **2:45–3:00:** State measured test results and pilot limits. Describe the next real-college validation step without inventing adoption or impact figures.
+
 ## Evidence to show a reviewer
 
 - `verification/production-opportunity-workflow.json`: ten journey checks through real production APIs and UiPath, using isolated synthetic accounts, including withdrawn-plan discovery and read-only enforcement.
@@ -33,12 +48,13 @@ The hardened flow has 18 nodes and 20 connections. It checks the callback acknow
 - `supabase/tests/opportunities.sql`: ownership, direct-write rejection, source/version guards, duplicate blocker ticket and model-routing override checks in real PostgreSQL.
 - `verification/webhook-input.test.mjs`: input and trusted prerequisite context tests against compiled flow scripts.
 - `verification/flow-recovery.json`: actual UiPath outputs for invalid-context recovery, normal retry, duplicate acknowledgment and a deliberately rejected callback. No real student account or provider outage is used.
+- `verification/production-reliability.json`: unattended Cron recovery, staff follow-ups, 200+ messages, privacy and context-preserving clarification on the live app.
 - `verification/opportunity-completion/desktop.png` and `mobile.png`: read-only synthetic UI fixtures, not real student records.
 
 These runs are functional evidence, not a production-scale benchmark or proof of student demand. Synthetic accounts and their dependent records are removed after each live test. No OTP emails are sent by these scripts.
 
 ## Honest current limits
 
-One demonstration opportunity, four preparation steps, one support ticket per blocked step, existing staff conversations. No real scholarship recommendations, eligibility scoring, portal submissions, document issuance, ERP integration, push reminders, autonomous approvals or specialist chatbot. Source changes require operator review; this release deliberately blocks changes to a plan whose version is stale. Source curation is operator-managed rather than a new administration interface.
+One demonstration opportunity, four preparation steps, one support ticket per blocked step, existing staff conversations. No real scholarship recommendations, eligibility scoring, portal submissions, document issuance, ERP integration, student push reminders, autonomous approvals or specialist chatbot. Source changes require operator review; this release deliberately blocks changes to a plan whose version is stale. Source curation is operator-managed rather than a new administration interface.
 
 Before a real college pilot: obtain approved opportunity sources and department owners, replace sample policies, agree on response expectations, and test with consenting students. Measure completed preparation steps, blockers resolved, time to first staff response and unresolved cases. Do not invent adoption or impact numbers.

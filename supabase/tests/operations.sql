@@ -11,7 +11,7 @@ set local request.jwt.claims='{"sub":"11000000-0000-4000-8000-000000000001","rol
 do $$ declare first_result jsonb; second_result jsonb; begin
  first_result:=public.submit_ticket('41000000-0000-4000-8000-000000000001','How do I apply for a bonafide certificate?');
  second_result:=public.submit_ticket('41000000-0000-4000-8000-000000000001','How do I apply for a bonafide certificate?');
- if first_result->>'ticket_id'<>second_result->>'ticket_id' or second_result->>'dispatch'<>'false' then raise exception 'FAIL idempotency'; end if;
+ if first_result->>'ticket_id'<>second_result->>'ticket_id' or second_result->>'dispatch'<>'true' then raise exception 'FAIL pending dispatch recovery'; end if;
  if (select count(*) from public.tickets)<>1 then raise exception 'FAIL duplicate ticket'; end if;
  begin perform public.submit_ticket('41000000-0000-4000-8000-000000000001','A different question');raise exception 'FAIL reused key changed payload';exception when invalid_parameter_value then null;end;
  begin perform public.retry_ticket((first_result->>'ticket_id')::uuid);raise exception 'FAIL retried live run';exception when invalid_parameter_value then null;end;

@@ -1,0 +1,18 @@
+{
+  "base": "https://campusbridge-ai-snowy.vercel.app",
+  "testRun": "42653b6e-e18f-4a10-9824-b7bb712c75af",
+  "checkedAt": "2026-10-29T17:42:59.343Z",
+  "passed": true,
+  "checks": [
+    "recovery endpoint rejects public callers",
+    "scheduled worker recovers a saved, undispatched request exactly once",
+    "duplicate-safe FAQ follow-up reaches the staff queue",
+    "all 200+ messages remain reachable, including timestamp ties and the newest staff reply",
+    "incremental polling receives new replies without reloading history",
+    "cursor pagination preserves student privacy",
+    "short clarification retains the original request in actual classifier input"
+  ],
+  "journeyElapsedMs": 91851,
+  "historyMessagesVerified": 209,
+  "cleanup": "guarded synthetic accounts and cascading records removed after verification"
+}

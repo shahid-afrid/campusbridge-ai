@@ -1,5 +1,40 @@
 # CampusBridge AI — continuation checkpoint
 
+## Reliability release — 30 October 2026 — web v0.6.0 / UiPath v0.4.1
+
+All five issues from the broader review are addressed. Supabase Cron checks saved jobs every
+minute through a time-bound authenticated recovery endpoint. Dispatch claims are atomic, have
+five-minute leases and a three-dispatch budget; expired/exhausted runs become retryable errors.
+Replaying an undispatched submission can safely schedule its existing run again.
+
+FAQ follow-ups now enter the approved department's staff queue in a single transaction, with
+duplicate protection and ownership checks. Direct message inserts are revoked. Clarification
+retains a bounded original request, previous reply, question asked and the complete latest reply
+(up to 2,000 characters) within the classifier's 4,000-character limit. After the automated
+attempt limit, the case goes to staff instead of trapping the student.
+
+Conversations use timestamp-and-ID cursor pagination, load recent replies first and fetch new
+replies incrementally. Earlier history remains reachable, including identical timestamps.
+Workflow evidence shares the conversation fetch; polling slows outside processing and stops
+for closed tickets. CI paths include UiPath artefacts and the nine compiled-flow tests.
+GitHub is still unconnected; the CI configuration is prepared, not a claimed hosted CI run.
+
+Production deployment: `dpl_BWKQYVh56ohGFe6x1qLW4Vduds9x` READY at the existing URL.
+Three new migrations are applied, bringing the migration count to eight. Recovery credentials
+are derived and held in Vault; pg_net queues short-lived signatures, never the signing key.
+No signup, OTP, SMTP or staff-role configuration changed. UiPath remains the active v0.4.1.
+
+Validation: 14 web/PostgreSQL tests and nine compiled-flow tests PASS; optimized build and
+TypeScript PASS. Seven new production reliability checks PASS, including unattended Cron
+recovery in approximately 52 seconds, duplicate-safe follow-up routing, 209 reachable messages,
+new-reply polling, privacy and clarification context. Three existing helpdesk paths and ten
+opportunity checks PASS. Synthetic accounts and records cleaned up. Desktop/390px phone review
+loaded all 210 synthetic UI messages and verified the staff follow-up control. HTTP/security
+rejection checks PASS; production dependency audit reports zero known vulnerabilities.
+
+Evidence: `verification/production-reliability.json`, `verification/reliability-ui/`,
+`verification/reliability-release.md`. Latest editable source: `deliverables/CampusBridgeAI_Complete_Source_0.6.0.zip`.
+
 ## Callback and failure-path hardening — 29 October 2026 — UiPath v0.4.1
 
 The 18-node / 20-edge workflow preserves the bound ticket ID when opportunity metadata is

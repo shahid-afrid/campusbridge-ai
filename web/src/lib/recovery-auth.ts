@@ -1,0 +1,3 @@
+import {createHmac,timingSafeEqual} from 'node:crypto';
+export function recoveryToken(secret:string,stamp:string){if(secret.length<32)throw new Error('NOT_CONFIGURED');const key=createHmac('sha256',secret).update('campusbridge:dispatch-recovery:v1').digest('hex');return createHmac('sha256',key).update(`campusbridge:recover:${stamp}`).digest('hex');}
+export function validRecoveryToken(token:string|null,stamp:string|null,secret:string,now=Math.floor(Date.now()/1000)){return !!token&&!!stamp&&/^[a-f0-9]{64}$/.test(token)&&/^\d{10}$/.test(stamp)&&Number(stamp)>=now-120&&Number(stamp)<=now+15&&timingSafeEqual(Buffer.from(token,'hex'),Buffer.from(recoveryToken(secret,stamp),'hex'));}

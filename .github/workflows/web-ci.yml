@@ -1,9 +1,9 @@
 name: CampusBridge checks
 on:
   push:
-    paths: ['web/**', 'supabase/**', '.github/workflows/web-ci.yml']
+    paths: ['web/**', 'supabase/**', 'CampusBridgeAI/**', 'verification/**/*.test.mjs', '.github/workflows/web-ci.yml']
   pull_request:
-    paths: ['web/**', 'supabase/**', '.github/workflows/web-ci.yml']
+    paths: ['web/**', 'supabase/**', 'CampusBridgeAI/**', 'verification/**/*.test.mjs', '.github/workflows/web-ci.yml']
 permissions:
   contents: read
 jobs:
@@ -23,5 +23,6 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci --ignore-scripts
       - run: npm test
+      - run: node --test ../verification/webhook-input.test.mjs
       - run: npm run build
       - run: npm audit --audit-level=high

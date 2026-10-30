@@ -8,13 +8,17 @@ UiPath department routing → staff reply → student progress** journey. Start 
 The source brief and deadline are synthetic; completion is self-reported, never an official
 application or document outcome. See [the demonstration runbook](web/DEMO_RUNBOOK.md).
 
+Web v0.6.0 adds scheduled dispatch recovery, staff escalation for FAQ follow-ups, preserved
+clarification context and complete cursor-paginated conversations. UiPath v0.4.1 remains active.
+See [the reliability evidence](verification/reliability-release.md).
+
 **Live app:** https://campusbridge-ai-snowy.vercel.app
 
 Next.js 16 / React 19 / TypeScript → Supabase Auth/Postgres → UiPath Maestro
 Automate → signed Supabase Edge callback → saved ticket result.
 
 - `web/`: student login, dashboard, action plans, ask, tickets, staff queue and admin articles.
-- `supabase/`: five applied migrations, RLS, transactional RPCs, callback and SQL tests.
+- `supabase/`: eight applied migrations, RLS, transactional RPCs, scheduled recovery, callback and SQL tests.
 - `CampusBridgeAI/`: native UiPath solution and editable TypeScript flow source.
 - `verification/`: selected test evidence; synthetic accounts/records are removed.
 - `deliverables/`: native workflow package and complete editable source archive.
