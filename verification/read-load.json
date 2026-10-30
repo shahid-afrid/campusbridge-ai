@@ -1,0 +1,468 @@
+{
+  "base": "https://campusbridge-ai-snowy.vercel.app",
+  "testRun": "7b5f36ab-2e3a-45e9-a6bb-309bbe408bdd",
+  "checkedAt": "2026-10-30T17:28:54.778Z",
+  "passed": true,
+  "scope": "Bounded authenticated read-load smoke: 5 warm-up + 60 measured GETs, concurrency 1/3/5, two isolated students, no OTP emails, AI requests or real student writes. HTTP/1.1 connections closed per request; timings include network and TLS from this computer. Not a capacity or full-college scale certification.",
+  "stages": [
+    {
+      "concurrency": 1,
+      "requests": 20,
+      "unexpectedErrors": 0,
+      "p50Ms": 361,
+      "p95Ms": 490,
+      "maxMs": 494,
+      "elapsedMs": 10738,
+      "requestsPerSecond": 1.9,
+      "samples": [
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 308,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 494,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 386,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 490,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 397,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 306,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 361,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 464,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 482,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 389,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 306,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 324,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 462,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 331,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 323,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 323,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 320,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 357,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 421,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 364,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "concurrency": 3,
+      "requests": 20,
+      "unexpectedErrors": 0,
+      "p50Ms": 381,
+      "p95Ms": 563,
+      "maxMs": 587,
+      "elapsedMs": 3944,
+      "requestsPerSecond": 5.1,
+      "samples": [
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 318,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 385,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 501,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 381,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 332,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 275,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 420,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 376,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 440,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 308,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 353,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 563,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 333,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 466,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 377,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 443,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 372,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 510,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 454,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 587,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "concurrency": 5,
+      "requests": 20,
+      "unexpectedErrors": 0,
+      "p50Ms": 392,
+      "p95Ms": 593,
+      "maxMs": 655,
+      "elapsedMs": 2483,
+      "requestsPerSecond": 8.1,
+      "samples": [
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 427,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 433,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 463,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 476,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 593,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 322,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 377,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 392,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 425,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 350,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 302,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 377,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 396,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 322,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 435,
+          "ok": true
+        },
+        {
+          "endpoint": "session",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 353,
+          "ok": true
+        },
+        {
+          "endpoint": "foreign-ticket",
+          "status": 404,
+          "expected": 404,
+          "elapsedMs": 292,
+          "ok": true
+        },
+        {
+          "endpoint": "opportunities",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 365,
+          "ok": true
+        },
+        {
+          "endpoint": "own-ticket",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 464,
+          "ok": true
+        },
+        {
+          "endpoint": "tickets",
+          "status": 200,
+          "expected": 200,
+          "elapsedMs": 655,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "cleanup": {
+    "accountsRemoved": 2
+  }
+}

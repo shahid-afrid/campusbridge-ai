@@ -1,5 +1,15 @@
 # CampusBridge AI — continuation checkpoint
 
+## Source hosting and read baseline — 30 October 2026
+
+Private repository created under the user-selected account: `shahid-afrid/campusbridge-ai`.
+CI supports push, pull request and manual verification without production secrets.
+Hosted run evidence will be recorded after the first push completes.
+Bounded production reads passed: 60 measured requests, concurrency 1/3/5,
+zero unexpected errors, p95 490/563/593 ms. Both synthetic accounts removed.
+See `verification/read-load-report.md` and `verification/read-load.json`.
+Production app remains v0.6.0 and UiPath v0.4.1; no new deployment was needed.
+
 ## Reliability release — 30 October 2026 — web v0.6.0 / UiPath v0.4.1
 
 All five issues from the broader review are addressed. Supabase Cron checks saved jobs every

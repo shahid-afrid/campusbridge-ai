@@ -48,5 +48,10 @@ attachments, retention/export/deletion flows and a background recovery worker ar
 not included. Fresh authenticated browser visual checks remain unverified because
 browser control is disabled in Work settings.
 
-CI workflow is provided for a future GitHub repository connection; no remote has
-been connected. Vercel is currently deployed directly through the authorized CLI.
+Private source repository: https://github.com/shahid-afrid/campusbridge-ai (owner access required).
+GitHub Actions runs web/database tests, compiled UiPath flow tests, build/type checks
+and the dependency audit on relevant pushes and pull requests. Manual runs are supported.
+Vercel is currently deployed directly through the authorized CLI; automatic deployment is not configured.
+
+Bounded authenticated read baseline: 60 requests at concurrency 1/3/5 passed with
+ownership and private-cache checks. See `verification/read-load-report.md` for scope and timing limits.
