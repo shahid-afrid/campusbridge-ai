@@ -43,10 +43,10 @@ Continuation details: `PROJECT_STATUS.md`. Do not commit or distribute `.local`,
 belong in Vercel's secret store; source archives contain placeholders only.
 
 This is a labelled sample/tester pilot, not an official college service. No external
-staff notification is sent. Browser records poll every4–5seconds.
-attachments, retention/export/deletion flows and a background recovery worker are
-not included. Fresh authenticated browser visual checks remain unverified because
-browser control is disabled in Work settings.
+staff notification is sent. Conversations poll every four seconds while processing,
+slow to fifteen seconds otherwise, and stop when closed. Attachments and
+retention/export/deletion flows remain launch work. Scheduled dispatch recovery is
+active. Visual evidence uses read-only synthetic fixtures, not real student records.
 
 Private source repository: https://github.com/shahid-afrid/campusbridge-ai (owner access required).
 GitHub Actions runs web/database tests, compiled UiPath flow tests, build/type checks

@@ -95,11 +95,12 @@ PostgREST permissions or cloud Realtime delivery.
   the answer from the published article rather than trusting AI answer text.
 - `/api/articles`: RLS reads and admin-only sample article reviews.
 
-The UI polls authorized records every 4–5 seconds while visible. Supabase
+Conversations poll every four seconds while processing and fifteen seconds otherwise,
+stopping when closed. Supabase
 Realtime publication is configured separately, but the UI does not yet consume
 Realtime. Lists/counts currently cover the most recent 100 authorized records,
-and threads display the first 200 messages; add pagination before expanding the
-pilot. There is no attachment collection or external staff email notification.
+while threads use cursor pagination with 50 recent messages and reachable older
+history. There is no attachment collection or external staff email notification.
 
 Role assignment is a trusted operator action in Supabase. After a user signs up,
 verify their Auth UUID before assigning `profiles.role`; staff also need rows in
@@ -110,12 +111,12 @@ the first arbitrary signup an administrator. No real roles have been assigned.
 
 1. Deployment, encrypted server credentials, APP_URL and Supabase Auth origin are
    configured. Production HTTP/Auth/workflow tests passed on 22 October 2026.
-2. Verify email signup delivery and authenticated browser screens when browser control is enabled.
-   Retain earlier packages as rollback checkpoints. GitHub/CI connection is optional
-   later; the checked-in workflow is ready but has not run on GitHub.
+2. The user confirmed signup and password reset email delivery and successful login.
+   Retain earlier packages as rollback checkpoints. Private GitHub source and Actions:
+   https://github.com/shahid-afrid/campusbridge-ai. See PROJECT_STATUS.md for run evidence.
 
-No background recovery worker is deployed yet. Persisted pending/unconfirmed runs
-can be manually retried after five minutes; a process crash cannot erase the
-saved ticket. Retention, account export/deletion, staff
+Supabase Cron checks saved dispatches every minute with atomic claims, five-minute
+leases and a three-dispatch budget. Students can retry recoverable failures;
+a process crash cannot erase the saved ticket. Retention, account export/deletion, staff
 invitation management and production privacy arrangements remain launch work.
 All policies and department destinations are explicitly sample/tester data.
