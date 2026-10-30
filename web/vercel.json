@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "buildCommand": "npm test && node --test ../verification/webhook-input.test.mjs && npm audit --audit-level=high && npm run build",
   "regions": ["sin1"]
 }

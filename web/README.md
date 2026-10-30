@@ -5,15 +5,15 @@ Postgres, with UiPath Maestro as the classifier. No simulated AI is substituted.
 
 ## Current verification
 
-Production build/TypeScript, seven Node/PostgreSQL tests, five flow parser tests,
+Production build/TypeScript, 14 Node/PostgreSQL tests, nine compiled-flow tests,
 HTTP security checks and actual Supabase Auth/isolation checks pass. All migrations
-are live with reconciled history. Deployed UiPath v0.3.0 and the fixed Supabase Edge
+are live with reconciled history. Deployed UiPath v0.4.1 and the fixed Supabase Edge
 callback pass actual student → UiPath → saved answer, fees queue/staff reply and
 clarification tests. Evidence: `../verification/live-workflow.json`. Synthetic
-accounts/tickets were removed. Fresh browser UI checks are pending because browser
-control is disabled in Work settings. Vercel is LIVE at
+accounts/tickets were removed. Desktop/mobile visual evidence uses read-only
+synthetic fixtures. Vercel is LIVE at
 https://campusbridge-ai-snowy.vercel.app ; production HTTP/Auth/workflow tests pass
-(`../verification/production-workflow.json`). Email signup delivery is unverified.
+(`../verification/production-workflow.json`). Signup and recovery inbox delivery are user-confirmed.
 
 Web v0.3.1 adds college-domain-only signup/login/recovery, six-digit signup OTP,
 forgot-password OTP/reset forms, resend cooldowns and a five-minute countdown.

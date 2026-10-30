@@ -1,5 +1,19 @@
 # CampusBridge AI — continuation checkpoint
 
+## Deployment connection and recruiter documentation — 30 October 2026
+
+Recruiter README now covers the problem, working journey, synthetic screenshot,
+architecture, UiPath failure handling, verified results, setup and pilot limits.
+All relative README links resolve. Vercel builds now declare the same 23 tests
+and dependency audit before the application build in `web/vercel.json`.
+Git connection is pending GitHub reauthentication and repository-specific app access.
+No new access grant has been approved by the agent.
+
+Full-college load testing has not been run: Vercel's official policy requires
+Enterprise access or prior agreement. No paid upgrade was purchased.
+`verification/capacity-plan.md` defines isolated staging, workload, stop conditions,
+proposed gates and cleanup. The earlier 60-read baseline is not scale certification.
+
 ## Source hosting and read baseline — 30 October 2026
 
 Private repository created under the user-selected account: `shahid-afrid/campusbridge-ai`.
