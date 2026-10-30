@@ -4,11 +4,15 @@
 
 Private repository created under the user-selected account: `shahid-afrid/campusbridge-ai`.
 CI supports push, pull request and manual verification without production secrets.
-Hosted run evidence will be recorded after the first push completes.
+Hosted checks PASS for code commit `2f28877`: 14 web/PostgreSQL tests, nine
+compiled-flow tests, optimized build/type checks and dependency audit.
+Run: https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41099415924
+Evidence: `verification/github-ci.json`. No production credentials are stored in CI.
 Bounded production reads passed: 60 measured requests, concurrency 1/3/5,
 zero unexpected errors, p95 490/563/593 ms. Both synthetic accounts removed.
 See `verification/read-load-report.md` and `verification/read-load.json`.
 Production app remains v0.6.0 and UiPath v0.4.1; no new deployment was needed.
+Updated source archive: `deliverables/CampusBridgeAI_Complete_Source_0.6.0_CI.zip`.
 
 ## Reliability release — 30 October 2026 — web v0.6.0 / UiPath v0.4.1
 
@@ -27,7 +31,7 @@ Conversations use timestamp-and-ID cursor pagination, load recent replies first 
 replies incrementally. Earlier history remains reachable, including identical timestamps.
 Workflow evidence shares the conversation fetch; polling slows outside processing and stops
 for closed tickets. CI paths include UiPath artefacts and the nine compiled-flow tests.
-GitHub is still unconnected; the CI configuration is prepared, not a claimed hosted CI run.
+GitHub connection and hosted CI were completed in the checkpoint above.
 
 Production deployment: `dpl_BWKQYVh56ohGFe6x1qLW4Vduds9x` READY at the existing URL.
 Three new migrations are applied, bringing the migration count to eight. Recovery credentials

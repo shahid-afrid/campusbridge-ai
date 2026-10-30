@@ -43,6 +43,9 @@ page through earlier replies and fetch new replies incrementally.
 
 ## Evidence to show a reviewer
 
+- Private GitHub Actions run: https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41099415924. All 23 tests, production build and dependency audit passed without production secrets in CI. Reviewers require repository access.
+- `verification/read-load-report.md`: 60 authenticated reads at concurrency 1/3/5, zero unexpected errors and p95 490–593 ms. This is a bounded baseline, not a college-scale capacity claim.
+
 - `verification/production-opportunity-workflow.json`: ten journey checks through real production APIs and UiPath, using isolated synthetic accounts, including withdrawn-plan discovery and read-only enforcement.
 - `verification/production-workflow.json`: existing FAQ, personal request and clarification regression results.
 - `supabase/tests/opportunities.sql`: ownership, direct-write rejection, source/version guards, duplicate blocker ticket and model-routing override checks in real PostgreSQL.
