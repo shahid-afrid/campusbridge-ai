@@ -1,5 +1,13 @@
 # CampusBridge AI — continuation checkpoint
 
+## Git deployment connection — 1 November 2026
+
+User approved adding only CampusBridge to the existing Vercel GitHub app.
+The three existing repository selections were preserved. Vercel is now connected
+to `shahid-afrid/campusbridge-ai`, production branch `main`, root directory `web`.
+A documentation push is being used to verify Git-triggered deployment and the
+versioned build gates. No migration, UiPath publication or Auth setting changed.
+
 ## Hosted verification rechecked — 1 November 2026
 
 GitHub Actions run `41100941156` completed successfully for `f526798`:

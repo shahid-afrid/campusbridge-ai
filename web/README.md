@@ -109,6 +109,12 @@ the first arbitrary signup an administrator. No real roles have been assigned.
 
 ## Remaining live integration and deployment
 
+Vercel is connected to `shahid-afrid/campusbridge-ai`, with `main` as the
+production branch and `web` as the root directory. The versioned Vercel build
+command runs web/PostgreSQL tests, compiled-flow tests and the dependency audit
+before building. Supabase migrations and UiPath publication remain separate
+operator actions; a web deployment does not publish those changes.
+
 1. Deployment, encrypted server credentials, APP_URL and Supabase Auth origin are
    configured. Production HTTP/Auth/workflow tests passed on 22 October 2026.
 2. The user confirmed signup and password reset email delivery and successful login.
