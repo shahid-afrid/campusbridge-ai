@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-11-01T05:28:09.708Z",
+  "checkedAt": "2026-11-01T05:37:17.387Z",
   "repository": "https://github.com/shahid-afrid/campusbridge-ai",
   "private": true,
-  "sha": "f5267980e18ae0a128e8b85fad713d59b2c24601",
-  "url": "https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41100941156",
+  "sha": "8c2de0b461436c74e7bc9c64feda2ecd6e331c38",
+  "url": "https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41277564315",
   "status": "completed",
   "conclusion": "success",
   "jobs": [
@@ -68,5 +68,30 @@
         }
       ]
     }
-  ]
+  ],
+  "vercel": {
+    "checkedAt": "2026-11-01T05:37:57.734Z",
+    "deploymentId": "dpl_GavLp4dCYd11VHWhJRBsdt8TswXB",
+    "source": "git",
+    "state": "READY",
+    "sha": "8c2de0b461436c74e7bc9c64feda2ecd6e331c38",
+    "productionUrl": "https://campusbridge-ai-snowy.vercel.app",
+    "buildCommand": "npm test && node --test ../verification/webhook-input.test.mjs && npm audit --audit-level=high && npm run build",
+    "httpSecurityChecks": "PASS",
+    "responses": [
+      {
+        "path": "/",
+        "status": 200
+      },
+      {
+        "path": "/login",
+        "status": 200
+      },
+      {
+        "path": "/api/session",
+        "status": 200
+      }
+    ],
+    "anonymousSession": "configured=true, user=null, profile=null"
+  }
 }

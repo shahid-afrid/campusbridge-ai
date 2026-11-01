@@ -93,7 +93,8 @@ These behaviors are covered by [compiled-flow tests](verification/webhook-input.
 
 | Check | Recorded result | Evidence |
 |---|---|---|
-| Hosted CI | 14 web/PostgreSQL + nine compiled-flow tests, production build and dependency audit passed | [GitHub Actions](https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41100941156) |
+| Hosted CI | 14 web/PostgreSQL + nine compiled-flow tests, production build and dependency audit passed | [GitHub Actions](https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41277564315) |
+| Git deployment | Push to `main` triggered a production deployment; Vercel build gates and live HTTP/security checks passed | [CI and deployment evidence](verification/github-ci.json) |
 | Helpdesk integration | FAQ, staff routing/reply and clarification through real Supabase Auth and UiPath | [Workflow results](verification/production-workflow.json) |
 | Opportunity journey | Ten saved-plan and blocker workflow checks | [Journey results](verification/production-opportunity-workflow.json) |
 | Failure handling | Invalid context, retry, duplicate acknowledgment and deliberately rejected callback | [Recovery results](verification/flow-recovery.json) |
@@ -148,6 +149,11 @@ AI when they are unavailable. Operator-run live scripts may consume provider cre
 Credentials, auth caches, `.local`, `.env.local`, dependency folders and UiPath
 user profiles are excluded from source delivery. The check workflow needs no
 production credentials.
+
+Vercel deploys from `main`, using `web` as its root. It independently runs the
+same tests and audit before building; it does not wait for the separate GitHub
+Actions run. Database migrations and UiPath publication remain explicit operator
+actions. Web deployment does not automatically publish either service.
 
 ## Pilot boundaries and next validation
 

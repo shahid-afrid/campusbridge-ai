@@ -1,5 +1,19 @@
 # CampusBridge AI — continuation checkpoint
 
+## Automatic deployment verified — 1 November 2026
+
+The approved repository access change and Git connection are complete.
+Push `8c2de0b` triggered production deployment `dpl_GavLp4dCYd11VHWhJRBsdt8TswXB`
+with source `git`, state READY, and the existing production domain assigned.
+Vercel ran all 23 tests, the dependency audit and production build through the
+versioned build command. GitHub Actions run `41277564315` also passed.
+Live cross-origin rejection, callback authentication, malformed/oversized body
+rejection, private caching and security headers passed after deployment.
+Evidence is recorded in `verification/github-ci.json`, including deployment metadata.
+Web remains v0.6.0 and UiPath v0.4.1. Supabase/UiPath publication is not automated.
+Full-college capacity testing still requires isolated staging and provider agreement;
+the prepared plan is not a claimed capacity result.
+
 ## Git deployment connection — 1 November 2026
 
 User approved adding only CampusBridge to the existing Vercel GitHub app.
