@@ -1,5 +1,15 @@
 # CampusBridge AI — continuation checkpoint
 
+## Hosted verification rechecked — 1 November 2026
+
+GitHub Actions run `41100941156` completed successfully for `f526798`:
+14 web/PostgreSQL tests, nine compiled-flow tests, production build and audit.
+Updated evidence: `verification/github-ci.json`. Recruiter README links this run.
+Vercel still has no Git repository link; its GitHub app can see three existing
+repositories but not CampusBridge. The correct account's GitHub installation page
+requires identity verification before repository access can be adjusted.
+Production remains `dpl_BWKQYVh56ohGFe6x1qLW4Vduds9x`; no new deployment is claimed.
+
 ## Deployment connection and recruiter documentation — 30 October 2026
 
 Recruiter README now covers the problem, working journey, synthetic screenshot,
