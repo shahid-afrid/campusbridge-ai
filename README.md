@@ -48,6 +48,7 @@ conversations, and recovery for interrupted work.
 
 The deployed pilot accepts verified **`@rgmcet.edu.in`** accounts. Staff access is
 assigned by the operator to approved department testers.
+Reviewers can run the automated checks locally using the commands below.
 
 ## What the platform does
 
@@ -209,6 +210,9 @@ portal submission, and a specialist chatbot remain future scope.
 
 **Further reading** · [Demo walkthrough](web/DEMO_RUNBOOK.md) ·
 [Capacity plan](verification/capacity-plan.md) · [Implementation history](PROJECT_STATUS.md)
+
+**Project participation** · [Contributing](CONTRIBUTING.md) ·
+[Security reporting](SECURITY.md)
 
 ---
 

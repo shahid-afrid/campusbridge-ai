@@ -1,5 +1,27 @@
 # CampusBridge AI — continuation checkpoint
 
+## Public repository review — 16 December 2026
+
+Reviewed public repository metadata, linked setup documentation, API authorization
+and callback boundaries, workflow tests, database test coverage, dependency audit,
+and recorded release evidence. Added contribution guidance, private security-report
+instructions, bug/PR templates, scheduled dependency updates, and CI run bounds.
+Repository topics are populated and GitHub private vulnerability reporting enabled.
+
+Updated Next.js from 16.4.2 to 16.4.5 and the transitive semver package to 7.8.6
+to resolve the current moderate advisories. All 14 web/PostgreSQL and nine compiled
+flow tests pass, optimized build/type checking passes, and npm audit reports zero
+known vulnerabilities. Documentation links and lockfile versions were checked.
+
+Web and database setup guides now cover the eight-migration sequence and separate
+operator-only helpers from fresh-clone setup. Pilot-specific callback, recovery,
+Content Security Policy, and script destinations require adaptation for forks.
+UiPath documentation now describes deployed v0.4.1 instead of pending Phase 1 work.
+
+Licensing remains an owner decision. College assets need an explicit provenance
+and reuse policy before a third-party distribution. A public demo video link is
+still absent. No new live AI or OTP tests were run in this repository review.
+
 ## Automatic deployment verified — 1 November 2026
 
 The approved repository access change and Git connection are complete.

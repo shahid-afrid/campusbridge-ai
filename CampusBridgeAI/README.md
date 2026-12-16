@@ -1,10 +1,13 @@
-# CampusBridge AI — Phase 1 workflow
+# CampusBridge AI — Maestro workflow
 
-Built and tested with UiPath Maestro Automate. Version 0.3.0 now saves results to
+Built and tested with UiPath Maestro Automate. Version 0.4.1 saves results to
 the persistent app at https://campusbridge-ai-snowy.vercel.app through a fixed,
 run-signed Supabase Edge callback. End-to-end production cases are recorded in
 `../verification/production-workflow.json`; the app source is in `../web/`.
-The earlier Phase 1 evidence below remains a historical checkpoint.
+The flow includes 18 nodes and 20 connections, checked callback acknowledgments,
+explicit delivery-error handling, and approved prerequisite routing. Current
+failure-path evidence is in `../verification/flow-recovery.json`.
+The Phase 1 examples below are historical checkpoints.
 
 ## What works
 
@@ -47,8 +50,8 @@ Run the local parser tests from the workspace root with `node --test verificatio
 - `CampusHelpdesk/.flow-sdk/CampusHelpdesk.flow.ts`: editable TypeScript source.
 - `CampusHelpdesk/c9191a33-11d4-4d69-86ac-00d6d57efc37/agent.json`: real inline agent configuration; keep this directory with the flow.
 - `CampusBridgeAI.uipx`: CLI-managed solution manifest.
-- `../deliverables/CampusBridgeAI_0.2.0.zip`: current packaged UiPath solution, created by `uip solution pack`.
-- `../deliverables/CampusBridgeAI_Source_0.2.0.zip`: editable source and selected test evidence; credentials and raw webhook variables are excluded.
+- Native source and resources are tracked in this directory. Generated release
+  archives are local operator artifacts and are distributed separately.
 
 Studio Web: https://cloud.uipath.com/rgmcefnxyxfz/studio_/designer/2d225853-e4b6-4543-8d8a-c793e5ccb3a4?solutionId=4a8a1da2-e5a2-4108-94da-08df29c8dd4b
 
@@ -69,15 +72,20 @@ From the solution root, refresh resources before a cloud debug or pack:
 
 ```powershell
 uip.cmd solution resources refresh --solution-folder . --output json
-uip.cmd maestro flow debug CampusHelpdesk --inputs '@../verification/faq-input.json' --output json
 ```
 
 Use the standalone npm CLI when Integration Service commands are needed. The Studio-bundled CLI is managed by Studio and cannot accept additional tools. Login credentials stay in UiPath's managed login store, outside the project.
 
-## Honest limitations and next gate
+## Current integration and pilot scope
 
-The FAQs are explicitly labelled DEMO POLICY and are not official college policies. `referral_prepared` means a department was selected; a staff notification has not been sent. Every result currently has `delivery_status: not_connected`.
+The FAQs are labelled DEMO POLICY. Department routing reaches the persistent
+application queue. External staff email notification is future scope.
 
-The application, persistent ticket database, staff inbox, approved live knowledge API, authenticated callback, and public website remain to be built. The `CampusBridge AI` HTTP Webhook connection uses header authentication (`x-campusbridge-secret`); its health check and external-trigger execution are verified. The secret is stored outside this project and excluded from delivery archives. Authenticated callback delivery is still pending, so the full Phase 1 integration gate is not yet complete.
+The student application, persistent conversations, staff workspace, and signed
+callback are deployed. The protected webhook uses the `x-campusbridge-secret`
+header. Credentials stay in the operator's secret stores. Callback output
+distinguishes applied, duplicate, stale, and failed delivery.
 
-Agent and contract failure handlers exist but were not forced in a cloud test. The four passing examples demonstrate the named paths, not universal classification accuracy or production readiness.
+Recorded live tests cover invalid context, successful retry, duplicate acknowledgment,
+and rejected callback delivery. Compiled-flow tests cover malformed AI output and
+callback failure behavior. See `../verification/flow-hardening.md` for scope and limits.

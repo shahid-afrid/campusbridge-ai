@@ -1,49 +1,71 @@
-# CampusBridge database
+# CampusBridge database and Auth
 
-Project: `gkaxpmburwzzxvxygmzg`, organization `yalvslrwhmlxbybwzwhz`.
-Dashboard: https://supabase.com/dashboard/project/gkaxpmburwzzxvxygmzg
-Free plan; Singapore region. Project identifiers and URL are public configuration, not credentials.
+PostgreSQL stores tickets, conversations, department access, articles, action plans,
+and automation runs. Row-level security and transactional functions enforce
+student ownership, staff permissions, and consistent workflow transitions.
 
-`migrations/20261022000100_campusbridge.sql` creates eight application tables,
-explicit grants, row-level policies, default student profiles, two clearly labelled
-sample FAQs and Realtime publication for tickets/messages. Department names are demo
-routing destinations, not evidence of participating college staff.
+## Migration sequence
 
-Students can create/read their own tickets and post their own student messages.
-Staff with operator-assigned department memberships can read and reply to tickets
-in those departments. Browser users cannot assign roles/memberships, change ticket
-state, forge system messages, or access automation/audit internals. Profile updates
-are limited to the user's display name. Server routes must validate identity,
-department authorization, transitions and callback contracts before privileged writes.
-No real staff or admin accounts are seeded. No passwords belong in these tables.
+| Migration | Responsibility |
+|---|---|
+| `20261022000100` | Initial tables, policies, profiles, sample guidance, and Realtime publication |
+| `20261022000200` | Transactional ticket submission, retry, replies, articles, and completion |
+| `20261022085400` | Restrict the setup-created RLS helper |
+| `20261022092148` | College-domain signup hook |
+| `20261029134338` | Opportunity plans, progress, source versions, and linked blockers |
+| `20261029172907` | Dispatch claims, reliable follow-ups, and conversation pagination |
+| `20261029173036` | Scheduled dispatch recovery through Cron, pg_net, and Vault |
+| `20261029173956` | Time-bound signatures for queued recovery requests |
 
-Apply the migration once to an empty project. It uses a transaction and deliberately
-fails on reapplication instead of silently ignoring schema drift. The initial migration
-was applied through the dashboard; before enabling CLI/GitHub deployment, reconcile
-the remote migration history. This is now DONE for all three local migrations;
-`supabase migration list` confirms matching local/remote versions. Do not push
-these already-applied migrations again.
+All eight migrations were applied to the pilot project. For an existing database,
+inspect and reconcile migration history before applying pending changes. For a
+new isolated project, review destinations and apply the sequence in timestamp order.
 
-Run `tests/access.sql` in the SQL editor as postgres. It creates synthetic identities
-inside a transaction, exercises real authenticated/anonymous roles, raises on any
-unexpected permission, and rolls back all fixtures. The final result must say PASS.
-Never run tests against an unverified project or replace fixture IDs with real users.
+## Provision a separate environment
 
-Migration 2 adds authenticated, authorization-checked transactional ticket submission,
-retry, staff reply and admin sample-article RPCs; completion is service-only.
-Migration 3 revokes public/anonymous execution of the setup-created RLS helper.
-Migration 4 adds a private security-invoker college-email signup hook, callable only
-by `supabase_auth_admin`. The enabled Auth hook blocks direct non-college signups.
-All four migrations are applied and tracked. Auth OTP expiry=300 seconds, length=6.
-Signup/recovery templates show the code and five-minute expiry and are applied.
-Private Gmail SMTP is configured; transport TLS/authentication checks pass.
-User confirmed signup OTP delivery and verification in their college inbox.
-User also confirmed password-recovery delivery, dashboard access after reset and
-sign-in/sign-out with the new password. Dashboard email quota is100/hour as reported
-by the user; CLI config push does not manage that setting.
-The app, real Auth and Edge result delivery are live-tested; see
-`../verification/live-workflow.json`. Test fixtures are removed after verification.
-Security-advisor warnings for the four authenticated RPCs are intentional: each
-checks the database-owned user/role/department, with explicit grants and empty
-search_path. Anonymous execution is revoked. Remaining: browser checks, Realtime
-consumption and retention/export/deletion product flows. Keep credentials server-only.
+1. Create your own Supabase project and review every migration. The recovery
+   migrations contain the original application's URL. Adapt that destination
+   before applying them to your separate project.
+2. Apply the migrations through the Supabase CLI or dashboard. The cloud recovery
+   integration requires pg_cron, pg_net, and Supabase Vault.
+3. Configure the private `college_email_signup` before-user-created Auth hook.
+   The pilot permits the exact `@rgmcet.edu.in` domain. A different institution
+   requires aligned changes to the signup hook and web domain validation.
+4. Enable email confirmations, six-digit OTPs, a 300-second expiry, and the
+   confirmation/recovery templates. Configure your own SMTP sender and quotas.
+5. Set the application origin and redirect URLs for your deployment.
+6. Deploy `functions/campusbridge-result` and set `CAMPUSBRIDGE_CALLBACK_SECRET`
+   and the required Supabase service credentials in its secret store. The Edge
+   Function verifies a run-bound HMAC with JWT verification disabled in config.
+7. Set the same callback secret in the web host. Update the Maestro callback
+   destination and publish the flow through the UiPath CLI.
+8. Configure the derived recovery signing key in Vault. The existing web helper
+   `scripts/configure-dispatch-recovery.mjs` asserts the original project ID, so
+   adapt and review it before using it with your own project.
+
+The final recovery function queues a short-lived signature instead of the Vault
+signing key. Reconfigure the derived recovery key after callback-secret rotation.
+
+## Authorization
+
+Students read their own tickets and submit messages through guarded transactional
+operations. Staff need a database-owned role and department membership. Operators
+verify Auth UUIDs before granting those memberships. Signup metadata cannot grant
+roles. Privileged automation and audit records are service-controlled.
+
+Callbacks validate signatures, run binding, allowed output fields, and run state.
+Duplicate and stale delivery are handled explicitly. Published FAQ answer text
+comes from the database. Keep private credentials out of client code and source.
+
+## Tests and evidence
+
+From `web`, run `npm test`. The PGlite harness applies migrations and SQL checks
+in the required order. `tests/access.sql` tests the initial schema before later
+migrations replace direct writes, so use that harness for the full sequence.
+Each SQL test uses synthetic identities and rolls back its fixtures.
+
+Cloud Cron, pg_net, Vault, Auth, and callback delivery have separate recorded
+integration evidence in [production-reliability.json](../verification/production-reliability.json)
+and [production-workflow.json](../verification/production-workflow.json).
+
+Operator checkpoints and known rollout limits are in [PROJECT_STATUS.md](../PROJECT_STATUS.md).
