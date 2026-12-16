@@ -2,6 +2,13 @@
 
 ## Public repository review — 16 December 2026
 
+Hosted verification completed for `da5e8c2`: GitHub Actions run `49778277163`
+passed and Vercel reported successful production deployment. Post-deployment HTTP
+checks passed for origin rejection, callback authentication, JSON/body bounds,
+private caching, and security headers. The direct Vercel CLI inspection stalled
+and was stopped; deployment confirmation used GitHub's Vercel status plus the
+live HTTP checks.
+
 Reviewed public repository metadata, linked setup documentation, API authorization
 and callback boundaries, workflow tests, database test coverage, dependency audit,
 and recorded release evidence. Added contribution guidance, private security-report
