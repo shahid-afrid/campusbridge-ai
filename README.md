@@ -1,114 +1,146 @@
+<div align="center">
+
 # CampusBridge AI
 
-**From a student's blocked task to a tracked next step.**
+### Campus questions. Clear next steps.
 
-An independent campus-support pilot built with **UiPath Maestro Automate,
-Next.js and Supabase**. CampusBridge connects student questions and preparation
-checklists to approved guidance, department review and persistent conversations.
-The engineering focus is reliable execution: a decision matters when the right
-student can see the saved result and recover when delivery fails.
+A student support platform powered by **UiPath Maestro Automate**.<br/>
+Ask a question, resolve a preparation blocker, and keep the conversation connected.
 
-[Live application](https://campusbridge-ai-snowy.vercel.app) ·
-[Three-minute demo](web/DEMO_RUNBOOK.md) ·
-[Verification evidence](verification/reliability-release.md) ·
-[Release status](PROJECT_STATUS.md)
+[![CampusBridge checks](https://github.com/shahid-afrid/campusbridge-ai/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/shahid-afrid/campusbridge-ai/actions/workflows/web-ci.yml)
+![Web release](https://img.shields.io/badge/web-v0.6.0-166534?style=flat-square)
+![UiPath flow](https://img.shields.io/badge/UiPath-v0.4.1-FA4616?style=flat-square)
+![Project stage](https://img.shields.io/badge/stage-working_pilot-64748B?style=flat-square)
 
-**Current release:** web **v0.6.0**, UiPath **v0.4.1**. This is a sample-data pilot,
-not an official RGMCET service or a claim of college adoption. The repository is
-private; reviewers need access to inspect source and GitHub Actions.
+**[Explore the application](https://campusbridge-ai-snowy.vercel.app)** ·
+**[Demo walkthrough](web/DEMO_RUNBOOK.md)** ·
+**[Workflow source](CampusBridgeAI/CampusHelpdesk/.flow-sdk/CampusHelpdesk.flow.ts)** ·
+**[Test evidence](verification/reliability-release.md)**
 
-## The working journey
+</div>
 
-A student preparing for an opportunity can get blocked by a prerequisite such as
-a certificate. CampusBridge ties that preparation step to a support case, routes
-it and keeps the response with the student's saved plan.
+---
 
-1. Open the labelled scholarship-readiness demonstration and save its four-step plan.
-2. Mark a prerequisite as blocked and raise a linked support request.
-3. UiPath classifies the request into approved categories. The application returns
-   a published sample-policy answer, requests clarification or prepares staff review.
-4. An authorized staff tester replies in the same conversation.
-5. The student reads the reply and updates their preparation progress.
+## Why CampusBridge
 
-The opportunity and deadline are synthetic. Progress is **student-reported**;
-it does not represent scholarship submission, document issuance or official approval.
+A student needs a certificate before an application deadline. They have a question,
+a missing prerequisite, and several possible offices to contact. CampusBridge
+connects that question to guidance or department review, keeps the response with
+the request, and lets the student continue their preparation.
 
-![CampusBridge opportunity preparation journey](verification/opportunity-completion/desktop.png)
+Built for **Automate Campus Quest, Challenge 3 — College Helpdesk**, the project
+combines a deployed student interface with real UiPath execution, persistent
+conversations, and recovery for interrupted work.
 
-*Read-only synthetic UI fixture; no real student record is shown.*
+> **Pilot scope** · Independent project using sample policies, synthetic opportunity
+> data, and invited testers. Student preparation progress is self-reported.
+> College adoption and official outcomes require institutional validation.
 
-## Implemented capabilities
+## A complete student journey
 
-| Capability | Current behavior |
-|---|---|
-| College accounts | Exact `@rgmcet.edu.in` domain, verified signup and recovery with six-digit, five-minute OTPs |
-| Student support | Saved tickets, approved sample FAQ answers, clarification and department queues |
-| Human review | Authorized staff replies and administrator article review; signup metadata cannot grant roles |
-| Opportunity preparation | One demonstration opportunity, four saved steps, linked blockers and version checks |
-| Conversations | Recent replies first, cursor pagination and incremental polling |
-| Recovery | Scheduled dispatch checks, atomic claims, bounded retries and visible recoverable errors |
-| Result delivery | Run-bound signed callbacks, duplicate/stale rejection and explicit save acknowledgment |
+| Step | What happens |
+| :--- | :--- |
+| **01 · Prepare** | Save the four-step scholarship-readiness demonstration plan. |
+| **02 · Ask** | Raise a question directly or connect a support request to a blocked prerequisite. |
+| **03 · Route** | Maestro classifies the question and prepares guidance, clarification, or department review. |
+| **04 · Respond** | An authorized department tester replies in the persistent conversation. |
+| **05 · Continue** | Read the response, return to the plan, and update preparation progress. |
 
-Authentication email uses Gmail SMTP configured in Supabase Auth. **UiPath handles
-request automation and classification; it is not the OTP mail sender.**
+The deployed pilot accepts verified **`@rgmcet.edu.in`** accounts. Staff access is
+assigned by the operator to approved department testers.
+
+## What the platform does
+
+| Student experience | Staff and operations |
+| :--- | :--- |
+| College-domain signup and password recovery | Department-scoped staff queues |
+| Six-digit email codes with five-minute expiry | Authorized replies and article review |
+| Automatic answers from published sample guidance | Validated AI classification and routing |
+| Follow-up questions that retain conversation context | Duplicate-safe completion and staff escalation |
+| Saved action plans and linked support blockers | Scheduled recovery of queued dispatches |
+| Paginated conversations and recorded workflow timestamps | Explicit callback acknowledgment and bounded retries |
+
+## Inside the UiPath workflow
+
+**18 nodes · 20 connections · One typed inline AI agent**
+
+The workflow validates incoming questions, interprets student intent, selects an
+approved outcome, and sends the result back to the student's saved request.
+Every branch has an explicit outcome, including inference and delivery failures.
+
+| Design choice | Engineering purpose |
+| :--- | :--- |
+| **Validation before inference** | Reject malformed input before spending agent credits. |
+| **Typed, allowlisted output** | Keep classification within supported categories and departments. |
+| **Published guidance lookup** | Load approved answer text from the database. |
+| **Trusted prerequisite context** | Preserve the approved department for an action-plan blocker. |
+| **Run-bound HMAC callback** | Bind result delivery to its saved automation run. |
+| **Acknowledgment checking** | Distinguish applied, duplicate, stale, and failed delivery. |
+| **Explicit error branches** | Capture inference, output-contract, and callback failures. |
+| **Bounded recovery** | Use atomic claims, five-minute dispatch leases, and a three-dispatch budget. |
+
+Runs end after answering, requesting clarification, or routing to staff. Later
+student replies can start a fresh run. Repeated clarification and FAQ follow-ups
+can escalate to staff review.
+
+<details>
+<summary><strong>Explore the workflow implementation</strong></summary>
+
+- Editable flow definition and inline-agent wiring. [TypeScript source](CampusBridgeAI/CampusHelpdesk/.flow-sdk/CampusHelpdesk.flow.ts)
+- Compiled designer artifact. [Maestro flow](CampusBridgeAI/CampusHelpdesk/CampusHelpdesk.flow)
+- Native solution and project structure. [UiPath workspace](CampusBridgeAI/)
+- Invalid context, retry, duplicate delivery, and rejected callback evidence. [Failure-path verification](verification/flow-recovery.json)
+- Tests that exercise compiled workflow scripts. [Compiled-flow tests](verification/webhook-input.test.mjs)
+
+</details>
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    User[Student / authorized staff] --> Web[Next.js server routes]
-    Web --> DB[Supabase Auth + PostgreSQL]
-    Web -->|Protected webhook and saved run ID| Flow[UiPath Maestro Automate]
-    Flow --> Agent[Typed inline AI classification]
-    Agent --> Decision[Validated category and routing result]
-    Decision -->|Run-bound signed callback| Edge[Supabase Edge Function]
+    Student[Student or authorized staff] --> Web[Next.js server routes]
+    Web --> DB[(Supabase Auth and PostgreSQL)]
+    Web -->|Protected webhook| Maestro[UiPath Maestro Automate]
+    Maestro --> Agent[Typed AI classification]
+    Agent --> Route[Validated guidance or department outcome]
+    Route -->|Signed callback| Edge[Supabase Edge Function]
     Edge -->|Transactional completion| DB
     DB -->|Authorized conversation reads| Web
-    Cron[Supabase Cron] -->|Time-bound signed request| Recovery[Dispatch recovery endpoint]
-    Recovery -->|Atomic claim and bounded dispatch| Flow
+    Cron[Supabase Cron] -->|Time-bound signature| Recovery[Dispatch recovery]
+    Recovery -->|Atomic claim| Maestro
 ```
 
-The browser never receives server credentials. Row-level security, transactional
-functions and server authorization enforce ownership and department access.
-AI output is allowlisted; it cannot grant roles, choose an arbitrary callback
-destination or invent an approved article's answer text.
+| Layer | Technology and responsibility |
+| :--- | :--- |
+| **Interface** | Next.js 16, React 19, TypeScript, academic visual design |
+| **Automation** | UiPath Maestro Automate, inline AI agent, protected HTTP webhook |
+| **Identity and data** | Supabase Auth, PostgreSQL, row-level security, transactional functions |
+| **Result delivery** | Supabase Edge Function, run-bound signatures, acknowledgment checks |
+| **Authentication email** | Gmail SMTP configured through Supabase Auth |
+| **Delivery pipeline** | GitHub Actions checks and Vercel Git deployments |
 
-### UiPath engineering to inspect
+## Verification you can inspect
 
-The deployed flow has **18 nodes and 20 edges**. Editable TypeScript, the native
-solution and inline agent configuration are in [CampusBridgeAI](CampusBridgeAI/).
+**Recorded release evidence** · Web v0.6.0 / UiPath v0.4.1
 
-- **Validate before inference:** malformed requests stop before consuming AI credits.
-- **Constrain decisions:** typed classification is checked against supported categories and departments.
-- **Verify delivery:** a successful UiPath execution alone does not prove a result was saved. The acknowledgment distinguishes applied, duplicate, stale and failed delivery.
-- **Handle failure:** callback errors have an explicit error branch and two bounded retries. Invalid opportunity context retains the bound ticket ID so the failure can be saved correctly.
-- **Recover saved work:** Cron checks queued dispatches each minute. Atomic claims, five-minute leases, a three-dispatch budget and a fifteen-minute run window limit duplicate and abandoned work.
-- **Escalate to people:** repeated clarification and FAQ follow-ups can enter staff review instead of trapping the student in an automated loop.
+| Verification | Recorded outcome | Evidence |
+| :--- | :--- | :--- |
+| **Automated checks** | 14 web/PostgreSQL tests and nine compiled-flow tests passed | [CI record](verification/github-ci.json) |
+| **Helpdesk integration** | FAQ, department routing, staff reply, and clarification passed | [Production cases](verification/production-workflow.json) |
+| **Opportunity journey** | Ten saved-plan and blocker checks passed | [Journey cases](verification/production-opportunity-workflow.json) |
+| **Recovery and conversations** | Seven checks passed, including unattended recovery in about 52 seconds and 209 reachable messages | [Reliability cases](verification/production-reliability.json) |
+| **Failure handling** | Invalid context, retry, duplicate acknowledgment, and rejected callback verified | [Flow recovery](verification/flow-recovery.json) |
+| **Authenticated reads** | 60 measured reads at concurrency 1/3/5, zero unexpected errors, p95 490–593 ms | [Method and results](verification/read-load-report.md) |
+| **Email journeys** | User confirmed signup verification, password reset, and subsequent sign-in | [Inbox verification](verification/auth-inbox-verification.json) |
+| **Git deployment** | Production Git deployment and HTTP/security checks passed | [Deployment record](verification/github-ci.json) |
 
-These behaviors are covered by [compiled-flow tests](verification/webhook-input.test.mjs),
-[actual failure-path evidence](verification/flow-recovery.json) and
-[production recovery evidence](verification/production-reliability.json).
+Live integration checks use isolated synthetic identities and clean up dependent
+records. Timing measurements cover the recorded test environment and include
+network/TLS costs. College-scale capacity validation remains a separate milestone.
 
-## Verified results
+## Run locally
 
-| Check | Recorded result | Evidence |
-|---|---|---|
-| Hosted CI | 14 web/PostgreSQL + nine compiled-flow tests, production build and dependency audit passed | [GitHub Actions](https://github.com/shahid-afrid/campusbridge-ai/actions/runs/41277564315) |
-| Git deployment | Push to `main` triggered a production deployment; Vercel build gates and live HTTP/security checks passed | [CI and deployment evidence](verification/github-ci.json) |
-| Helpdesk integration | FAQ, staff routing/reply and clarification through real Supabase Auth and UiPath | [Workflow results](verification/production-workflow.json) |
-| Opportunity journey | Ten saved-plan and blocker workflow checks | [Journey results](verification/production-opportunity-workflow.json) |
-| Failure handling | Invalid context, retry, duplicate acknowledgment and deliberately rejected callback | [Recovery results](verification/flow-recovery.json) |
-| Reliability | Seven checks, including unattended recovery in about 52 seconds and 209 reachable messages | [Reliability results](verification/production-reliability.json) |
-| Bounded reads | 60 requests at concurrency 1/3/5; zero unexpected errors; p95 490–593 ms | [Method and limits](verification/read-load-report.md) |
-| Inbox verification | User-confirmed signup OTP, reset and subsequent successful sign-in/sign-out | [Inbox evidence](verification/auth-inbox-verification.json) |
-
-Live scripts use isolated synthetic accounts and clean up dependent records.
-Read timings include network/TLS time from one computer. They are **not a
-full-college capacity test, availability SLA or measured student-impact claim**.
-
-## Run and verify locally
-
-Prerequisite: Node.js **22.18 or newer**; hosted CI uses Node 24.
+Use **Node.js 22.18 or newer**. CI uses Node 24.
 
 ```powershell
 git clone https://github.com/shahid-afrid/campusbridge-ai.git
@@ -117,11 +149,10 @@ npm ci --ignore-scripts
 Copy-Item .env.example .env.local
 ```
 
-Populate `.env.local` privately with your own Supabase credentials, protected
-UiPath webhook and callback signing secret. See [web setup](web/README.md) and
-[database setup](supabase/README.md) for migrations, Auth and callback configuration.
-The example project URL identifies this pilot; it grants no database access.
-Use a separate project for your own deployment.
+Populate `.env.local` with your own Supabase credentials, protected UiPath webhook,
+and callback signing secret. Set up a separate Supabase project and UiPath
+deployment using the linked setup guides. Keep credentials in local or hosting
+secret stores.
 
 ```powershell
 npm test
@@ -131,42 +162,60 @@ npm audit --audit-level=high
 npm run dev
 ```
 
-Automated tests need no production credentials. Full live integration requires
-configured Supabase and UiPath services; the app does not substitute simulated
-AI when they are unavailable. Operator-run live scripts may consume provider credits.
+The automated suite runs without production credentials. End-to-end application
+use requires configured Supabase and UiPath services. Operator-run live tests
+may consume provider credits.
 
-## Repository guide
+**Setup guides** · [Web application](web/README.md) · [Database and Auth](supabase/README.md)
 
-| Path | Contents |
-|---|---|
-| [web](web/) | Next.js application, authentication, server authorization and verification scripts |
-| [CampusBridgeAI](CampusBridgeAI/) | Native UiPath solution, compiled flow, editable source and agent configuration |
-| [supabase](supabase/) | Eight applied migrations, RLS, transactional functions, callback and SQL tests |
-| [verification](verification/) | Selected test results and desktop/mobile screenshots |
-| [.github/workflows](.github/workflows/) | Automated checks for relevant pushes and pull requests |
-| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Release checkpoints and operator continuation details |
+<details>
+<summary><strong>Security and deployment details</strong></summary>
 
-Credentials, auth caches, `.local`, `.env.local`, dependency folders and UiPath
-user profiles are excluded from source delivery. The check workflow needs no
-production credentials.
+- Student ownership and department access are enforced through server authorization,
+  row-level security, and transactional database functions.
+- Signup metadata cannot grant privileged roles. Staff memberships are operator-managed.
+- Server credentials stay outside browser code. Signed callbacks are scoped to saved runs.
+- Vercel deploys from `main`, with `web` as the project root. Its build command
+  independently runs tests and the dependency audit before building.
+- Supabase migrations and UiPath publication are explicit operator actions.
+- Authentication templates and Gmail SMTP are configured in Supabase Auth.
+  A dedicated transactional sender is a broader-rollout milestone.
 
-Vercel deploys from `main`, using `web` as its root. It independently runs the
-same tests and audit before building; it does not wait for the separate GitHub
-Actions run. Database migrations and UiPath publication remain explicit operator
-actions. Web deployment does not automatically publish either service.
+</details>
 
-## Pilot boundaries and next validation
+## Repository map
 
-Before college use, replace sample policies with approved sources, confirm
-department owners and response expectations, and run a consented student pilot.
-Measure completed preparation steps, blockers resolved, first staff response time
-and unresolved cases. No adoption, time-saving or placement figures are claimed.
+```text
+campusbridge-ai/
+├── CampusBridgeAI/    Native UiPath solution, flow source, and agent configuration
+├── web/               Student portal, staff workspace, server routes, and tests
+├── supabase/          Migrations, authorization, callbacks, and SQL tests
+├── verification/      Recorded integration, recovery, and deployment evidence
+├── .github/workflows/ Automated checks
+└── PROJECT_STATUS.md  Release checkpoints and implementation history
+```
 
-Current limits include one synthetic opportunity, operator-managed roles, no
-attachments, external staff notifications, ERP integration, document issuance,
-portal submission or specialist chatbot. Retention/export/deletion flows, a
-dedicated transactional sender and provider-approved capacity testing remain
-launch work. See the [capacity validation plan](verification/capacity-plan.md).
+## Next milestones
 
-Built by [shahid-afrid](https://github.com/shahid-afrid) as an independent project
-demonstrating agent orchestration, secure workflow integration and failure recovery.
+- [ ] Validate sample guidance with college-approved sources and department owners.
+- [ ] Run a consented student pilot and measure blockers resolved and response times.
+- [ ] Add account retention, export, and deletion workflows.
+- [ ] Introduce a dedicated transactional email sender.
+- [ ] Execute provider-approved capacity tests in isolated staging.
+
+The current pilot includes one synthetic opportunity and four preparation steps.
+Attachments, external staff notifications, ERP integration, document issuance,
+portal submission, and a specialist chatbot remain future scope.
+
+**Further reading** · [Demo walkthrough](web/DEMO_RUNBOOK.md) ·
+[Capacity plan](verification/capacity-plan.md) · [Implementation history](PROJECT_STATUS.md)
+
+---
+
+<div align="center">
+
+Built by **[Shaik Mahammad Shahid Afrid](https://github.com/shahid-afrid)**
+
+UiPath orchestration · Full-stack development · Secure workflow integration
+
+</div>
