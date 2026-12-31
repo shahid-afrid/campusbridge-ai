@@ -1,7 +1,5 @@
 <div align="center">
 
-<img src="assets/campusbridge-banner.svg" alt="CampusBridge AI — a college support platform connecting student questions to clear next steps" width="100%" />
-
 # CampusBridge AI
 
 ### Campus questions. Clear next steps.
