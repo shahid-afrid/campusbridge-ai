@@ -21,30 +21,7 @@ Students ask, UiPath routes, and the result returns to the same conversation.
 
 ## Architecture at a glance
 
-```mermaid
-flowchart LR
-    Student[Student] --> Portal[CampusBridge portal<br/>Next.js · TypeScript]
-    Portal -->|Protected request| Webhook[UiPath HTTP webhook]
-    Webhook --> Flow[Maestro flow<br/>validate · classify · route]
-    Flow --> Outcome{Outcome}
-    Outcome --> FAQ[Published sample guidance]
-    Outcome --> Clarify[Ask for clarification]
-    Outcome --> Staff[Prepare department review]
-    FAQ --> Callback[Signed callback<br/>Supabase Edge Function]
-    Clarify --> Callback
-    Staff --> Callback
-    Callback -->|Run-bound verification| DB[(Supabase PostgreSQL<br/>saved ticket and conversation)]
-    DB -->|Authorized read| Portal
-    Cron[Supabase Cron] -->|Bounded recovery| Webhook
-
-    classDef student fill:#f4efe4,stroke:#a98543,color:#182d3a,stroke-width:2px
-    classDef web fill:#e8f1ed,stroke:#47755f,color:#183629,stroke-width:2px
-    classDef automation fill:#fff3e7,stroke:#b85a36,color:#452315,stroke-width:2px
-    classDef storage fill:#edf0f4,stroke:#64758b,color:#172433,stroke-width:2px
-    class Student student
-    class Portal,DB web
-    class Webhook,Flow,Outcome,FAQ,Clarify,Staff,Callback,Cron automation
-```
+![CampusBridge request architecture: student portal, protected UiPath webhook, request validation, Maestro routing, three outcomes, signed Supabase callback, persistent conversation, and scheduled recovery](assets/campusbridge-architecture.svg)
 
 Every outcome returns to the same saved request; scheduled recovery can
 re-dispatch work that was saved but not confirmed as delivered.

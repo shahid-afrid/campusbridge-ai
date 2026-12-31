@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">CampusBridge AI request architecture</title>
+  <desc id="desc">A student request travels from the CampusBridge web portal through a protected UiPath webhook and Maestro routing. Guidance, clarification, and department review outcomes return through a signed Supabase callback and are saved with the conversation. Scheduled recovery handles unconfirmed dispatches.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8b7958"/></marker>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172d39}.eyebrow{font-size:13px;font-weight:700;letter-spacing:2px;fill:#61736c}.headline{font-size:29px;font-weight:700;letter-spacing:-.5px}.sub{font-size:15px;fill:#53635f}.stage{font-size:12px;font-weight:700;letter-spacing:1.4px;fill:#64756d}.card-title{font-size:17px;font-weight:700}.body{font-size:13px;fill:#4c5e5a}.small{font-size:12px;fill:#53635f}.node{font-size:14px;font-weight:700}.label{font-size:11px;font-weight:700;letter-spacing:.3px;fill:#5d6d65}.line{fill:none;stroke:#8b7958;stroke-width:2;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="760" rx="18" fill="#f5f2e9"/>
+  <path d="M0 0h1200v12H0z" fill="#184637"/>
+  <text x="54" y="60" class="eyebrow">CAMPUSBRIDGE AI  /  SYSTEM MAP</text>
+  <text x="54" y="104" class="headline">A student question becomes a verified next step.</text>
+  <text x="54" y="132" class="sub">One request path across the portal, UiPath Maestro and Supabase.</text>
+
+  <rect x="42" y="166" width="300" height="404" rx="14" fill="#fffdf8" stroke="#d9d4c6"/>
+  <rect x="360" y="166" width="492" height="404" rx="14" fill="#fffdf8" stroke="#d9d4c6"/>
+  <rect x="870" y="166" width="288" height="404" rx="14" fill="#fffdf8" stroke="#d9d4c6"/>
+  <text x="64" y="199" class="stage">01  INTAKE</text>
+  <text x="382" y="199" class="stage">02  ORCHESTRATE</text>
+  <text x="892" y="199" class="stage">03  SAVE &amp; RETURN</text>
+
+  <rect x="64" y="222" width="256" height="78" rx="10" fill="#edf3ee" stroke="#b7c9bb"/>
+  <circle cx="91" cy="261" r="15" fill="#184637"/><text x="91" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">S</text>
+  <text x="117" y="253" class="card-title">Student</text><text x="117" y="276" class="body">Verified college account</text>
+  <path d="M192 301v26" class="line"/>
+  <rect x="64" y="335" width="256" height="102" rx="10" fill="#e6efe9" stroke="#91ad98"/>
+  <text x="84" y="365" class="card-title">CampusBridge portal</text>
+  <text x="84" y="388" class="body">Next.js · TypeScript</text>
+  <text x="84" y="412" class="small">Request + conversation context</text>
+  <rect x="64" y="463" width="256" height="76" rx="10" fill="#f2eee3" stroke="#d8cba9"/>
+  <text x="84" y="493" class="node">College email OTP</text><text x="84" y="516" class="small">Account access · five-minute code</text>
+
+  <rect x="382" y="222" width="210" height="66" rx="10" fill="#fff0e5" stroke="#e2b59b"/>
+  <text x="402" y="249" class="node">Protected webhook</text><text x="402" y="271" class="small">UiPath HTTP trigger</text>
+  <path d="M592 255h30" class="line"/>
+  <rect x="630" y="222" width="198" height="66" rx="10" fill="#fff0e5" stroke="#e2b59b"/>
+  <text x="650" y="249" class="node">Validate request</text><text x="650" y="271" class="small">Shape · identity · bounds</text>
+  <path d="M729 289v24" class="line"/>
+  <rect x="478" y="320" width="250" height="82" rx="12" fill="#fbe7d9" stroke="#d68057" stroke-width="1.5"/>
+  <text x="603" y="350" text-anchor="middle" class="card-title">Maestro + inline AI agent</text>
+  <text x="603" y="375" text-anchor="middle" class="body">Interpret intent · route allowed outcome</text>
+  <path d="M603 403v19M603 422H449v16M603 422v16M603 422h154v16" fill="none" stroke="#8b7958" stroke-width="2"/>
+  <path d="M449 438v8M603 438v8M757 438v8" class="line"/>
+  <rect x="382" y="456" width="134" height="78" rx="9" fill="#edf3ee" stroke="#b7c9bb"/>
+  <text x="449" y="484" text-anchor="middle" class="node">Guidance</text><text x="449" y="507" text-anchor="middle" class="small">Published sample</text>
+  <rect x="536" y="456" width="134" height="78" rx="9" fill="#f4f0e5" stroke="#d8cba9"/>
+  <text x="603" y="484" text-anchor="middle" class="node">Clarify</text><text x="603" y="507" text-anchor="middle" class="small">Ask a follow-up</text>
+  <rect x="690" y="456" width="138" height="78" rx="9" fill="#fbece5" stroke="#e2b59b"/>
+  <text x="759" y="484" text-anchor="middle" class="node">Department</text><text x="759" y="507" text-anchor="middle" class="small">Prepare review</text>
+
+  <rect x="892" y="222" width="244" height="78" rx="10" fill="#edf1f3" stroke="#b9c5ca"/>
+  <text x="912" y="253" class="node">Signed callback</text><text x="912" y="276" class="small">Edge Function · run-bound</text>
+  <path d="M1014 301v25" class="line"/>
+  <rect x="892" y="334" width="244" height="112" rx="10" fill="#e7efe9" stroke="#91ad98"/>
+  <text x="912" y="365" class="card-title">Supabase PostgreSQL</text>
+  <text x="912" y="390" class="body">Saved ticket + conversation</text>
+  <text x="912" y="415" class="small">Run-bound verification · audit trail</text>
+  <rect x="892" y="470" width="244" height="69" rx="10" fill="#f2eee3" stroke="#d8cba9" stroke-dasharray="5 4"/>
+  <text x="912" y="498" class="node">Scheduled recovery</text><text x="912" y="520" class="small">Bounded retry for unconfirmed work</text>
+
+  <path d="M320 382h45v-127h12M828 495h25v-234h39" class="line"/>
+  <text x="335" y="365" class="label">PROTECTED REQUEST</text>
+  <path d="M892 405H352v-10h-32" fill="none" stroke="#47755f" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="465" y="382" width="286" height="38" rx="19" fill="#f5f2e9"/>
+  <text x="608" y="406" text-anchor="middle" class="label">AUTHORIZED RESULT RETURNS TO THE SAME CONVERSATION</text>
+  <text x="54" y="626" class="eyebrow">DESIGNED FOR TRACEABILITY</text>
+  <text x="54" y="657" class="sub">Validate before inference. Constrain outcomes. Verify delivery. Keep the student’s request and response together.</text>
+  <path d="M54 686h1092" stroke="#d7d1c3"/>
+  <text x="54" y="718" class="small">Independent working pilot · sample guidance and synthetic opportunity data · institutional review required for adoption</text>
+</svg>
