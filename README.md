@@ -19,6 +19,36 @@ Students ask, UiPath routes, and the result returns to the same conversation.
 
 </div>
 
+## Architecture at a glance
+
+```mermaid
+flowchart LR
+    Student[Student] --> Portal[CampusBridge portal<br/>Next.js · TypeScript]
+    Portal -->|Protected request| Webhook[UiPath HTTP webhook]
+    Webhook --> Flow[Maestro flow<br/>validate · classify · route]
+    Flow --> Outcome{Outcome}
+    Outcome --> FAQ[Published sample guidance]
+    Outcome --> Clarify[Ask for clarification]
+    Outcome --> Staff[Prepare department review]
+    FAQ --> Callback[Signed callback<br/>Supabase Edge Function]
+    Clarify --> Callback
+    Staff --> Callback
+    Callback -->|Run-bound verification| DB[(Supabase PostgreSQL<br/>saved ticket and conversation)]
+    DB -->|Authorized read| Portal
+    Cron[Supabase Cron] -->|Bounded recovery| Webhook
+
+    classDef student fill:#f4efe4,stroke:#a98543,color:#182d3a,stroke-width:2px
+    classDef web fill:#e8f1ed,stroke:#47755f,color:#183629,stroke-width:2px
+    classDef automation fill:#fff3e7,stroke:#b85a36,color:#452315,stroke-width:2px
+    classDef storage fill:#edf0f4,stroke:#64758b,color:#172433,stroke-width:2px
+    class Student student
+    class Portal,DB web
+    class Webhook,Flow,Outcome,FAQ,Clarify,Staff,Callback,Cron automation
+```
+
+Every outcome returns to the same saved request; scheduled recovery can
+re-dispatch work that was saved but not confirmed as delivered.
+
 <table align="center">
   <tr>
     <td align="center"><strong>18</strong><br/><sub>Maestro nodes</sub></td>
@@ -32,7 +62,7 @@ Students ask, UiPath routes, and the result returns to the same conversation.
 
 **[The problem](#why-campusbridge)** &nbsp; · &nbsp;
 **[Student journey](#the-student-journey)** &nbsp; · &nbsp;
-**[Architecture](#how-a-request-moves)** &nbsp; · &nbsp;
+**[Architecture](#architecture-at-a-glance)** &nbsp; · &nbsp;
 **[Verification](#verification-you-can-inspect)** &nbsp; · &nbsp;
 **[Run locally](#run-locally)**
 
@@ -113,42 +143,6 @@ can escalate to staff review.
 - Tests that exercise compiled workflow scripts. [Compiled-flow tests](verification/webhook-input.test.mjs)
 
 </details>
-
-## How a request moves
-
-```mermaid
-flowchart LR
-    Student[Student] --> Portal[CampusBridge portal]
-    Portal --> Auth[(Supabase Auth<br/>college email OTP)]
-    Portal --> Store[(PostgreSQL<br/>tickets and replies)]
-    Portal -->|Protected request| Hook[UiPath HTTP webhook]
-    Hook --> Check[Validate input]
-    Check --> Agent[Typed inline AI agent]
-    Agent --> Decision{Verified outcome}
-    Decision --> FAQ[Published sample guidance]
-    Decision --> Clarify[Ask for missing detail]
-    Decision --> Staff[Prepare department review]
-    FAQ --> Callback[Signed result callback]
-    Clarify --> Callback
-    Staff --> Callback
-    Callback -->|Run-bound verification| Store
-    Store -->|Authorized conversation| Portal
-    Cron[Supabase Cron] --> Recovery[Bounded dispatch recovery]
-    Recovery --> Hook
-
-    classDef people fill:#f4efe4,stroke:#a98543,color:#182d3a,stroke-width:1.5px
-    classDef web fill:#e8f1ed,stroke:#47755f,color:#183629,stroke-width:1.5px
-    classDef data fill:#edf0f4,stroke:#64758b,color:#172433,stroke-width:1.5px
-    classDef flow fill:#fff3e7,stroke:#b85a36,color:#452315,stroke-width:1.5px
-    class Student people
-    class Portal,Auth,Store web
-    class Hook,Check,Agent,Decision,FAQ,Clarify,Staff,Callback,Recovery flow
-    class Cron data
-```
-
-Every completed path returns to the saved request. A callback is checked against
-its run before the database applies the result; failed dispatches have a bounded,
-scheduled recovery path.
 
 | Layer | Technology and responsibility |
 | :--- | :--- |
