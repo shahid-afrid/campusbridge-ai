@@ -2,10 +2,10 @@
 
 # CampusBridge AI
 
-### Campus questions. Clear next steps.
+### College support, connected to a clear next step.
 
-A student support platform powered by **UiPath Maestro Automate**.<br/>
-Ask a question, resolve a preparation blocker, and keep the conversation connected.
+A student support and opportunity-readiness pilot built around a real, persistent workflow.<br/>
+Students ask, UiPath routes, and the result returns to the same conversation.
 
 [![CampusBridge checks](https://github.com/shahid-afrid/campusbridge-ai/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/shahid-afrid/campusbridge-ai/actions/workflows/web-ci.yml)
 ![Web release](https://img.shields.io/badge/web-v0.6.0-166534?style=flat-square)
@@ -19,11 +19,20 @@ Ask a question, resolve a preparation blocker, and keep the conversation connect
 
 </div>
 
+<table align="center">
+  <tr>
+    <td align="center"><strong>18</strong><br/><sub>Maestro nodes</sub></td>
+    <td align="center"><strong>3</strong><br/><sub>live request outcomes</sub></td>
+    <td align="center"><strong>51 sec</strong><br/><sub>synthetic recovery check</sub></td>
+    <td align="center"><strong>209</strong><br/><sub>messages verified across pages</sub></td>
+  </tr>
+</table>
+
 <div align="center">
 
 **[The problem](#why-campusbridge)** &nbsp; · &nbsp;
 **[Student journey](#the-student-journey)** &nbsp; · &nbsp;
-**[Architecture](#architecture)** &nbsp; · &nbsp;
+**[Architecture](#how-a-request-moves)** &nbsp; · &nbsp;
 **[Verification](#verification-you-can-inspect)** &nbsp; · &nbsp;
 **[Run locally](#run-locally)**
 
@@ -105,21 +114,41 @@ can escalate to staff review.
 
 </details>
 
-## Architecture
+## How a request moves
 
 ```mermaid
-flowchart TD
-    Student[Student or authorized staff] --> Web[Next.js server routes]
-    Web --> DB[(Supabase Auth and PostgreSQL)]
-    Web -->|Protected webhook| Maestro[UiPath Maestro Automate]
-    Maestro --> Agent[Typed AI classification]
-    Agent --> Route[Validated guidance or department outcome]
-    Route -->|Signed callback| Edge[Supabase Edge Function]
-    Edge -->|Transactional completion| DB
-    DB -->|Authorized conversation reads| Web
-    Cron[Supabase Cron] -->|Time-bound signature| Recovery[Dispatch recovery]
-    Recovery -->|Atomic claim| Maestro
+flowchart LR
+    Student[Student] --> Portal[CampusBridge portal]
+    Portal --> Auth[(Supabase Auth<br/>college email OTP)]
+    Portal --> Store[(PostgreSQL<br/>tickets and replies)]
+    Portal -->|Protected request| Hook[UiPath HTTP webhook]
+    Hook --> Check[Validate input]
+    Check --> Agent[Typed inline AI agent]
+    Agent --> Decision{Verified outcome}
+    Decision --> FAQ[Published sample guidance]
+    Decision --> Clarify[Ask for missing detail]
+    Decision --> Staff[Prepare department review]
+    FAQ --> Callback[Signed result callback]
+    Clarify --> Callback
+    Staff --> Callback
+    Callback -->|Run-bound verification| Store
+    Store -->|Authorized conversation| Portal
+    Cron[Supabase Cron] --> Recovery[Bounded dispatch recovery]
+    Recovery --> Hook
+
+    classDef people fill:#f4efe4,stroke:#a98543,color:#182d3a,stroke-width:1.5px
+    classDef web fill:#e8f1ed,stroke:#47755f,color:#183629,stroke-width:1.5px
+    classDef data fill:#edf0f4,stroke:#64758b,color:#172433,stroke-width:1.5px
+    classDef flow fill:#fff3e7,stroke:#b85a36,color:#452315,stroke-width:1.5px
+    class Student people
+    class Portal,Auth,Store web
+    class Hook,Check,Agent,Decision,FAQ,Clarify,Staff,Callback,Recovery flow
+    class Cron data
 ```
+
+Every completed path returns to the saved request. A callback is checked against
+its run before the database applies the result; failed dispatches have a bounded,
+scheduled recovery path.
 
 | Layer | Technology and responsibility |
 | :--- | :--- |
