@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/campusbridge-banner.svg" alt="CampusBridge AI — a college support platform connecting student questions to clear next steps" width="100%" />
+
 # CampusBridge AI
 
 ### Campus questions. Clear next steps.
@@ -9,13 +11,23 @@ Ask a question, resolve a preparation blocker, and keep the conversation connect
 
 [![CampusBridge checks](https://github.com/shahid-afrid/campusbridge-ai/actions/workflows/web-ci.yml/badge.svg?branch=main)](https://github.com/shahid-afrid/campusbridge-ai/actions/workflows/web-ci.yml)
 ![Web release](https://img.shields.io/badge/web-v0.6.0-166534?style=flat-square)
-![UiPath flow](https://img.shields.io/badge/UiPath-v0.4.1-FA4616?style=flat-square)
+![UiPath solution](https://img.shields.io/badge/UiPath%20solution-v1.0.1-FA4616?style=flat-square)
 ![Project stage](https://img.shields.io/badge/stage-working_pilot-64748B?style=flat-square)
 
 **[Explore the application](https://campusbridge-ai-snowy.vercel.app)** ·
 **[Demo walkthrough](web/DEMO_RUNBOOK.md)** ·
 **[Workflow source](CampusBridgeAI/CampusHelpdesk/.flow-sdk/CampusHelpdesk.flow.ts)** ·
 **[Test evidence](verification/reliability-release.md)**
+
+</div>
+
+<div align="center">
+
+**[The problem](#why-campusbridge)** &nbsp; · &nbsp;
+**[Student journey](#the-student-journey)** &nbsp; · &nbsp;
+**[Architecture](#architecture)** &nbsp; · &nbsp;
+**[Verification](#verification-you-can-inspect)** &nbsp; · &nbsp;
+**[Run locally](#run-locally)**
 
 </div>
 
@@ -36,7 +48,7 @@ conversations, and recovery for interrupted work.
 > data, and invited testers. Student preparation progress is self-reported.
 > College adoption and official outcomes require institutional validation.
 
-## A complete student journey
+## The student journey
 
 | Step | What happens |
 | :--- | :--- |
@@ -50,7 +62,7 @@ The deployed pilot accepts verified **`@rgmcet.edu.in`** accounts. Staff access 
 assigned by the operator to approved department testers.
 Reviewers can run the automated checks locally using the commands below.
 
-## What the platform does
+## Built for the whole support loop
 
 | Student experience | Staff and operations |
 | :--- | :--- |
@@ -122,14 +134,14 @@ flowchart TD
 
 ## Verification you can inspect
 
-**Recorded release evidence** · Web v0.6.0 / UiPath v0.4.1
+**Recorded release evidence** · Web v0.6.0 / UiPath solution v1.0.1
 
 | Verification | Recorded outcome | Evidence |
 | :--- | :--- | :--- |
 | **Automated checks** | 14 web/PostgreSQL tests and nine compiled-flow tests passed | [CI record](verification/github-ci.json) |
 | **Helpdesk integration** | FAQ, department routing, staff reply, and clarification passed | [Production cases](verification/production-workflow.json) |
 | **Opportunity journey** | Ten saved-plan and blocker checks passed | [Journey cases](verification/production-opportunity-workflow.json) |
-| **Recovery and conversations** | Seven checks passed, including unattended recovery in about 52 seconds and 209 reachable messages | [Reliability cases](verification/production-reliability.json) |
+| **Recovery and conversations** | Seven checks passed, including unattended recovery in about 51 seconds and 209 reachable messages | [Reliability cases](verification/production-reliability.json) |
 | **Failure handling** | Invalid context, retry, duplicate acknowledgment, and rejected callback verified | [Flow recovery](verification/flow-recovery.json) |
 | **Authenticated reads** | 60 measured reads at concurrency 1/3/5, zero unexpected errors, p95 490–593 ms | [Method and results](verification/read-load-report.md) |
 | **Email journeys** | User confirmed signup verification, password reset, and subsequent sign-in | [Inbox verification](verification/auth-inbox-verification.json) |
